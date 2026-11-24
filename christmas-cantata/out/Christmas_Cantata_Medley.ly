@@ -19,7 +19,7 @@
   score-markup-spacing.padding = #4
   markup-system-spacing.padding = #4
   oddFooterMarkup = \markup \fill-line {
-    \fontsize #-2 \concat { "© 2026 [편곡자 이름] · All Rights Reserved" }
+    \fontsize #-2 \concat { "Copyright © MHcScore · Arr. 조명환" }
     \fontsize #-2 \concat { "말씀이 육신이 되어 — " \fromproperty #'page:page-number-string }
   }
   evenFooterMarkup = \oddFooterMarkup
@@ -104,7 +104,7 @@ global = { \time 4/4 \key e \minor \partial 4 \tempoI \secI s4 | s1 | s1 | \time
   \fill-line { \fontsize #1.5 "A Christmas Cantata Medley · 성탄 칸타타 메들리" }
   \fill-line { \fontsize #0.5 "혼성 4부 합창(SATB)과 피아노 · 낭독 2회 포함 약 9–10분" }
   \vspace #1
-  \fill-line { \fontsize #2 \bold "Arranged by [편곡자 이름] (편곡)" }
+  \fill-line { \fontsize #2 \bold "Arranged by 조명환 (편곡)" }
   \vspace #2
   \fill-line { \fontsize #2 \bold "작품 구성 (Structure)" }
   \vspace #0.6
@@ -204,12 +204,12 @@ global = { \time 4/4 \key e \minor \partial 4 \tempoI \secI s4 | s1 | s1 | \time
   \override #'(line-width . 120) \override #'(font-name . "Nanum Myeongjo") \fontsize #-1 \column {
     \wordwrap-string "한국어 가사는 퍼블릭 도메인인 영어 원가사(VENI EMMANUEL · ST. LOUIS · THE FIRST NOWELL · GLORIA · STILLE NACHT · ADESTE FIDELES · ANTIOCH)를 바탕으로 편곡자가 새로 번역해 한 음에 한 글자씩 맞춘 것입니다. 새찬송가 가사는 별도의 저작권이 있을 수 있어 사용하지 않았습니다. 영어 원가사판 악보는 별도 파일(_English.pdf)로 제공합니다. 이 편곡(화성, 성부 진행, 구성, 연결부, 데스캔트)과 한국어 번역 가사의 저작권은 편곡자에게 있습니다."
     \vspace #0.3
-    \bold "© 2026 [편곡자 이름]. All Rights Reserved."
+    \bold "Copyright © MHcScore · 편곡 Arranged by 조명환"
   }
 }
 \pageBreak
 \score {
- \header { piece = \markup \column { \fill-line { \fontsize #4 \bold "말씀이 육신이 되어" } \fill-line { \italic "The Word Became Flesh — A Christmas Cantata Medley" } \fill-line { "" \right-column { "Arr. [편곡자 이름]" "© 2026" } } \vspace #1 } }
+ \header { piece = \markup \column { \fill-line { \fontsize #4 \bold "말씀이 육신이 되어" } \fill-line { \italic "The Word Became Flesh — A Christmas Cantata Medley" } \fill-line { "" \right-column { "Arr. 조명환" "Copyright © MHcScore" } } \vspace #1 } }
 <<
 \new ChoirStaff <<
 \new Staff = "S" \with { instrumentName = "Soprano" shortInstrumentName = "S." midiInstrument = "choir aahs" midiPanPosition = #-0.5  } << \clef "treble" \global \new Voice = "sop" { \dynamicUp r4 | R1 | R1 | R2. | R1 | R1 | r2 a'4\p\dolce\womenUnis | a'4 e'4 e'4 fs'4 | g'4( fs'4) e'4 | d'2 g'4 | a'4 b'4 b'4 b'4 | a'4( c''4 b'4) a'4 | g'2 r2 | d''4\mp\<\tuttiK d''2 b'4 | b'2\mf b'4 a'4(\> | c''4 b'4) a'4 | g'2.\p a'4 | b'4\mp\< g'4 e'4 g'4\! | a'4(\> fs'4 e'4) d'4 | e'1\pp\fermata | R1 | R1 | r2. b'4\mp\dolce\melodyK | b'4 b'4 as'4 b'4 | d''4 c''4 e'4 a'4 | g'4 fs'8( g'8) a'4 d'4 | b'2. b'4 | b'4 b'4 e''4 d''4 | d''4 c''4 e'4 a'4 | g'4 fs'8( g'8) b'4 a'4 | g'2. b'4\< | b'4 b'4 a'4 g'4 | fs'2 fs'4 fs'4 | e'4\mf fs'4-- g'4-- a'4-- | b'2.\> b'4\p | b'4 b'4 as'4 b'4 | d''4 c''4 e'4 e''4 | d''4\ritK g'4 b'4. a'8 | g'2.\pp r4 | R2. | R2. | R2. | R2. | R2. | R2. | R2. | R2. | R2. | R2. | R2. | r2 fs'8\mp\dolce\womenLead e'8 | d'4. e'8 fs'8( g'8) | a'2 b'8 cs''8 | d''4 cs''4 b'4 | a'2 b'8 cs''8 | d''4 cs''4 b'4 | a'4( b'4 cs''4) | d''4( a'4 g'4 | fs'2) fs'8(\mf\tuttiK e'8) | d'4.\f e'8( fs'8 g'8) | a'2 d''8( cs''8) | b'2 b'4 | a'2. | d''4\marcK cs''4 b'4 | a'4 b'4 cs''4 | d''4\allargK a'4( g'4 | fs'2.\fermata) | R1 | R1 | R1 | a'4\mf\leggiero\womenOnly a'4 a'4 c''4 | c''4. bf'8 a'2 | a'4 g'4 a'4 c''4 | a'4. g'8 f'2 | a'4 a'4 a'4 c''4 | c''4. bf'8 a'2 | a'4 g'4 a'4 c''4 | a'4. g'8 f'2 | c''2(\f\<\tuttiK d''8 c''8 bf'8 a'8 | bf'2 c''8 bf'8 a'8 g'8 | a'2 bf'8 a'8 g'8 f'8 | g'4.\!) c'8 c'2 | f'4 g'4 a'4 bf'4 | a'2 g'4 r4 | c''2(\< d''8 c''8 bf'8 a'8 | bf'2 c''8 bf'8 a'8 g'8 | a'2 bf'8 a'8 g'8 f'8 | g'4.\!) c'8 c'2 | f'4 g'4 a'4 bf'4 | a'2( g'2) | f'1 | a'4\f\marcK a'4 a'4 c''4 | c''4. bf'8 a'2 | a'4 g'4 a'4 c''4 | a'4. g'8 f'2 | a'4\< a'4 a'4 c''4 | c''4. bf'8 a'2 | a'4\ff g'4 a'4 c''4 | a'4. g'8 f'2 | f''2.(\ff\descantK c''4 | bf'2 g'4 c''4 | c''2 d''2 | bf'4.) c''8 g'2 | f'4 g'4 a'4 bf'4 | a'2 g'4 r4 | c''2(\melodyK d''8 c''8 bf'8 a'8 | bf'2 c''8 bf'8 a'8 g'8 | a'2 bf'8 a'8 g'8 f'8 | g'4.) c'8 c'2 | f'4\allargK\< g'4 a'4 bf'4 | a'2( g'2) | f'1\fff\fermata | R1 | R1 | R2. | R2. | f'8.\p\soloK g'16 f'8 d'4. | f'8. g'16 f'8 d'4. | c''4 c''8 a'4. | bf'4 bf'8 f'4. | g'4 g'8 bf'8. a'16 g'8 | f'8. g'16 f'8 d'4. | g'4 g'8 bf'8. a'16 g'8 | f'8. g'16 f'8 d'4. | c''4\< c''8 ef''8. c''16 a'8 | bf'4.\> d''4. | bf'8\p f'8 d'8 f'8. ef'16 c'8 | bf2. | R2. | f'8.\pp\tuttiAcap g'16 f'8 d'4. | f'8. g'16 f'8 d'4. | c''4 c''8 a'4. | bf'4 bf'8 f'4. | g'4 g'8 bf'8. a'16 g'8 | f'8. g'16 f'8 d'4. | g'4 g'8 bf'8. a'16 g'8 | f'8. g'16 f'8 d'4. | c''4\< c''8 ef''8. c''16 a'8 | bf'4.(\> d''4.) | bf'8(\pp f'8) d'8 f'8. ef'16 c'8 | d'2.\ppp\morendo\fermata | R1 | R1 | r2. c''4\f\maestK | c''2 g'4 c''4 | d''2 g'2 | e''4 d''4 e''4 f''4 | e''2 d''4 c''4 | c''2 b'4 a'4 | b'4( c''4) d''4 e''4 | b'2( a'4.) g'8 | g'1 | g''2\ff f''4 e''4 | f''2 e''2 | d''4 e''4 c''4 d''4 | b'4.( a'8) g'4 r4 | R1 | R1 | R1 | r2. e''4\ff\tuttiK | f''4 e''4 d''4 c''4 | b'2 c''4( f''4) | e''2(\allargK d''4.) c''8 | c''2.\fff\fermata r4 | R2 | R2 | R2 | R2 | d''4\f\conBrioK cs''8. b'16 | a'4. g'8 | fs'4 e'4 | d'4. a'8 | b'4. b'8 | cs''4. cs''8 | d''4. d''8 | d''8 cs''8 b'8 a'8 | a'8. g'16 fs'8 d''8 | d''8 cs''8 b'8 a'8 | a'8. g'16( fs'8) fs'8\mf | fs'8 fs'8 fs'8 fs'16 g'16 | a'4. g'16( fs'16) | e'8\< e'8 e'8 e'16( fs'16) | g'4. fs'16( e'16) | d'8\ff d''4 b'8 | a'8. g'16 fs'8 g'8( | fs'4 e'4 | d'2) | R2 | R2 | g''4\ff\descantK f''8. af''16 | ef''4. f''8 | ef''4 d''4 | ef''4. g''8 | af''4. af''8 | f''4. af''8 | g''4. g''8 | g''8 f''8 ef''8 d''8 | ef''8. d''16 ef''8 g''8 | g''8 f''8 ef''8 d''8 | ef''8.( d''16 ef''8) ef''8 | ef''8 ef''8 ef''8 ef''16( f''16) | g''4. f''16( ef''16) | d''8 d''8 d''8 d''16( ef''16) | f''4.( ef''16 d''16) | g''8 g''4 ef''8 | g''8. f''16 ef''8( f''8 | g''4 af''4 | g''2) | af''1\ff\< | g''1~\fff | g''1\fermata } >>

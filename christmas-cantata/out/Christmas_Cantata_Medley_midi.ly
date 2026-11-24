@@ -19,7 +19,7 @@
   score-markup-spacing.padding = #4
   markup-system-spacing.padding = #4
   oddFooterMarkup = \markup \fill-line {
-    \fontsize #-2 \concat { "© 2026 [편곡자 이름] · All Rights Reserved" }
+    \fontsize #-2 \concat { "Copyright © MHcScore · Arr. 조명환" }
     \fontsize #-2 \concat { "말씀이 육신이 되어 — " \fromproperty #'page:page-number-string }
   }
   evenFooterMarkup = \oddFooterMarkup

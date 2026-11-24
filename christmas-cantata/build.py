@@ -14,7 +14,8 @@ from score_data import SECTIONS
 from lyrics_ko import KO
 
 # ---------------------------------------------------------------------------
-ARRANGER = "[편곡자 이름]"   # <- 편곡자 이름을 여기에 넣고 다시 빌드하세요
+ARRANGER = "조명환"
+COPYRIGHT = "Copyright © MHcScore"
 YEAR = "2026"
 TITLE_KO = "말씀이 육신이 되어"
 TITLE_EN = "The Word Became Flesh"
@@ -135,7 +136,7 @@ PREAMBLE = r'''
   score-markup-spacing.padding = #4
   markup-system-spacing.padding = #4
   oddFooterMarkup = \markup \fill-line {
-    \fontsize #-2 \concat { "© @YEAR@ @ARR@ · All Rights Reserved" }
+    \fontsize #-2 \concat { "@CR@ · Arr. @ARR@" }
     \fontsize #-2 \concat { "말씀이 육신이 되어 — " \fromproperty #'page:page-number-string }
   }
   evenFooterMarkup = \oddFooterMarkup
@@ -320,7 +321,7 @@ FRONT = r'''
   \override #'(line-width . 120) \override #'(font-name . "Nanum Myeongjo") \fontsize #-1 \column {
     @LYRICNOTE@
     \vspace #0.3
-    \bold "© @YEAR@ @ARR@. All Rights Reserved."
+    \bold "@CR@ · 편곡 Arranged by @ARR@"
   }
 }
 \pageBreak
@@ -397,15 +398,15 @@ def make_ly(music, lyrics, globs, prh, plh, pdyn, kind="score", practice=None, l
     mus = {v: " | ".join(music[v]) for v in VOICES}
     lyr = {v: E.lyric_string(lyrics[v]) for v in VOICES}
     rh, lh, dy = " | ".join(prh), " | ".join(plh), " ".join(pdyn)
-    pre = PREAMBLE.replace("@YEAR@", YEAR).replace("@ARR@", ARRANGER)
+    pre = PREAMBLE.replace("@YEAR@", YEAR).replace("@ARR@", ARRANGER).replace("@CR@", COPYRIGHT)
     out = [pre, glob]
     if kind == "score":
         out.append('\\header { title = ##f tagline = ##f }\n')
-        out.append(FRONT.replace("@YEAR@", YEAR).replace("@ARR@", ARRANGER)
+        out.append(FRONT.replace("@YEAR@", YEAR).replace("@ARR@", ARRANGER).replace("@CR@", COPYRIGHT)
                    .replace("@TKO@", TITLE_KO).replace("@TEN@", TITLE_EN).replace("@LYRICNOTE@", LYRICNOTE[lang]))
         out.append('\\score {\n \\header { piece = \\markup \\column { \\fill-line { \\fontsize #4 \\bold "%s" } '
                    '\\fill-line { \\italic "%s — A Christmas Cantata Medley" } '
-                   '\\fill-line { "" \\right-column { "Arr. %s" "© %s" } } \\vspace #1 } }\n' % (TITLE_KO, TITLE_EN, ARRANGER, YEAR))
+                   '\\fill-line { "" \\right-column { "Arr. %s" "%s" } } \\vspace #1 } }\n' % (TITLE_KO, TITLE_EN, ARRANGER, COPYRIGHT))
         out.append("<<\n\\new ChoirStaff <<\n")
         for v in VOICES:
             out.append(staff_block(v, mus[v], lyr[v]))
