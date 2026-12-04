@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A안 말랑 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE everyday learning, friendly: a chunky, round-penned method book for church band members
+   IDEA the same rhythm-slash staff a publisher uses, redrawn with a fat round marker
+   PICTURE three variants of style A, each engraving 8th, 16th and 6/8 patterns plus a zoomed symbol set
+   COLOUR white paper, deep navy ink, coral for accents and mutes, mint and butter as soft fields
+   TYPE Jua for numbers and titles + Gowun Dodum for text
+   LAYOUT title over full-width plates; on phones each engraving scrolls sideways inside its plate */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#22283a,#ecebe6);--soft:light-dark(#6d7285,#9a9daa);--line:light-dark(#e6e4ee,#2b2f3a);--plate:light-dark(#fbfaf7,#1a1d25);--navy:light-dark(#2b3a67,#c9d4ff);--coral:light-dark(#f2604f,#ff8a7e);--mint:light-dark(#c4ebdf,#2d5a4f);--butter:light-dark(#ffeaa6,#55491f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,50px)/1.12 "Jua",sans-serif;margin:0 0 12px;text-wrap:balance}
+.lead{max-width:64ch;margin:0;color:var(--soft)}
+.lead b{color:var(--ink)}
+.nav{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding-bottom:4px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;background:var(--plate);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font:400 16px "Jua",sans-serif;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--navy);outline:none}
+.plate{padding-block:clamp(24px,3.5vw,44px)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:14px}
+.tag{font:400 22px/1 "Jua",sans-serif;background:var(--navy);color:var(--bg);border-radius:14px;padding:10px 14px}
+.ph h2{font:400 26px/1.2 "Jua",sans-serif;margin:0}
+.ph p{flex-basis:100%;margin:0;color:var(--soft);font-size:16px}
+.eng{background:var(--plate);border:2px solid var(--line);border-radius:22px;padding:16px 10px 8px}
+.fg{overflow-x:auto}
+.fg+.fg{border-top:2px dashed var(--line);margin-top:6px;padding-top:8px}
+.fg small{display:block;font:400 15px "Jua",sans-serif;color:var(--soft);padding-left:14px}
+.fg svg{display:block;width:100%;height:auto;min-width:400px;color:var(--ink)}
+.duo{display:flex;flex-wrap:wrap;gap:0 28px}
+.duo .fg{flex:1 1 auto}
+.duo .fg+.fg{border-top:0;margin-top:0;padding-top:0}
+
+.sym{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.sym div{background:var(--plate);border:2px solid var(--line);border-radius:18px;text-align:center;padding:8px 4px 10px;font-size:14px;color:var(--soft)}
+.sym svg{display:block;width:72px;height:72px;margin:0 auto 2px;color:var(--ink)}
+.note{margin-top:14px;font-size:16px}
+.note b{font-family:"Jua",sans-serif;font-weight:400;color:var(--coral)}
+.q{background:var(--butter);color:var(--ink);border-radius:22px;padding:18px 20px}
+.q h2{font:400 24px/1.2 "Jua",sans-serif;margin:0 0 6px}
+.q ul{margin:0;padding-left:20px}
+.foot{font-size:14px;color:var(--soft);margin-top:18px}
+svg .st{stroke:var(--s);stroke-linecap:round}
+svg .bl{stroke:var(--s);stroke-linecap:round}
+svg .hd{stroke:var(--n);stroke-linecap:round}
+svg .xh{stroke:var(--k);stroke-linecap:round}
+svg .sm{stroke:var(--n);stroke-linecap:round}
+svg .bm{fill:var(--n)}
+svg .bw{stroke:var(--n);fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .bw.inv{stroke:var(--bg)}
+svg .chip{fill:var(--ch)}
+svg .stk{fill:var(--n)}
+svg .stko{fill:var(--bg);stroke:var(--n)}
+svg .ac{stroke:var(--k);fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .tie{stroke:var(--n);fill:none;stroke-linecap:round}
+svg .dot{fill:var(--n)}
+svg text{fill:var(--ink);font-family:"Jua",sans-serif}
+svg .ts{font-size:34px;text-anchor:middle;fill:var(--n)}
+svg .ct{font-size:16px;text-anchor:middle;fill:var(--soft)}
+svg .ct.b{fill:var(--n)}
+svg .bub{fill:var(--mint)}
+.v1{--n:var(--ink);--s:color-mix(in srgb,var(--ink) 38%,transparent);--k:var(--ink);--ch:transparent}
+.v2{--n:var(--navy);--s:color-mix(in srgb,var(--mint) 100%,var(--navy) 18%);--k:var(--coral);--ch:var(--butter)}
+.v3{--n:var(--navy);--s:color-mix(in srgb,var(--mint) 100%,var(--navy) 18%);--k:var(--coral);--ch:var(--butter)}
+@media(max-width:600px){body{font-size:16px}.sym{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>A안 말랑 버전: 두껍고 둥근 리듬 슬래시 3종</h1>
+<p class="lead">A안(표준 리듬 슬래시)의 <b>구조와 기호 의미는 그대로 두고</b> 선 끝, 두께, 색만 바꿨습니다. 각 시안마다 8비트, 16비트, 6/8을 같이 그렸어요. 16비트에서 빔이 빽빽해도 귀여움이 유지되는지 봐 주세요.</p>
+<nav class="nav" aria-label="시안 바로가기"><a href="#v1">A-1 말랑 모노</a><a href="#v2">A-2 말랑 컬러</a><a href="#v3">A-3 통통 스티커</a><a href="#ask">고를 때 볼 점</a></nav>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div id="plates"></div>
+<section class="plate" id="ask"><div class="q">
+<h2>고를 때 볼 점</h2>
+<ul>
+<li><b>흑백 인쇄</b>라면 A-1이 안전합니다. A-2·A-3은 색이 빠지면 뮤트(✕)와 악센트가 회색으로 뭉개질 수 있어요.</li>
+<li>A-3 스티커는 다운/업 구분이 <b>채움/비움</b>으로도 되기 때문에, 원래 기호(⊓ V)를 모르는 단원도 읽기 쉽습니다.</li>
+<li>섞어도 됩니다. 예: A-1의 선 굵기 + A-3의 스티커 방향표.</li>
+</ul></div></section>
+<p class="foot">예시 패턴은 표기 비교용 샘플입니다.</p>
+</div></main>
+<script>
+{
+const P=[
+ {name:'4/4 · 8비트 컷팅',top:4,bot:4,g:2,sub:2,sw:54,ct:['1','&','2','&','3','&','4','&'],s:'D.XU.UXU',acc:[2,6]},
+ {name:'4/4 · 16비트 모던 워십',top:4,bot:4,g:4,sub:4,sw:42,ct:['1','e','&','a','2','e','&','a','3','e','&','a','4','e','&','a'],s:'D.DUX.DUDU.UX.DU',acc:[4,12]},
+ {name:'6/8 · 발라드',top:6,bot:8,g:3,sub:2,sw:54,ct:['1','2','3','4','5','6'],s:'DDUXDU',acc:[0,3]}
+];
+/* slot codes: D/U = strum, X = muted strum (down on even slots, up on odd in 16ths), . = air */
+const slots=p=>[...p.s].map((c,i)=>{const d=p.g===3?(i%3===2?'U':'D'):(i%2?'U':'D');return {i,d,t:c==='.'?'air':c==='X'?'mute':'hit',a:p.acc.includes(i)}});
+const V={
+ v1:{name:'말랑 모노',desc:'잉크 한 색. 선 끝을 전부 둥글게 하고 머리·빔·기호를 1.5배 굵게. 흑백 인쇄에 가장 강함.',head:8.5,beam:7,stem:2.6,staff:1.8,bow:3,chip:'none',bub:false},
+ v2:{name:'말랑 컬러',desc:'네이비 잉크 + 코랄 포인트(악센트·뮤트). 방향 기호는 버터색 알약 칩 위에, 박 숫자는 민트 동그라미 안에.',head:9.5,beam:7.5,stem:2.8,staff:2.4,bow:3.2,chip:'pill',bub:true},
+ v3:{name:'통통 스티커',desc:'머리와 빔을 가장 통통하게. 방향 기호를 동그란 스티커로: 다운은 꽉 찬 원, 업은 빈 원. 아이콘처럼 읽힘.',head:12,beam:9.5,stem:3.2,staff:2.4,bow:3,chip:'sticker',bub:true}
+};
+const LM=78,Y=100,TOP=46,BOWY=22;
+const X=(p,i)=>LM+p.sw*i+p.sw/2;
+const W=p=>LM+p.s.length*p.sw+28;
+function notes(p){const sl=slots(p),beats=[];
+ for(let b=0;b<sl.length;b+=p.g){const ns=[];let cur=null;
+  sl.slice(b,b+p.g).forEach(s=>{if(s.t==='air'){if(cur)cur.dur++;else{cur={...s,dur:1,tie:true};ns.push(cur)}}else{cur={...s,dur:1};ns.push(cur)}});
+  ns.forEach(n=>{n.u=n.dur*4/p.sub;n.beams=n.u===1?2:n.u<4?1:0;n.dotted=n.u===3||n.u===6});beats.push(ns)}
+ return beats}
+function bowMark(x,d,v){let s='';const y=BOWY;
+ if(v.chip==='pill')s+=`<rect class="chip" x="${x-13}" y="${y-12}" width="26" height="25" rx="10"/>`;
+ let inv='';
+ if(v.chip==='sticker'){s+=d==='D'?`<circle class="stk" cx="${x}" cy="${y}" r="14"/>`:`<circle class="stko" cx="${x}" cy="${y}" r="13" stroke-width="2.6"/>`;if(d==='D')inv=' inv'}
+ const sw=v.bow;
+ s+=d==='D'?`<path class="bw${inv}" stroke-width="${sw}" d="M${x-6} ${y+6} V${y-5} H${x+6} V${y+6}"/>`:`<path class="bw${inv}" stroke-width="${sw}" d="M${x-6} ${y-6} L${x} ${y+6} L${x+6} ${y-6}"/>`;
+ return s}
+function engrave(p,v){const w=W(p);let s='';
+ for(let k=0;k<5;k++)s+=`<line class="st" stroke-width="${v.staff}" x1="18" x2="${w-14}" y1="${Y-20+k*10}" y2="${Y-20+k*10}"/>`;
+ s+=`<line class="bl" stroke-width="${v.staff+.6}" x1="18" x2="18" y1="${Y-20}" y2="${Y+20}"/><line class="bl" stroke-width="${v.staff+.6}" x1="${w-24}" x2="${w-24}" y1="${Y-20}" y2="${Y+20}"/><line class="bl" stroke-width="${v.staff+4}" x1="${w-16}" x2="${w-16}" y1="${Y-20}" y2="${Y+20}"/>`;
+ s+=`<text class="ts" x="46" y="${Y-2}">${p.top}</text><text class="ts" x="46" y="${Y+22}">${p.bot}</text>`;
+ const off=v.head*.62+1;let prev=null;
+ notes(p).forEach(ns=>{
+  ns.forEach(n=>{const x=X(p,n.i),sx=x+off;
+   if(n.t==='mute'){const r=5.5;s+=`<g class="xh" stroke-width="${v.head*.38}"><line x1="${x-r}" y1="${Y-r}" x2="${x+r}" y2="${Y+r}"/><line x1="${x-r}" y1="${Y+r}" x2="${x+r}" y2="${Y-r}"/></g>`}
+   else s+=`<line class="hd" stroke-width="${v.head}" x1="${x-5}" y1="${Y+5}" x2="${x+5}" y2="${Y-5}"/>`;
+   n.sx=n.t==='mute'?x+6:sx;
+   s+=`<line class="sm" stroke-width="${v.stem}" x1="${n.sx}" y1="${Y-4}" x2="${n.sx}" y2="${TOP}"/>`;
+   if(n.dotted)s+=`<circle class="dot" cx="${x+16}" cy="${Y-5}" r="3.2"/>`;
+   if(n.tie&&prev){const px=X(p,prev.i);s+=`<path class="tie" stroke-width="${v.stem}" d="M${px+4} ${Y+12} Q${(px+x)/2} ${Y+30} ${x-4} ${Y+12}"/>`}
+   else s+=bowMark(x,n.d,v);
+   if(n.a)s+=`<path class="ac" stroke-width="${v.bow+.4}" d="M${x-8} ${Y+33} L${x+8} ${Y+39} L${x-8} ${Y+45}"/>`;
+   prev=n});
+  const bm=ns.filter(n=>n.beams>0),bh=v.beam,r=Math.min(4,bh/2);
+  if(bm.length>1){const a=bm[0].sx-v.stem/2,b=bm.at(-1).sx+v.stem/2;s+=`<rect class="bm" x="${a}" y="${TOP-2}" width="${b-a}" height="${bh}" rx="${r}"/>`;
+   const y2=TOP-2+bh+3.5;
+   bm.forEach((n,k)=>{if(n.beams<2)return;const nx=bm[k+1];
+    if(nx&&nx.beams===2){s+=`<rect class="bm" x="${n.sx-v.stem/2}" y="${y2}" width="${nx.sx-n.sx+v.stem}" height="${bh}" rx="${r}"/>`}
+    else if(!(bm[k-1]&&bm[k-1].beams===2)){const L=12,toR=k===0;s+=`<rect class="bm" x="${toR?n.sx-v.stem/2:n.sx-L}" y="${y2}" width="${L+v.stem/2}" height="${bh}" rx="${r}"/>`}})}
+  else if(bm.length===1){const n=bm[0];s+=`<path class="tie" stroke-width="${v.stem+.6}" d="M${n.sx} ${TOP} q12 9 8 24"/>`}
+ });
+ p.ct.forEach((c,i)=>{const x=X(p,i),b=i%p.g===0;
+  if(b&&v.bub)s+=`<circle class="bub" cx="${x}" cy="${167}" r="14"/>`;
+  s+=`<text class="ct ${b?'b':''}" x="${x}" y="${173}">${c}</text>`});
+ return `<svg viewBox="0 0 ${w} 190" style="max-width:${w}px" role="img" aria-label="${p.name}">${s}</svg>`}
+function symbols(v){const box=(inner,label)=>`<div><svg viewBox="0 0 72 72">${inner}</svg>${label}</div>`;const c=36;
+ const one={sw:0};
+ return [
+  box(`<line class="hd" stroke-width="${v.head*1.25}" x1="${c-7}" y1="${c+7}" x2="${c+7}" y2="${c-7}"/>`,'슬래시 머리'),
+  box(`<g class="xh" stroke-width="${v.head*.5}"><line x1="${c-8}" y1="${c-8}" x2="${c+8}" y2="${c+8}"/><line x1="${c-8}" y1="${c+8}" x2="${c+8}" y2="${c-8}"/></g>`,'뮤트 머리'),
+  box(`<g transform="translate(${c} ${c}) scale(1.5) translate(${-c} ${-BOWY})">${bowMark(c,'D',v)}</g>`,'다운'),
+  box(`<g transform="translate(${c} ${c}) scale(1.5) translate(${-c} ${-BOWY})">${bowMark(c,'U',v)}</g>`,'업'),
+  box(`<path class="ac" stroke-width="${(v.bow+.4)*1.4}" d="M${c-12} ${c-9} L${c+12} ${c} L${c-12} ${c+9}"/>`,'악센트'),
+  box(`<path class="tie" stroke-width="${v.stem*1.4}" d="M${c-22} ${c-6} Q${c} ${c+18} ${c+22} ${c-6}"/>`,'타이')
+ ].join('')}
+document.getElementById('plates').innerHTML=Object.entries(V).map(([id,v])=>`<section class="plate ${id}" id="${id}">
+ <div class="ph"><span class="tag">${id.toUpperCase().replace('V','A-')}</span><h2>${v.name}</h2><p>${v.desc}</p></div>
+ <div class="eng"><div class="fg"><small>${P[1].name}</small>${engrave(P[1],v)}</div>
+ <div class="duo">${[P[0],P[2]].map(p=>`<div class="fg"><small>${p.name}</small>${engrave(p,v)}</div>`).join('')}</div></div>
+ <div class="sym">${symbols(v)}</div>
+</section>`).join('');
+}
+</script>
+</body>
+</html>
