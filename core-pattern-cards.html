@@ -47,6 +47,11 @@ h1{font:400 clamp(30px,4.6vw,44px)/1.12 "Jua",sans-serif;margin:0 0 8px;text-wra
 .li i{flex:0 0 auto;width:2.7cqw;aspect-ratio:1;border:.32cqw solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:.6cqw;margin-top:.1cqw}
 .sg{display:grid;grid-template-columns:minmax(0,1fr) 8cqw;gap:1.2cqw;font:400 1.6cqw "Jua",sans-serif;color:var(--soft);margin:0 0 1cqw}
 .sg span{border-bottom:.3cqw solid var(--line);padding-top:1.5cqw}
+.ck.goal{position:relative;background:var(--peach);outline:.4cqw solid var(--coral);outline-offset:-.2cqw}
+.ck.goal i{border-color:var(--coral);border-width:.5cqw}
+.ck.goal s{color:var(--coral)}
+.ck.goal b{position:absolute;top:-1.5cqw;left:50%;transform:translateX(-50%);font:400 1.55cqw/1 "Jua",sans-serif;color:#fff;background:var(--coral);border-radius:9cqw;padding:.35cqw .9cqw;white-space:nowrap}
+.gl{font-style:normal;font-family:"Jua",sans-serif;color:var(--coral)}
 .sig{display:inline-block;width:16cqw;border-bottom:.3cqw solid var(--line);margin-left:.8cqw;height:2.4cqw;vertical-align:bottom}
 .slot{overflow-x:auto}
 .card{container-type:inline-size;aspect-ratio:148/105;min-width:540px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:3.2cqw 3.6cqw 2.6cqw;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:1.1cqw;font-size:2.15cqw;line-height:1.35;position:relative}
@@ -193,16 +198,16 @@ const front=(c,k,id)=>`<article class="card"${id?` id="k${c.id}"`:''}>
 </article>`;
 const back=(c,k)=>{const L=LAD[c.id],dot=c.m==='6/8'?'♩. 기준':'';
  const lad=`<div class="lad"><span></span><div class="bh0">천천히</div><div class="band">실전 템포 ${c.bpm}</div><div class="lab">BPM<small>${dot}</small></div>${L.map(b=>`<div class="bp">${b}</div>`).join('')}`+
-  ['입문','표준','응용'].map((t,r)=>`<div class="lab">Lv${r+1}<small>${t}</small></div>`+L.map(()=>`<div class="ck"><i></i><s>/</s></div>`).join('')).join('')+`</div>`;
+  ['입문','표준','응용'].map((t,r)=>`<div class="lab">Lv${r+1}<small>${t}</small></div>`+L.map((_,j)=>r===1&&j===1?`<div class="ck goal"><b>★ 목표</b><i></i><s>/</s></div>`:`<div class="ck"><i></i><s>/</s></div>`).join('')).join('')+`</div>`;
  const it=[CHK[c.id],(c.m==='4/4'?'코드를 바꾸며 끊김 없이 (G→C→D→Em)':'코드를 바꾸며 끊김 없이 (G→C→D)'),'팀 합주에서 드럼·베이스와 맞추기'];
  return `<article class="card back">
  <div class="hd"><div class="no ${PC[c.p]}">필수<b>${k+1}</b></div>
- <div class="ti"><h2><span>${c.id}</span>${c.n}</h2><p><b>연습 기록</b>메트로놈을 켜고 왼쪽 위 칸부터 채워 가세요.</p></div>
+ <div class="ti"><h2><span>${c.id}</span>${c.n}</h2><p><b>연습 기록</b><em class="gl">★ 칸이 이 카드의 목표</em>, 나머지 칸은 보너스예요.</p></div>
  <div class="nm">이름<span></span></div></div>
  ${lad}
  <div class="two"><div><h3>실전 체크<small>되면 □에 ✓</small></h3>${it.map(t=>`<div class="li"><i></i><span>${t}</span></div>`).join('')}</div>
  <div><h3>이 패턴으로 친 곡<small>콘티에서</small></h3>${[0,1,2].map(()=>`<div class="sg"><span>곡</span><span>BPM</span></div>`).join('')}</div></div>
- <div class="ft"><span>4마디를 4번 연속, 박이 밀리지 않으면 ○를 칠하고 날짜(월/일)를 적어요.</span><span>리더 확인<i class="sig"></i></span></div>
+ <div class="ft"><span>4마디를 4번 연속, 박이 밀리지 않으면 ○를 칠하고 날짜(월/일)를 적어요. <em>★ 칸을 채우면 리더 확인!</em></span><span>리더 확인<i class="sig"></i></span></div>
 </article>`};
 document.getElementById('deck').innerHTML=C.map((c,k)=>`<div class="slot"><p class="side">필수 ${k+1} · 앞면</p>${front(c,k,1)}</div><div class="slot"><p class="side">필수 ${k+1} · 뒷면</p>${back(c,k)}</div>`).join('');
 /* print: front sheet A B / C D, back sheet mirrored left-right (B A / D C) for short-edge duplex */
