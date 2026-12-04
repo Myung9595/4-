@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코드 검색기 기획안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE everyday learning: the teacher decides what the chord finder should be; a working engine sits inside the plan
+   IDEA the chord dictionary's round mono diagrams, now produced by a search box instead of a printed page
+   PICTURE real search results drawn by the prototype engine, plus three small screen mockups
+   COLOUR white, ink #22283a, coral roots and changed tones, mint for "standard" shapes, pastels for sections
+   TYPE Jua for chord names, numbers and labels + Gowun Dodum for explanations
+   LAYOUT strategy, coverage, engine, features, screen candidates, live prototype, decisions; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#22283a,#ecebe6);--soft:light-dark(#646a7e,#a0a3b0);--line:light-dark(#e6e4ee,#2b2f3a);--plate:light-dark(#fbfaf7,#1a1d25);--coral:light-dark(#e8503f,#ff8a7e);--mint:light-dark(#c4ebdf,#2d5a4f);--mintd:light-dark(#2f9c7d,#7fd8bd);--butter:light-dark(#ffe7a0,#55491f);--sky:light-dark(#cfd8f6,#2f3a63);--peach:light-dark(#ffd2c8,#5e2f29);--gray:light-dark(#e4e4ea,#30333d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(26px,4vw,50px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--plate)}
+h1{font:400 clamp(30px,4.6vw,46px)/1.12 "Jua",sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:400 clamp(24px,3vw,32px)/1.2 "Jua",sans-serif;margin:0 0 6px}
+h3{font:400 20px/1.25 "Jua",sans-serif;margin:0 0 4px}
+.lead,.sub{max-width:74ch;color:var(--soft);margin:0}
+.sub{margin-bottom:16px}
+.lead b,.sub b{color:var(--ink)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.alt .box{border-color:transparent}
+.box ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.box p{margin:4px 0 0;font-size:15px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font:400 15px "Jua",sans-serif;color:var(--soft)}
+td b{font:400 16px "Jua",sans-serif}
+.pill{display:inline-block;font:400 13px/1 "Jua",sans-serif;border-radius:99px;padding:5px 9px}
+.c0{background:var(--gray)}.c1{background:var(--mint)}.c2{background:var(--sky)}.c3{background:var(--peach)}.c4{background:var(--butter)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat div{background:var(--bg);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:400 32px/1 "Jua",sans-serif}
+.stat span{font-size:14px;color:var(--soft)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;counter-reset:f}
+.flow .box{position:relative;padding-top:22px}
+.flow .box::before{counter-increment:f;content:counter(f);position:absolute;top:-12px;left:16px;font:400 16px/30px "Jua",sans-serif;width:30px;height:30px;text-align:center;border-radius:50%;background:var(--coral);color:#fff}
+.tag-mvp{background:var(--mint)}.tag-p2{background:var(--sky)}.tag-no{background:var(--gray)}
+.cand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.rec{outline:3px solid var(--coral);outline-offset:-3px}
+.rec h3::after{content:"추천";font:400 13px/1 "Jua",sans-serif;background:var(--coral);color:#fff;border-radius:99px;padding:4px 9px;margin-left:8px;vertical-align:3px}
+.mock{background:var(--plate);border-radius:14px;padding:12px;margin:10px 0 6px;font:400 14px/1.3 "Jua",sans-serif}
+.mock .in{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--soft)}
+.mock .keys{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.mock .keys span,.mock .qs span{background:var(--bg);border-radius:8px;padding:6px 0;text-align:center}
+.mock .qs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.mock .qs span{padding:5px 8px}
+.mock .row{display:flex;gap:6px;margin-top:8px}
+.mock .row i{flex:1;height:58px;border-radius:10px;background:var(--bg);font-style:normal;display:grid;place-items:center;color:var(--soft)}
+.mock .ln{background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+.pro,.con{font-size:14.5px;margin:6px 0 0}
+.pro b{color:var(--mintd);font-family:"Jua",sans-serif;font-weight:400}
+.con b{color:var(--coral);font-family:"Jua",sans-serif;font-weight:400}
+/* prototype */
+.proto{background:var(--bg);border-radius:20px;padding:18px;border:2px solid var(--line)}
+.sbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbox input{flex:1 1 220px;font:400 22px "Jua",sans-serif;border:2.5px solid var(--ink);border-radius:99px;padding:10px 18px;background:var(--bg);color:var(--ink)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ex button{font:400 14px/1 "Jua",sans-serif;border:2px solid var(--line);background:var(--plate);color:var(--ink);border-radius:99px;padding:7px 11px;cursor:pointer}
+.res h3{font-size:30px;margin:16px 0 2px}
+.res h3 small{font-size:16px;color:var(--soft);margin-left:8px}
+.alias{font-size:14px;color:var(--soft);margin:0}
+.tones{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tones span{font:400 17px/1 "Jua",sans-serif;background:var(--plate);border-radius:10px;padding:8px 10px;text-align:center}
+.tones span i{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:4px}
+.tones span.x{background:var(--peach)}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tips div{background:var(--mint);border-radius:12px;padding:8px 12px;font-size:14.5px}
+.tips div b{font-family:"Jua",sans-serif;font-weight:400}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.v{background:var(--plate);border-radius:14px;padding:8px 8px 10px;text-align:center;position:relative}
+.v .lv{font:400 12px/1 "Jua",sans-serif;display:inline-block;border-radius:99px;padding:4px 8px;background:var(--bg);margin:2px}
+.v .lv.std{background:var(--mint)}
+.v .no{position:absolute;top:6px;left:9px;font:400 13px "Jua",sans-serif;color:var(--soft)}
+.err{color:var(--coral);font:400 16px "Jua",sans-serif;margin-top:12px}
+.meta{font-size:13.5px;color:var(--soft);margin-top:10px}
+.ch{display:block;width:100%;height:auto;color:var(--ink)}
+.ch .str{stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-linecap:round}
+.ch .fr{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-linecap:round}
+.ch .nut{stroke:var(--ink);stroke-linecap:round}
+.ch .dt{fill:var(--ink)}.ch .rt{fill:var(--coral)}
+.ch .fn{fill:var(--bg);font:400 15px "Jua",sans-serif;text-anchor:middle}
+.ch .op{fill:none;stroke:var(--ink)}.ch .opr{fill:none;stroke:var(--coral)}
+.ch .mu{stroke:color-mix(in srgb,var(--ink) 50%,transparent);stroke-linecap:round}
+.ch .bf{fill:var(--soft);font:400 15px "Jua",sans-serif}
+.ch .dg{fill:var(--soft);font:400 13px "Jua",sans-serif;text-anchor:middle}.ch .dg.x{fill:var(--coral)}
+.ch .bar{fill:var(--ink)}
+.steps{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font:400 17px/34px "Jua",sans-serif;text-align:center;border-radius:50%;background:var(--mint);width:34px;height:34px}
+.q{border-left:5px solid var(--coral);padding:4px 0 4px 14px;margin:14px 0 0}
+.q b{font-family:"Jua",sans-serif;font-weight:400}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>코드 검색기 · 기획안</h1>
+<p class="lead">지금까지와 같은 순서입니다. <b>① 기획</b>(이 페이지) → <b>② 기능·화면 결정</b> → <b>③ 제작</b> → <b>④ 교재·사전과 연결</b>. "거의 모든 코드"를 손으로 입력할 수는 없어서, <b>코드 이름을 해석해 운지를 계산하는 엔진</b>을 먼저 만들어 시험했습니다. 맨 아래 <a href="#proto">시제품</a>에서 직접 검색해 볼 수 있습니다.</p>
+</div></header>
+
+<main>
+<section class="band alt"><div class="wrap">
+<h2>1. 전략</h2>
+<p class="sub">코드 사전은 <b>"이 키에서 무엇을 치나"</b>를 위한 책이고, 검색기는 <b>"악보의 이 코드, 어떻게 잡지?"</b>를 3초 안에 푸는 도구입니다. 둘은 역할이 다릅니다.</p>
+<div class="g3">
+<div class="box"><h3>목표</h3><ul><li>악보에 나온 <b>어떤 표기든</b>(CM7, C△7, Cmaj7) 같은 코드로 알아듣기</li><li>운지를 <b>쉬운 것부터</b> 여러 개 보여 주기</li><li>막히면 <b>쉬운 길</b>(카포, 바레 없는 대체)을 함께 제시</li></ul></div>
+<div class="box"><h3>대상과 상황</h3><ul><li><b>단원</b>: 연습 중 폰으로. 큰 글씨, 한 손 입력</li><li><b>리더</b>: 콘티 준비할 때 낯선 코드 확인, 단원에게 공유</li><li><b>합주 중</b>: 보면대 위 태블릿에서 빠르게</li></ul></div>
+<div class="box"><h3>기대 효과</h3><ul><li>F#m7♭5, B♭/D 같은 코드에서 연습이 멈추지 않음</li><li>"바레 못 해서 못 쳐요"를 대체 코드로 해결</li><li>코드 사전·교재와 같은 그림이라 따로 배울 것이 없음</li></ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>2. 범위: "거의 모든 코드"의 기준</h2>
+<p class="sub">근음 12개 × 코드 종류 33개 × 베이스 음(슬래시) 12개. 종류는 찬양 악보와 일반 코드북에 나오는 것을 모두 넣고, 재즈 전용(♯11 텐션 겹침, 알터드 등)은 2단계로 미룹니다.</p>
+<div class="stat" id="stat"></div>
+<div class="tw"><table id="qtab"></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>3. 엔진: 세 단계</h2>
+<p class="sub">이름을 받으면 <b>해석 → 생성 → 정렬</b>을 거칩니다. 자동 계산만 쓰면 이상한 모양이 1위로 올라오는 일이 생겨서, 코드 사전처럼 <b>검증된 표준 모양을 먼저 올리는 하이브리드</b>로 갑니다.</p>
+<div class="flow">
+<div class="box"><h3>이름 해석기</h3><p>근음, 종류, 슬래시 베이스를 분리합니다. 같은 코드의 다른 표기 80여 개를 하나로 모읍니다. 예: CM7 · C△7 · Cmaj7 → <b>Cmaj7</b>, Bø → <b>Bm7♭5</b>, C2 → <b>Cadd9</b>. 모르는 표기는 "아직 몰라요"로 솔직하게 답합니다.</p></div>
+<div class="box"><h3>운지 생성기</h3><p>6줄 × 0~15프렛을 훑어 규칙에 맞는 모양을 모두 찾습니다.</p><ul><li>4프렛 안, 손가락 4개 이하 (바레 인식)</li><li>필수 음 포함, 맨 아래 음 = 근음(슬래시면 그 음)</li><li>4줄 이상 울림, 중간 뮤트는 1줄까지</li></ul></div>
+<div class="box"><h3>정렬기</h3><p>쉬운 순서로 세웁니다. 기준은 위치(낮은 프렛), 손가락 수, 바레, 뮤트, 늘림입니다. 같은 자리 모양만 나오지 않게 <b>넥 위치별로 섞어</b> 8개를 고르고, Lv1~3을 붙입니다.</p></div>
+<div class="box"><h3>표준 모양 우선</h3><p>코드 사전의 검증된 모양 47개와 표준 코드북 모양을 <b>"표준"</b> 표시와 함께 맨 앞에 둡니다. 코드 사전에 있는 모양이면 그 페이지로 연결합니다.</p></div>
+</div>
+<div class="q"><b>시험 결과</b>: 표준 모양 79개를 <b>79개 모두</b> 재현했고, 그중 77개가 상위 자리(표준 개수 안)에 왔습니다. 표기 20종(CM7, Bø, C#m7(b5), Csus, C(add9), B♭/D 등)을 모두 맞게 해석했습니다. 남은 숙제: 표준 목록에 없는 희귀 코드는 자동 정렬에 맡기므로 <b>"정답 같지만 어색한" 모양</b>이 섞일 수 있습니다. 표준 목록을 넓혀 줄이겠습니다.</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>4. 기능 범위</h2>
+<div class="tw"><table>
+<thead><tr><th>기능</th><th>무엇을</th><th>제안</th></tr></thead>
+<tbody>
+<tr><td><b>즉시 검색</b></td><td>입력하는 대로 결과. 별칭 해석("CM7 → Cmaj7로 찾았어요")</td><td><span class="pill tag-mvp">1차</span></td></tr>
+<tr><td><b>구성음 표시</b></td><td>구성음과 음 역할(R · 3 · 5 · 7 · 9). 바뀐 음은 산호색</td><td><span class="pill tag-mvp">1차</span></td></tr>
+<tr><td><b>운지 여러 개</b></td><td>쉬운 순 8개, 넥 위치 섞기, Lv1~3, "표준" 표시</td><td><span class="pill tag-mvp">1차</span></td></tr>
+<tr><td><b>쉬운 길 제안</b></td><td>바레가 필요하면 "카포 3 + G 모양", "바레 없이 Fmaj7"</td><td><span class="pill tag-mvp">1차</span></td></tr>
+<tr><td><b>버튼 입력</b></td><td>폰에서 근음 12 + 종류 칩을 눌러 입력 (#, ♭ 타이핑 불필요)</td><td><span class="pill tag-mvp">1차</span></td></tr>
+<tr><td><b>콘티 모드</b></td><td>"G D/F# Em C" 한 줄을 붙여 넣으면 다이어그램이 한 줄로. 키 올리기·내리기, 카포 추천, 인쇄</td><td><span class="pill tag-mvp">1차 추천</span></td></tr>
+<tr><td><b>코드 사전 연결</b></td><td>같은 모양이 사전에 있으면 "코드 사전 G 키 4 앵커"로 이동</td><td><span class="pill tag-mvp">1차</span></td></tr>
+<tr><td><b>소리 듣기</b></td><td>운지를 눌러 스트럼 소리 재생 (브라우저 합성음)</td><td><span class="pill tag-p2">2차</span></td></tr>
+<tr><td><b>역검색</b></td><td>지판을 직접 찍으면 코드 이름 알려 주기</td><td><span class="pill tag-p2">2차</span></td></tr>
+<tr><td><b>최근·즐겨찾기</b></td><td>이 기기에 최근 검색 저장</td><td><span class="pill tag-p2">2차</span></td></tr>
+<tr><td><b>재즈 텐션 전체</b></td><td>7♯11, 13♭9, 알터드 등</td><td><span class="pill tag-no">보류</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>5. 화면 후보</h2>
+<div class="cand">
+<div class="box rec"><h3>F1 · 검색창 + 버튼 패드</h3>
+<div class="mock"><div class="in">코드 이름 (예: Cadd9)</div><div class="keys"><span>C</span><span>C#</span><span>D</span><span>E♭</span><span>E</span><span>F</span><span>F#</span><span>G</span><span>A♭</span><span>A</span><span>B♭</span><span>B</span></div><div class="qs"><span>m</span><span>7</span><span>maj7</span><span>m7</span><span>sus4</span><span>add9</span><span>/베이스</span><span>더보기</span></div><div class="row"><i>운지 1</i><i>운지 2</i><i>운지 3</i></div></div>
+<p class="pro"><b>장점</b> 키보드로 빠르게, 폰에서는 버튼으로. 둘 다 됨</p><p class="con"><b>약점</b> 화면 위쪽을 패드가 차지 (접기 버튼으로 해결)</p></div>
+<div class="box"><h3>F2 · 검색창만</h3>
+<div class="mock"><div class="in">코드 이름 (예: Cadd9)</div><div class="row"><i>운지 1</i><i>운지 2</i><i>운지 3</i></div><div class="row"><i>운지 4</i><i>운지 5</i><i>운지 6</i></div></div>
+<p class="pro"><b>장점</b> 가장 단순, 결과가 넓게 보임</p><p class="con"><b>약점</b> 폰에서 #, ♭, △ 입력이 번거로움</p></div>
+<div class="box"><h3>F3 · 콘티 모드</h3>
+<div class="mock"><div class="in">G  D/F#  Em  C  |  카포 2</div><div class="ln">G · D/F# · Em · C &nbsp; <span style="color:var(--coral)">키 ↑↓ · 카포 추천 · 인쇄</span></div><div class="row"><i>G</i><i>D/F#</i><i>Em</i><i>C</i></div></div>
+<p class="pro"><b>장점</b> 찬양팀 실무에 바로 맞음. 한 곡 코드를 한 장으로</p><p class="con"><b>약점</b> 코드 하나를 깊게 보는 데는 F1이 나음 → 탭으로 함께</p></div>
+</div>
+<p class="sub" style="margin-top:12px">추천: <b>F1을 기본 화면</b>으로, <b>콘티 모드(F3)를 두 번째 탭</b>으로 둡니다. 콘티 모드의 코드를 누르면 F1 상세로 넘어갑니다.</p>
+</div></section>
+
+<section class="band" id="proto"><div class="wrap">
+<h2>6. 시제품: 엔진 시험</h2>
+<p class="sub">실제 엔진입니다(화면 디자인은 아직 시안). 아무 코드나 입력해 보세요. 결과가 이상한 코드를 알려 주시면 제작 때 표준 목록에 넣겠습니다.</p>
+<div class="proto">
+<div class="sbox"><input id="q" value="Cadd9" aria-label="코드 이름" autocomplete="off" spellcheck="false"></div>
+<div class="ex" id="ex"></div>
+<div id="out"></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>7. 결정해 주실 것</h2>
+<ol class="steps">
+<li><div><b>화면</b>: F1 + 콘티 모드 탭 (추천) / F1만 / F2만</div></li>
+<li><div><b>1차 기능</b>: 위 표의 "1차" 7개 (추천). 소리 듣기를 1차로 당길지</div></li>
+<li><div><b>표기 기준</b>: 결과 이름을 <b>Cmaj7 · Cm7♭5</b>(국제 표기, 추천)로 할지, 국내 악보에 흔한 <b>CM7 · Cm7(♭5)</b>로 할지</div></li>
+<li><div><b>"C2"의 해석</b>: 국내 찬양 악보의 C2는 보통 add9(3음 유지)입니다. 추천은 <b>Cadd9로 보여 주되 "Csus2일 수도"를 함께 안내</b></div></li>
+</ol>
+</div></section>
+</main>
+
+<script>
+{
+/* chord finder engine prototype: parse -> pitch set -> generate & rank guitar voicings */
+const E={};
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+/* quality table: canonical, aliases, required intervals, optional intervals, label */
+const Q=[
+ ['',['','M','maj','major'],[0,4],[7],'메이저'],
+ ['m',['m','min','mi','-','minor'],[0,3],[7],'마이너'],
+ ['5',['5','power'],[0,7],[],'파워 코드'],
+ ['sus4',['sus4','sus'],[0,5],[7],'서스4'],
+ ['sus2',['sus2'],[0,2],[7],'서스2'],
+ ['add9',['add9','add2','2'],[0,4,2],[7],'애드9'],
+ ['madd9',['madd9','m(add9)','madd2','m2'],[0,3,2],[7],'마이너 애드9'],
+ ['6',['6'],[0,4,9],[7],'식스'],
+ ['m6',['m6','min6','-6'],[0,3,9],[7],'마이너 식스'],
+ ['6/9',['6/9','69','6add9'],[0,4,9,2],[7],'식스 나인'],
+ ['7',['7','dom7'],[0,4,10],[7],'세븐'],
+ ['maj7',['maj7','M7','ma7','△7','Δ7','△','Δ','j7'],[0,4,11],[7],'메이저 세븐'],
+ ['m7',['m7','min7','mi7','-7'],[0,3,10],[7],'마이너 세븐'],
+ ['mmaj7',['mmaj7','m(maj7)','mM7','m△7','-maj7','minmaj7'],[0,3,11],[7],'마이너 메이저 세븐'],
+ ['7sus4',['7sus4','7sus','sus47'],[0,5,10],[7],'세븐 서스4'],
+ ['7sus2',['7sus2'],[0,2,10],[7],'세븐 서스2'],
+ ['m7b5',['m7b5','m7(b5)','ø','ø7','m7-5','-7b5'],[0,3,6,10],[],'하프 디미니시'],
+ ['dim',['dim','°','o','mb5'],[0,3,6],[],'디미니시'],
+ ['dim7',['dim7','°7','o7'],[0,3,6,9],[],'디미니시 세븐'],
+ ['aug',['aug','+','#5','+5'],[0,4,8],[],'오그멘티드'],
+ ['7#5',['7#5','aug7','+7','7+5','7(#5)'],[0,4,8,10],[],'세븐 샵5'],
+ ['7b5',['7b5','7(b5)','7-5'],[0,4,6,10],[],'세븐 플랫5'],
+ ['9',['9','7(9)','dom9'],[0,4,10,2],[7],'나인'],
+ ['maj9',['maj9','M9','△9','maj7(9)'],[0,4,11,2],[7],'메이저 나인'],
+ ['m9',['m9','min9','-9','m7(9)'],[0,3,10,2],[7],'마이너 나인'],
+ ['7b9',['7b9','7(b9)'],[0,4,10,1],[7],'세븐 플랫9'],
+ ['7#9',['7#9','7(#9)'],[0,4,10,3],[7],'세븐 샵9'],
+ ['add11',['add11','add4'],[0,4,5],[7],'애드11'],
+ ['11',['11','7(11)'],[0,10,5],[7,2],'일레븐'],
+ ['m11',['m11','min11','-11','m7(11)'],[0,3,10,5],[7,2],'마이너 일레븐'],
+ ['maj7#11',['maj7#11','M7#11','maj7(#11)'],[0,4,11,6],[7],'메이저 세븐 샵11'],
+ ['13',['13','7(13)'],[0,4,10,9],[7,2],'서틴'],
+ ['m7add11',['m7add11','m7add4'],[0,3,10,5],[7],'마이너 세븐 애드11'],
+];
+const AL={};Q.forEach(q=>q[1].forEach(a=>{if(!(a.toLowerCase() in AL)||a===a.toLowerCase())AL[a]=q}));
+E.Q=Q;
+function normQ(s){return s.replace(/\s/g,'').replace(/[()]/g,m=>m).replace(/♯/g,'#').replace(/♭/g,'b')}
+function findQ(s){ // case-sensitive first (M7 vs m7), then insensitive for words
+ if(s in AL)return AL[s];
+ const noPar=s.replace(/[()]/g,'');if(noPar in AL)return AL[noPar];
+ const lo=noPar.toLowerCase();for(const q of Q)for(const a of q[1])if(a.length>1&&a.toLowerCase()===lo&&!/^M/.test(a))return q;
+ return null}
+E.parse=function(input){let s=input.trim().replace(/♯/g,'#').replace(/♭/g,'b').replace(/\s+/g,'');
+ const m=s.match(/^([A-Ga-g])([#b]?)(.*)$/);if(!m)return {err:'코드 이름은 A~G로 시작해야 해요'};
+ const L=m[1].toUpperCase();let r=(NOTE[L]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12)%12;const flat=m[2]==='b'||(m[2]===''&&'F'===L);
+ let rest=m[3],bass=null,bn=null;
+ const sl=rest.match(/^(.*)\/([A-Ga-g])([#b]?)$/);
+ if(sl&&!/^6$/.test(sl[1])){rest=sl[1];const B=sl[2].toUpperCase();bass=(NOTE[B]+(sl[3]==='#'?1:sl[3]==='b'?-1:0)+12)%12;bn=B+(sl[3]==='#'?'#':sl[3]==='b'?'♭':'')}
+ const q=findQ(rest);if(!q)return {err:`"${rest}" 종류는 아직 몰라요`};
+ const rn=L+(m[2]==='#'?'#':m[2]==='b'?'♭':'');
+ const tones=[...new Set([...q[2],...q[3]].map(i=>(i+r)%12))];if(bass!==null&&!tones.includes(bass))tones.push(bass);
+ return {root:r,rn,q:q[0],qname:q[4],name:rn+q[0]+(bn?'/'+bn:''),req:q[2].map(i=>(i+r)%12),opt:q[3].map(i=>(i+r)%12),ints:[...q[2],...q[3]],tones,bass:bass===null?r:bass,slash:bass!==null,bn,flat:m[2]==='b'}};
+const TUNE=[40,45,50,55,59,64];
+/* fingering: returns {fingers:[..], barre:{fr,a,b}|null, n} or null if unplayable */
+function finger(F){const idx=F.map((f,i)=>[f,i]).filter(([f])=>f>0);if(!idx.length)return {fingers:F.map(()=>0),barre:null,n:0,b2:false};
+ const mn=Math.min(...idx.map(x=>x[0]));let barre=null,rest=idx;const fingers=F.map(()=>0);
+ const atM=idx.filter(x=>x[0]===mn),topBar=idx.length<=4&&atM.length>=2&&Math.max(...atM.map(x=>x[1]))===5&&Math.max(...atM.map(x=>x[1]))-Math.min(...atM.map(x=>x[1]))+1===atM.length&&(()=>{const a=Math.min(...atM.map(x=>x[1]));for(let i=a;i<=5;i++)if(F[i]<mn)return false;return true})();
+ if(idx.length>4||topBar){const atMin=atM;if(atMin.length<2)return null;
+  const a=Math.min(...atMin.map(x=>x[1])),b=Math.max(...atMin.map(x=>x[1]));
+  for(let i=a;i<=b;i++)if(F[i]<mn)return null;
+  barre={fr:mn,a,b};atMin.forEach(([f,i])=>fingers[i]=1);rest=idx.filter(x=>x[0]>mn)}
+ // second mini-barre: 2+ notes on the same fret, adjacent strings, highest fret group (A-shape ring barre)
+ let b2=false;const groups={};rest.forEach(([f,i])=>(groups[f]=groups[f]||[]).push(i));
+ let units=rest.map(x=>[x]);
+ if(rest.length>(barre?3:4)){const fs=Object.keys(groups).map(Number).sort((x,y)=>y-x);const g=groups[fs[0]];
+  if(g.length>=2&&Math.max(...g)-Math.min(...g)===g.length-1){b2=true;units=[...rest.filter(x=>x[0]!==fs[0]).map(x=>[x]),g.map(i=>[fs[0],i])]}}
+ if(units.length>(barre?3:4))return null;
+ units.sort((p,q)=>p[0][0]-q[0][0]||p[0][1]-q[0][1]);const start=barre?2:1;
+ const assign=byFret=>{let next=start;const out=[];for(const u of units){let want=byFret?1+(u[0][0]-mn):next;want=Math.max(want,next);if(want>4)return null;out.push(want);next=want+1}return out};
+ const fs=assign(true)||assign(false);if(!fs)return null;units.forEach((u,k)=>u.forEach(([,i])=>fingers[i]=fs[k]));
+ return {fingers,barre,n:(barre?1:0)+units.length,b2}}
+E.finger=finger;
+E.voicings=function(c,{max=8,favs=[]}={}){const set=new Set(c.tones),out=[];
+ for(let s=0;s<=12;s++){const opts=TUNE.map(t=>{const o=[-1];if(set.has(t%12)&&s<=4)o.push(0);for(let f=Math.max(1,s);f<=s+3;f++)if(set.has((t+f)%12))o.push(f);return o});
+  const F=[0,0,0,0,0,0];
+  (function rec(i){if(i<6){for(const f of opts[i]){F[i]=f;rec(i+1)}return}
+   const snd=F.map((f,i)=>f<0?null:(TUNE[i]+f)%12),cnt=snd.filter(x=>x!==null).length;if(cnt<4)return;
+   const first=F.findIndex(f=>f>=0),last=5-[...F].reverse().findIndex(f=>f>=0);
+   let inner=0;for(let i=first;i<=last;i++)if(F[i]<0)inner++;if(inner>1)return;
+   if(snd[first]!==c.bass)return;
+   const pcs=new Set(snd.filter(x=>x!==null));for(const r of c.req)if(!pcs.has(r))return;
+   if(c.slash&&!pcs.has(c.root))return;
+   const fr=F.filter(f=>f>0);const mn=fr.length?Math.min(...fr):0,mx=fr.length?Math.max(...fr):0;if(mx-mn>3)return;
+   if(fr.length&&F.some(f=>f===0)&&mn>5)return;
+   const fg=finger(F);if(!fg)return;
+   const key=F.join(',');if(out.some(v=>v.key===key))return;
+   const opens=F.filter(f=>f===0).length,lowM=first,topM=5-last;
+   const fullBar=fg.barre&&fg.barre.b-fg.barre.a>=3;
+   let sc=(mn>3?(mn-3)*0.8:0)+fg.n*0.5+(fullBar?1.5:fg.barre?0.8:0)+(fg.b2?0.6:0)+inner*1.5+topM*1.3+lowM*0.25+(mx-mn>=3?1:0)-cnt*0.3-(mn<=3?opens*0.15:0);
+   if(c.opt.length&&c.opt.some(o=>!pcs.has(o)))sc+=0.3;
+   for(let i=1;i<5;i++)if(F[i]===0&&F[i-1]>0&&F[i+1]>0&&Math.max(F[i-1],F[i+1])>=3)sc+=1;
+   const shape=F.some(f=>f>9)?F.map(f=>f<0?'x':f).join('-'):F.map(f=>f<0?'x':f).join('');const fav=favs.includes(shape);if(fav)sc-=5;
+   out.push({key,shape,F:F.slice(),fg,sc,mn,mx,fav,lv:fullBar||mn>=5?3:(fg.n>=4||fg.barre||fg.b2||inner||mx>=5||mx-mn>=3?2:1)})})(0)}
+ out.sort((a,b)=>a.sc-b.sc);
+ // diversity: best 4 overall, then the best of each other neck zone
+ const zone=v=>v.mn<=3?0:v.mn<=6?1:v.mn<=9?2:3;const pick=out.slice(0,4);
+ for(const z of [0,1,2,3]){if(pick.length>=max)break;if(pick.some(p=>zone(p)===z))continue;const v=out.find(o=>zone(o)===z);if(v)pick.push(v)}
+ for(const v of out){if(pick.length>=max)break;if(!pick.includes(v))pick.push(v)}
+ pick.sort((a,b)=>a.sc-b.sc);
+ return {all:out.length,list:pick}};
+E.name=(pc,flat)=>(flat?FLAT:SHARP)[pc];
+
+
+const FAV={
+ 'C':['x32010','x35553'],'G':['320003','320033','355433'],'D':['xx0232','x57775'],'A':['x02220','577655'],'E':['022100','x79997'],'F':['133211','xx3211'],'B':['x24442','799877'],'Bb':['x13331','688766'],'Eb':['x68886','xx1343'],'Ab':['466544'],'Db':['x46664'],'F#':['244322'],
+ 'Am':['x02210','577555'],'Em':['022000','x79987'],'Dm':['xx0231','x57765'],'Bm':['x24432','799777'],'F#m':['244222'],'C#m':['x46654'],'G#m':['466444'],'Cm':['x35543'],'Gm':['355333'],'Fm':['133111'],
+ 'Cadd9':['x32033','x32030'],'Dsus4':['xx0233'],'Dsus2':['xx0230'],'Asus2':['x02200'],'Asus4':['x02230'],'Esus4':['022200'],'Gsus4':['3x0013'],'Csus2':['x30033'],
+ 'Em7':['022033','020000','022030'],'Am7':['x02010'],'Dm7':['xx0211'],'Bm7':['x20202','x24232'],'F#m7':['2x2220','242222'],'C#m7':['x42100','x46454'],
+ 'G7':['320001'],'D7':['xx0212'],'A7':['x02020'],'E7':['020100'],'B7':['x21202'],'C7':['x32310'],
+ 'Cmaj7':['x32000'],'Fmaj7':['xx3210'],'Gmaj7':['3x0002'],'Dmaj7':['xx0222'],'Amaj7':['x02120'],'Emaj7':['021100'],
+ 'D/F#':['2x0232'],'G/B':['x20003','x20033'],'C/E':['032010'],'A/C#':['x42220'],'E/G#':['4x2100'],'Dsus4/F#':['2x0233'],'A7sus4':['x02033','x02030'],'Eadd9':['024100'],'Fadd9':['xx3213'],'Gmaj7/B':[]
+};
+const PCN=['C','C#','D','E♭','E','F','F#','G','A♭','A','B♭','B'];
+const DEG={0:'R',1:'♭9',2:'9',3:'m3',4:'3',5:'4',6:'♭5',7:'5',8:'♯5',9:'6',10:'7',11:'M7'};
+const CORE=new Set(['R','3','m3','5']);
+const FAVK={};Object.entries(FAV).forEach(([n,a])=>{const c=E.parse(n);if(!c.err)FAVK[c.root+'|'+c.q+'|'+c.bass]=a});
+const favOf=c=>FAVK[c.root+'|'+c.q+'|'+c.bass]||[];
+function dia(v,c){const L=26,R=124,T=40,FH=26,N=4,gap=(R-L)/5,xs=i=>L+gap*i,F=v.F;
+ const fr=F.filter(x=>x>0),mx=Math.max(...fr,0),base=mx>4?Math.min(...fr):1,H=T+N*FH+30;let s='';
+ for(let k=0;k<=N;k++)s+=`<line class="${k===0&&base===1?'nut':'fr'}" stroke-width="${k===0&&base===1?7:2.4}" x1="${L-2}" x2="${R+2}" y1="${T+k*FH}" y2="${T+k*FH}"/>`;
+ for(let i=0;i<6;i++)s+=`<line class="str" stroke-width="${2.4-i*.22}" x1="${xs(i)}" x2="${xs(i)}" y1="${T}" y2="${T+N*FH}"/>`;
+ if(base>1)s+=`<text class="bf" x="${L-15}" y="${T+FH*.5+5}" text-anchor="end">${base}</text>`;
+ const b=v.fg.barre;if(b){const y=T+(b.fr-base+.5)*FH;s+=`<rect class="bar" x="${xs(b.a)-11}" y="${y-11}" width="${xs(b.b)-xs(b.a)+22}" height="22" rx="11"/>`}
+ F.forEach((f,i)=>{const x=xs(i);
+  if(f<0){s+=`<g class="mu" stroke-width="3"><line x1="${x-5}" y1="${T-21}" x2="${x+5}" y2="${T-11}"/><line x1="${x-5}" y1="${T-11}" x2="${x+5}" y2="${T-21}"/></g>`;return}
+  const pc=(TUNE[i]+f)%12,root=pc===c.root,d=DEG[(pc-c.root+12)%12];
+  s+=`<text class="dg ${CORE.has(d)?'':'x'}" x="${x}" y="${T+N*FH+20}">${d}</text>`;
+  if(f===0){s+=`<circle class="${root?'opr':'op'}" stroke-width="2.6" cx="${x}" cy="${T-16}" r="5.5"/>`;return}
+  const y=T+(f-base+.5)*FH,onBar=b&&f===b.fr&&i>=b.a&&i<=b.b&&v.fg.fingers[i]===1;
+  if(onBar&&i!==b.a){if(root)s+=`<circle class="rt" cx="${x}" cy="${y}" r="6"/>`;return}
+  s+=`<circle class="${root?'rt':'dt'}" cx="${x}" cy="${y}" r="11"/><text class="fn" x="${x}" y="${y+5.3}">${v.fg.fingers[i]||''}</text>`});
+ return `<svg class="ch" viewBox="-8 0 158 ${H}" role="img" aria-label="${c.name} 운지">${s}</svg>`}
+const hard=v=>!v||v.lv>=3||v.fg.barre||v.fg.b2;
+function easy(c,best){const tips=[];if(!(hard(best)||(['','m'].includes(c.q)&&best.lv>=2)))return tips;
+ const PEN=c.q==='m'||c.q==='m7'?[[4,0],[9,0],[2,1]]:[[7,0],[2,0],[0,1],[9,2],[4,2]];let cap=null;
+ for(const [sr,pen] of PEN){k=(c.root-sr+12)%12;if(k<1||k>7)continue;const sb=(c.bass-k+12)%12;const sc={...c,root:sr,bass:sb,req:c.req.map(x=>(x-k+12)%12),opt:c.opt.map(x=>(x-k+12)%12),tones:c.tones.map(x=>(x-k+12)%12)};
+  const fv=favOf(sc);if(!fv.length)continue;const v=E.voicings(sc,{max:1,favs:fv}).list[0];if(!v||hard(v))continue;
+  const score=k+pen;if(!cap||score<cap.score)cap={score,k,nm:PCN[sr]+qd(c.q)+(c.slash?'/'+PCN[sb]:'')}}
+ if(cap)tips.push(`<b>카포 ${cap.k}</b> + <b>${cap.nm}</b> 모양`);
+ const alt=c.q===''?['maj7','add9','sus2','7']:c.q==='m'?['m7','madd9']:[];
+ for(const q of alt){const a=E.parse(c.rn.replace('♭','b')+q+(c.slash?'/'+c.bn.replace('♭','b'):''));if(a.err)continue;const v=E.voicings(a,{max:1,favs:favOf(a)}).list[0];if(v&&!hard(v)){tips.push(`바레 없이 <b>${dn(a)}</b> (비슷한 소리)`);break}}
+ return tips}
+const qd=q=>q.replace(/b(5|9)/g,'♭$1').replace(/#(5|9|11)/g,'♯$1');
+const dn=c=>c.rn+qd(c.q)+(c.slash?'/'+c.bn:'');
+function run(){const raw=document.getElementById('q').value;const out=document.getElementById('out');if(!raw.trim()){out.innerHTML='';return}
+ const c=E.parse(raw);if(c.err){out.innerHTML=`<p class="err">${c.err}</p>`;return}
+ const t0=performance.now();const r=E.voicings(c,{max:8,favs:favOf(c)});const ms=Math.round(performance.now()-t0);
+ const ints=[...new Set(c.ints)].sort((a,b)=>a-b);
+ const tones=ints.map(i=>{const d=DEG[i];return `<span class="${CORE.has(d)?'':'x'}">${PCN[(c.root+i)%12]}<i>${d}${c.opt.includes((c.root+i)%12)&&!c.req.includes((c.root+i)%12)?' (생략 가능)':''}</i></span>`}).join('')+(c.slash&&!ints.some(i=>(c.root+i)%12===c.bass)?`<span>${PCN[c.bass]}<i>베이스</i></span>`:'');
+ const tips=easy(c,r.list[0]);
+ const typed=raw.trim().replace(/\s/g,'');
+ out.innerHTML=`<div class="res"><h3>${dn(c)}<small>${c.qname}${c.slash?' · 베이스 '+c.bn:''}</small></h3>
+ ${typed.replace(/♭/g,'b')!==c.name.replace(/♭/g,'b')?`<p class="alias">"${typed}"를 <b>${dn(c)}</b>(으)로 찾았어요${/^[A-G][#b♭]?2$/.test(typed)?' · 악보에 따라 sus2일 수도 있어요':''}</p>`:''}
+ <div class="tones">${tones}</div>
+ ${tips.length?`<div class="tips">${tips.map(t=>`<div>쉬운 길: ${t}</div>`).join('')}</div>`:''}
+ <div class="vs">${r.list.map((v,k)=>`<div class="v"><span class="no">${k+1}</span>${dia(v,c)}<span class="lv${v.fav?' std':''}">${v.fav?'표준 · ':''}Lv${v.lv}</span><span class="lv">${v.mn<=1&&v.F.some(f=>f===0)?'개방':v.mn+'프렛'}</span></div>`).join('')||'<p class="err">이 범위에서 칠 수 있는 운지를 못 찾았어요</p>'}</div>
+ <p class="meta">가능한 운지 ${r.all}개 중 ${r.list.length}개 · 계산 ${ms}ms</p></div>`}
+document.getElementById('q').addEventListener('input',run);
+document.getElementById('ex').innerHTML=['Cadd9','CM7','B♭','F#m7♭5','D/F#','Bø','G7sus4','E♭maj9','C2','Dsus4/F#','Am11','Abdim7'].map(x=>`<button>${x}</button>`).join('');
+document.getElementById('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.getElementById('q').value=b.textContent;run()});
+run();
+/* coverage stats + quality table */
+const GR=[['기본 3화음',['','m','5','aug','dim']],['sus · add',['sus2','sus4','add9','madd9','add11']],['6 · 7',['6','m6','7','maj7','m7','mmaj7','7sus4','7sus2','m7b5','dim7','7#5','7b5','6/9']],['텐션',['9','maj9','m9','7b9','7#9','11','m11','m7add11','maj7#11','13']]];
+const qn=E.Q.length,al=E.Q.reduce((s,q)=>s+q[1].length,0);
+document.getElementById('stat').innerHTML=[[12,'근음'],[qn,'코드 종류'],[al,'표기 별칭'],[12*qn*12,'이름 조합 (슬래시 포함)']].map(([n,l])=>`<div><b>${n.toLocaleString()}</b><span>${l}</span></div>`).join('');
+document.getElementById('qtab').innerHTML=`<thead><tr><th>묶음</th><th>종류 (C 기준, 같은 뜻의 다른 표기)</th></tr></thead><tbody>${GR.map(([g,qs])=>`<tr><td><b>${g}</b></td><td>${qs.map(q=>{const d=E.Q.find(x=>x[0]===q);return `<b>C${q}</b> <span style="color:var(--soft);font-size:13.5px">${d[1].filter(a=>a!==q&&a!=='').slice(0,3).map(a=>'C'+a).join(' · ')}</span>`}).join(' &nbsp;/&nbsp; ')}</td></tr>`).join('')}<tr><td><b>슬래시</b></td><td>모든 코드 + /베이스 음 (예: <b>G/B</b>, <b>Dsus4/F#</b>, <b>Cadd9/E</b>)</td></tr></tbody>`;
+}
+</script>
+</body>
+</html>
