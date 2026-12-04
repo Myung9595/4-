@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>찬양팀 코드 사전 기획안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE everyday learning: a planning sheet the teacher reads before approving the chord dictionary
+   IDEA a printed worship songbook appendix, set in the same round mono style as the strumming books
+   PICTURE the chord boxes themselves: three diagram styles drawn with real shapes, then two page layouts with real chords
+   COLOUR white, ink #22283a, coral for root notes, mint ring for anchor fingers, part pastels for key tabs
+   TYPE Jua for chord names, numbers and labels + Gowun Dodum for explanations
+   LAYOUT plan summary, then candidates side by side, then the recommendation; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#22283a,#ecebe6);--soft:light-dark(#646a7e,#a0a3b0);--line:light-dark(#e6e4ee,#2b2f3a);--plate:light-dark(#fbfaf7,#1a1d25);--coral:light-dark(#e8503f,#ff8a7e);--mint:light-dark(#c4ebdf,#2d5a4f);--mintd:light-dark(#2f9c7d,#7fd8bd);--butter:light-dark(#ffe7a0,#55491f);--sky:light-dark(#cfd8f6,#2f3a63);--peach:light-dark(#ffd2c8,#5e2f29);--gray:light-dark(#e4e4ea,#30333d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--plate)}
+h1{font:400 clamp(30px,4.6vw,46px)/1.12 "Jua",sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:400 clamp(24px,3vw,32px)/1.2 "Jua",sans-serif;margin:0 0 6px}
+h3{font:400 21px/1.25 "Jua",sans-serif;margin:0 0 4px}
+.lead{max-width:72ch;color:var(--soft);margin:0}
+.lead b,.sub b{color:var(--ink)}
+.sub{color:var(--soft);margin:0 0 18px;max-width:72ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.box{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.alt .box{border-color:transparent}
+.box ul{margin:6px 0 0;padding-left:1.1em}
+.box li{margin:2px 0}
+.tag{display:inline-block;font:400 14px/1 "Jua",sans-serif;border-radius:99px;padding:6px 11px;margin:0 6px 6px 0}
+.c0{background:var(--gray)}.c1{background:var(--mint)}.c2{background:var(--sky)}.c3{background:var(--peach)}.c4{background:var(--butter)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font:400 15px "Jua",sans-serif;color:var(--soft)}
+td b{font:400 16px "Jua",sans-serif}
+.tw{overflow-x:auto}
+.cand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.cand .box h3 span{font-size:15px;color:var(--soft);margin-left:6px}
+.rec{outline:3px solid var(--coral);outline-offset:-3px}
+.rec h3::after{content:"추천";font:400 13px/1 "Jua",sans-serif;background:var(--coral);color:#fff;border-radius:99px;padding:4px 9px;margin-left:8px;vertical-align:3px}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;margin:10px 0 6px}
+.shapes figure{margin:0;text-align:center}
+.shapes figcaption{font:400 17px/1.1 "Jua",sans-serif}
+.shapes figcaption small{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.ch{display:block;width:100%;height:auto;color:var(--ink)}
+.ch .str{stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-linecap:round}
+.ch .fr{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-linecap:round}
+.ch .nut{stroke:var(--ink);stroke-linecap:round}
+.ch .dt{fill:var(--ink)}
+.ch .rt{fill:var(--coral)}
+.ch .an{fill:none;stroke:var(--mintd)}
+.ch .fn{fill:var(--bg);font:400 15px "Jua",sans-serif;text-anchor:middle}
+.ch .op{fill:none;stroke:var(--ink)}
+.ch .mu{stroke:color-mix(in srgb,var(--ink) 50%,transparent);stroke-linecap:round}
+.ch .bf{fill:var(--soft);font:400 14px "Jua",sans-serif}
+.ch .tb{fill:var(--soft);font:400 12px "Jua",sans-serif;text-anchor:middle}
+.ch .bar{fill:var(--ink)}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.pro,.con{font-size:14.5px;margin:6px 0 0}
+.pro b{color:var(--mintd);font-family:"Jua",sans-serif;font-weight:400}
+.con b{color:var(--coral);font-family:"Jua",sans-serif;font-weight:400}
+/* layout mocks */
+.mock{background:var(--plate);border-radius:14px;padding:12px;margin:10px 0 4px}
+.krow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kc{background:var(--bg);border-radius:10px;padding:6px 4px 4px;text-align:center}
+.kc .nn{font:400 13px/1 "Jua",sans-serif;border-radius:99px;padding:3px 7px;display:inline-block}
+.kc .nm{font:400 15px/1.2 "Jua",sans-serif;margin:4px 0 0}
+.kc .vv{font:400 11.5px/1.25 "Gowun Dodum",sans-serif;color:var(--soft)}
+.prog{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font:400 13.5px/1 "Jua",sans-serif}
+.prog span{background:var(--bg);border-radius:99px;padding:6px 10px}
+.prog em{font-style:normal;color:var(--coral)}
+.frow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.frow .kc .nm{font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--soft);margin:4px 0 16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font:400 17px/34px "Jua",sans-serif;text-align:center;border-radius:50%;background:var(--mint);width:34px;height:34px}
+.q{border-left:5px solid var(--coral);padding:4px 0 4px 14px;margin:12px 0}
+.q b{font-family:"Jua",sans-serif;font-weight:400}
+.src{font-size:13.5px;color:var(--soft)}
+.src a{color:inherit}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>찬양팀 코드 사전 · 기획안</h1>
+<p class="lead">주법 사전과 같은 순서로 진행합니다. <b>① 기획</b>(이 페이지) → <b>② 다이어그램·레이아웃 결정</b> → <b>③ 제작</b> → <b>④ 교재·주법 사전·카드와 연결</b>. 이 페이지에서 방향과 스타일을 정해 주시면 제작에 들어갑니다.</p>
+</div></header>
+
+<main>
+<section class="band alt"><div class="wrap">
+<h2>1. 전략: 왜, 누구에게, 무엇이 달라지나</h2>
+<p class="sub">일반 코드 사전은 "C의 모든 코드"처럼 근음으로 찾습니다. 찬양팀은 <b>"이번 주 콘티는 G키, 카포 2"</b>로 일합니다. 그래서 이 사전은 <b>키(Key)로 찾는 사전</b>을 몸통으로 삼습니다.</p>
+<div class="grid3">
+<div class="box"><h3>목표</h3><ul><li>콘티를 받으면 <b>키 페이지 한 장</b>으로 그 곡의 코드가 다 보인다</li><li>기본 코드에서 <b>찬양다운 소리</b>(sus·add9·앵커 보이싱)로 한 단계 올라간다</li><li>카포로 어떤 키든 <b>익숙한 5개 모양</b>으로 해결한다</li></ul></div>
+<div class="box"><h3>대상</h3><ul><li><b>입문 단원</b>: 기본 코드와 카포 표만 본다</li><li><b>주 기타</b>: 앵커 보이싱·슬래시 베이스 워크</li><li><b>리더(선생님)</b>: 코드 체인지 연습 과제를 낸다</li></ul></div>
+<div class="box"><h3>기대 효과</h3><ul><li>"F 코드가 안 돼서 못 쳐요" → 카포 + 대체 코드로 해결</li><li>건반과 부딪히지 않는 <b>고음 앵커 소리</b>로 팀 사운드 정리</li><li>주법 카드의 "코드 체인지" 체크 항목과 바로 이어짐</li></ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>2. 구성안 (주법 사전과 같은 뼈대)</h2>
+<p class="sub">주법 사전이 <b>패밀리 → 기본형 → 변형 A~F</b>였듯, 코드 사전은 <b>키 → 기본 코드 → 변형 축</b>으로 갑니다.</p>
+<div class="tw"><table>
+<thead><tr><th>파트</th><th>내용</th><th>분량</th></tr></thead>
+<tbody>
+<tr><td><span class="tag c0">Part 0</span></td><td><b>읽는 법</b> · 다이어그램 기호, 손가락 번호, 숫자(내슈빌) 코드 1·4·5·6m, 카포 원리 (모양 + 카포 = 실제 키)</td><td>2쪽</td></tr>
+<tr><td><span class="tag c1">Part 1</span></td><td><b>5개 키 페이지</b> · G, D, C, A, E. 키마다 1 2m 3m 4 5 6m + 자주 쓰는 ♭7 / 5/7 등</td><td>키당 2쪽</td></tr>
+<tr><td><span class="tag c2">Part 2</span></td><td><b>변형 축</b> (각 키 안에서) · A 대체(sus2·sus4·add9·7) · B 앵커 보이싱(3·4번 손가락 고정) · C 슬래시 베이스 워크(G/B, D/F#) · D 바레·하이 포지션</td><td>키 페이지에 포함</td></tr>
+<tr><td><span class="tag c3">Part 3</span></td><td><b>카포 변환표</b> · 실제 키 12개 × "어떤 모양에 카포 몇" (예: B♭ = G 모양 카포 3)</td><td>1쪽</td></tr>
+<tr><td><span class="tag c4">Part 4</span></td><td><b>진행 연습</b> · 1-5-6m-4, 1-4-6m-5, 4-5-3m-6m 등 찬양 단골 진행 × 키. 각 진행에 어울리는 주법(교재 번호) 연결</td><td>2쪽</td></tr>
+<tr><td><span class="tag c0">색인</span></td><td><b>코드 이름 색인</b> (A~G) · 악보에 Cadd9가 나오면 이름으로 바로 찾기</td><td>1쪽</td></tr>
+</tbody></table></div>
+<p class="note">예상 규모: 고유 코드 모양 약 80개. 기능은 주법 사전과 같게 갑니다(검색, 키·난이도 필터, ★ 필수, 카드형/목록형 보기, PDF).</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>3. 다이어그램 스타일 후보</h2>
+<p class="sub">같은 코드 6개(G 키 단골)를 세 가지 방식으로 그렸습니다. 교재와 같은 A-1 말랑 모노 기반입니다.</p>
+<div class="legend"><span><i style="background:var(--coral)"></i>근음(루트)</span><span><i style="border:3px solid var(--mintd)"></i>앵커: 코드가 바뀌어도 고정되는 손가락</span><span>○ 개방현 · ✕ 치지 않는 줄</span></div>
+<div class="cand">
+<div class="box rec" id="cd1"><h3>CD1 · 말랑 세로 <span>손가락 번호</span></h3><div class="shapes" data-style="finger"></div>
+<p class="pro"><b>장점</b> 가장 익숙한 형식. 점 안의 숫자대로 짚으면 끝. 입문 단원이 바로 읽음</p>
+<p class="con"><b>약점</b> 왜 이 소리가 나는지(화성)는 안 보임</p></div>
+<div class="box" id="cd2"><h3>CD2 · 음 역할 세로 <span>R · 3 · 5 · 9</span></h3><div class="shapes" data-style="degree"></div>
+<p class="pro"><b>장점</b> sus·add9이 "어느 음을 바꾼 것인지" 보임. 리더용으로 강함</p>
+<p class="con"><b>약점</b> 손가락 번호가 사라져 입문자에게 어려움</p></div>
+<div class="box" id="cd3"><h3>CD3 · 가로 지판형 <span>탭과 같은 방향</span></h3><div class="shapes" data-style="horiz"></div>
+<p class="pro"><b>장점</b> 기타를 내려다본 방향 그대로. 탭 악보와 같은 줄 순서</p>
+<p class="con"><b>약점</b> 국내 교재·코드표 대부분이 세로형이라 낯섦</p></div>
+</div>
+<p class="note">추천: <b>CD1을 기본</b>으로 하고, 키 페이지 위쪽 "이 키의 소리" 박스와 변형 A(대체 코드)에서만 <b>CD2의 음 역할 라벨을 작게 병기</b>합니다.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>4. 페이지 레이아웃 후보</h2>
+<div class="cand">
+<div class="box rec"><h3>KL1 · 키 페이지 <span>콘티의 키로 찾기</span></h3>
+<div class="mock"><div class="krow" id="kl1"></div>
+<div class="prog"><span>단골 진행</span><span>1 5 6m 4 · <em>G D Em C</em></span><span>4 5 3m 6m · <em>C D Bm Em</em></span><span>주법 1-2 · 2-1</span></div></div>
+<p class="pro"><b>장점</b> 콘티 받자마자 한 장으로 끝. 숫자 코드로 키를 바꿔도 같은 자리</p>
+<p class="con"><b>약점</b> 같은 모양(예: C)이 여러 키 페이지에 반복됨</p></div>
+<div class="box"><h3>KL2 · 근음 패밀리 <span>코드 이름으로 찾기</span></h3>
+<div class="mock"><div class="frow" id="kl2"></div></div>
+<p class="pro"><b>장점</b> 일반 코드 사전과 같아 찾기 쉬움. 중복 없음</p>
+<p class="con"><b>약점</b> 찬양팀의 실제 업무(키 단위)와 어긋남. 대부분 단원은 Cmaj7이 C 패밀리인 걸 몰라도 됨</p></div>
+</div>
+<p class="note">추천: <b>KL1 키 페이지를 몸통</b>으로, KL2는 <b>뒤쪽 이름 색인</b>(작은 다이어그램 + "G 키 4번" 같은 위치 안내)으로 축소. 주법 사전의 "곡 구간·상황·가나다 색인"과 같은 구조입니다.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>5. 제작 순서와 결정할 것</h2>
+<ol class="steps">
+<li><div><b>스타일·레이아웃 확정</b>: CD1 + KL1 (추천안) 또는 다른 조합</div></li>
+<li><div><b>코드 데이터 작성</b>: 5개 키 × 기본 6~8개 + 변형. 모든 모양을 음 계산으로 검증 (구성음이 이름과 맞는지 스크립트로 확인)</div></li>
+<li><div><b>사전 제작</b>: 웹(검색·필터·카드/목록) + A4 PDF</div></li>
+<li><div><b>연결</b>: 주법 사전·교재의 진행 예시 → 코드 사전 키 페이지, 필수 카드 뒷면 "코드 체인지" 항목 → G 키 페이지</div></li>
+</ol>
+<div class="q"><b>결정해 주실 것</b><br>① 다이어그램: CD1 / CD2 / CD3 (추천 CD1 + CD2 라벨 병기)<br>② 레이아웃: KL1 / KL2 (추천 KL1 + 이름 색인)<br>③ 키 범위: G·D·C·A·E 5개 (추천) / G·D·C 3개로 먼저 / E·A 외에 B♭·F 직접 운지까지<br>④ 표기: "2m"(숫자 + m) / "ii"(로마 숫자). 추천은 국내 찬양팀에서 흔한 <b>숫자 + m</b></div>
+<p class="src">참고: <a href="https://www.musicademy.com/?p=19659">Musicademy 워십 기타 레슨</a> · <a href="https://de.slideshare.net/mariemusicademy/musicademy-worship-guitar-licks-tricks-and-cheats-2013">Musicademy Licks, Tricks and Cheats</a> · <a href="https://worshiponline.com/heart-of-worship-guitar-tutorial/">WorshipOnline 카포 예시</a> · <a href="https://guitarlessons.com/guitar-lessons/guitar-styles/contemporary-chord-voicings/">Contemporary Chord Voicings</a></p>
+</div></section>
+</main>
+
+<script>
+{
+/* strings 6→1 ; -1 = muted, 0 = open ; fg = finger (T thumb) ; an = anchor string indexes ; root pitch class */
+const TUNE=[40,45,50,55,59,64];
+const CH={
+ G:{f:[3,2,0,0,3,3],fg:[2,1,0,0,3,4],r:7,an:[4,5],v:'워십 G'},
+ Cadd9:{f:[-1,3,2,0,3,3],fg:[0,2,1,0,3,4],r:0,an:[4,5]},
+ Dsus4:{f:[-1,-1,0,2,3,3],fg:[0,0,0,1,3,4],r:2,an:[4,5]},
+ Em7:{f:[0,2,2,0,3,3],fg:[0,1,2,0,3,4],r:4,an:[4,5]},
+ 'D/F#':{f:[2,-1,0,2,3,3],fg:['T',0,0,1,3,4],r:2,an:[4,5],bass:6,v:'Dsus4/F#'},
+ Bm:{f:[-1,2,4,4,3,2],fg:[0,1,3,4,2,1],r:11,bar:{fr:2,from:1,to:5}},
+ C:{f:[-1,3,2,0,1,0],fg:[0,3,2,0,1,0],r:0},
+ Am7:{f:[-1,0,2,0,1,0],fg:[0,0,2,0,1,0],r:9},
+ D:{f:[-1,-1,0,2,3,2],fg:[0,0,0,1,3,2],r:2},
+ Em:{f:[0,2,2,0,0,0],fg:[0,2,3,0,0,0],r:4},
+ Cmaj7:{f:[-1,3,2,0,0,0],fg:[0,3,2,0,0,0],r:0},
+ 'C/E':{f:[0,3,2,0,1,0],fg:[0,3,2,0,1,0],r:0},
+ 'C/G':{f:[3,3,2,0,1,0],fg:[4,3,2,0,1,0],r:0},
+ Csus2:{f:[-1,3,0,0,3,3],fg:[0,2,0,0,3,4],r:0},
+ C7:{f:[-1,3,2,3,1,0],fg:[0,3,2,4,1,0],r:0},
+ 'G/B':{f:[-1,2,0,0,3,3],fg:[0,1,0,0,3,4],r:7,an:[4,5]}
+};
+const DEG={0:'R',1:'♭9',2:'9',3:'m3',4:'3',5:'4',6:'♭5',7:'5',8:'♭6',9:'6',10:'7',11:'M7'};
+function vert(name,mode){const c=CH[name],W=150,H=176,L=26,R=124,T=40,FH=26,N=4,gap=(R-L)/5;let s='';
+ const xs=i=>L+gap*i;
+ for(let k=0;k<=N;k++)s+=`<line class="${k===0?'nut':'fr'}" stroke-width="${k===0?7:2.4}" x1="${L-2}" x2="${R+2}" y1="${T+k*FH}" y2="${T+k*FH}"/>`;
+ for(let i=0;i<6;i++)s+=`<line class="str" stroke-width="${2.4-i*.22}" x1="${xs(i)}" x2="${xs(i)}" y1="${T}" y2="${T+N*FH}"/>`;
+ if(c.bar){const y=T+(c.bar.fr-.5)*FH;s+=`<rect class="bar" x="${xs(c.bar.from)-10}" y="${y-10}" width="${xs(c.bar.to)-xs(c.bar.from)+20}" height="20" rx="10"/>`}
+ c.f.forEach((fr,i)=>{const x=xs(i);
+  if(fr<0){s+=`<g class="mu" stroke-width="3"><line x1="${x-5}" y1="${T-20}" x2="${x+5}" y2="${T-10}"/><line x1="${x-5}" y1="${T-10}" x2="${x+5}" y2="${T-20}"/></g>`;return}
+  const pc=(TUNE[i]+fr)%12,root=pc===c.r,lab=mode==='degree'?DEG[(pc-c.r+12)%12]:c.fg[i];
+  if(fr===0){s+=mode==='degree'?`<text class="tb" x="${x}" y="${T-11}" style="${root?'fill:var(--coral)':''}">${DEG[(pc-c.r+12)%12]}</text>`:`<circle class="op" stroke-width="2.6" cx="${x}" cy="${T-15}" r="5.5" style="${root?'stroke:var(--coral)':''}"/>`;return}
+  const y=T+(fr-.5)*FH;
+  if(c.bar&&fr===c.bar.fr&&i>=c.bar.from&&i<=c.bar.to&&i!==c.bar.from&&mode!=='degree'&&c.fg[i]===1)return;
+  if(c.an&&c.an.includes(i))s+=`<circle class="an" stroke-width="3.4" cx="${x}" cy="${y}" r="14"/>`;
+  s+=`<circle class="${root?'rt':'dt'}" cx="${x}" cy="${y}" r="10.5"/><text class="fn" x="${x}" y="${y+5.2}" style="${String(lab).length>1?'font-size:11.5px':''}">${lab}</text>`});
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} 코드">${s}</svg>`}
+function horiz(name){const c=CH[name],W=176,H=140,L=24,R=166,T=18,SG=20,N=4,FW=(R-L)/N;let s='';
+ for(let k=0;k<=N;k++)s+=`<line class="${k===0?'nut':'fr'}" stroke-width="${k===0?7:2.4}" x1="${L+k*FW}" x2="${L+k*FW}" y1="${T-2}" y2="${T+5*SG+2}"/>`;
+ const ys=i=>T+SG*(5-i);
+ for(let i=0;i<6;i++)s+=`<line class="str" stroke-width="${2.4-i*.22}" x1="${L}" x2="${R}" y1="${ys(i)}" y2="${ys(i)}"/>`;
+ if(c.bar){const x=L+(c.bar.fr-.5)*FW;s+=`<rect class="bar" x="${x-10}" y="${ys(c.bar.to)-10}" width="20" height="${ys(c.bar.from)-ys(c.bar.to)+20}" rx="10"/>`}
+ c.f.forEach((fr,i)=>{const y=ys(i);
+  if(fr<0){s+=`<g class="mu" stroke-width="3"><line x1="${L-17}" y1="${y-5}" x2="${L-7}" y2="${y+5}"/><line x1="${L-17}" y1="${y+5}" x2="${L-7}" y2="${y-5}"/></g>`;return}
+  const pc=(TUNE[i]+fr)%12,root=pc===c.r;
+  if(fr===0){s+=`<circle class="op" stroke-width="2.6" cx="${L-12}" cy="${y}" r="5.5" style="${root?'stroke:var(--coral)':''}"/>`;return}
+  const x=L+(fr-.5)*FW;
+  if(c.bar&&fr===c.bar.fr&&i>c.bar.from&&i<=c.bar.to&&c.fg[i]===1)return;
+  if(c.an&&c.an.includes(i))s+=`<circle class="an" stroke-width="3.4" cx="${x}" cy="${y}" r="13"/>`;
+  s+=`<circle class="${root?'rt':'dt'}" cx="${x}" cy="${y}" r="9.5"/><text class="fn" x="${x}" y="${y+5}" style="font-size:13.5px">${c.fg[i]}</text>`});
+ ['6','5','4','3','2','1'].forEach((t,i)=>s+=`<text class="tb" x="${R+7}" y="${ys(5-i)+4}" style="text-anchor:start">${t}</text>`);
+ return `<svg class="ch" viewBox="0 0 ${W+8} ${H}" role="img" aria-label="${name} 코드">${s}</svg>`}
+const SIX=['G','Cadd9','Dsus4','Em7','D/F#','Bm'];
+const SUB={G:'1 · 앵커',Cadd9:'4',Dsus4:'5',Em7:'6m',
+ 'D/F#':'5/7 · sus4 앵커형',Bm:'3m · 바레 2'};
+document.querySelectorAll('.shapes').forEach(el=>{const m=el.dataset.style;
+ el.innerHTML=SIX.map(n=>`<figure>${m==='horiz'?horiz(n):vert(n,m)}<figcaption>${n}<small>${SUB[n]}</small></figcaption></figure>`).join('')});
+const K=[['1','G','기본 · 앵커','c1'],['2m','Am7','기본 · Am','c0'],['3m','Bm','바레 · Bm7','c0'],['4','Cadd9','C · Cmaj7','c2'],['5','Dsus4','D · D/F#','c3'],['6m','Em7','Em','c4']];
+document.getElementById('kl1').innerHTML=K.map(([n,c,v,col])=>`<div class="kc"><span class="nn ${col}">${n}</span>${vert(c,'finger')}<div class="nm">${c}</div><div class="vv">${v}</div></div>`).join('');
+document.getElementById('kl2').innerHTML=['C','Cadd9','Cmaj7','Csus2','C/E','C7'].map(c=>`<div class="kc">${vert(c,'finger')}<div class="nm">${c}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
