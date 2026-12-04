@@ -1,0 +1,4 @@
+# 고객 자료는 공개 저장소에 절대 올리지 않는다
+orders/*
+!orders/README.md
+!orders/_예시폴더구조.md
