@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주법 표기 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+/* VOICE everyday learning: a music publisher's engraving proof, calm and exact
+   IDEA the proof plates an engraver sends the editor before a method book goes to print
+   PICTURE the same two strum patterns engraved five ways, each plate full width
+   COLOUR pure white paper, black ink, proof red for accents, one blue for upstrokes
+   TYPE Noto Serif KR 900 for plate letters and title + IBM Plex Sans KR for text
+   LAYOUT title across the top, plates stacked full width; on phones the engraving scrolls sideways inside its plate */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#121212,#ece9e2);--soft:light-dark(#6b6b6b,#9a9890);--line:light-dark(#d9d6d0,#2c2f36);--plate:light-dark(#faf9f7,#181b21);--red:light-dark(#cf1f3a,#ff5f73);--blue:light-dark(#2348c7,#86a2ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:900 clamp(32px,5vw,50px)/1.08 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.lead b{color:var(--ink)}
+.spec{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}
+.spec span b{color:var(--red)}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:22px;padding-bottom:4px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink);outline:none}
+.plate{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,48px)}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:baseline;margin-bottom:18px}
+.let{font:900 clamp(44px,6vw,64px)/1 "Noto Serif KR",serif;grid-row:span 2}
+.ph h2{font-size:22px;line-height:1.25;margin:0}
+.ph p{margin:0;color:var(--soft);font-size:15px}
+.eng{background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:14px 10px 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:4px 18px}
+.fg{overflow-x:auto}
+.fg small{display:block;font-size:13px;color:var(--soft);padding-left:12px}
+.fg svg{display:block;width:100%;height:auto;min-width:440px;color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px;font-size:15px}
+.notes h3{font-size:14px;margin:0 0 4px;color:var(--soft);font-weight:600}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin-bottom:3px}
+.pick{border:1.5px solid var(--red);border-radius:6px;padding:14px 16px;margin-top:20px;font-size:15px}
+.pick b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child{font:700 20px/1.2 "Noto Serif KR",serif;white-space:nowrap;color:var(--red)}
+.scroll{overflow-x:auto}
+h2.sec{font:900 30px/1.15 "Noto Serif KR",serif;margin:0 0 8px}
+.foot{font-size:13px;color:var(--soft)}
+svg .st{stroke:currentColor;stroke-width:1;opacity:.55}
+svg .bl{stroke:currentColor;stroke-width:1.3}
+svg .sl{stroke:currentColor;stroke-width:6.5;stroke-linecap:butt}
+svg .xh{stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+svg .sm{stroke:currentColor;stroke-width:1.6}
+svg .bm{fill:currentColor}
+svg .ar{stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+svg .ar.hv{stroke-width:5}
+svg .ar.air{stroke-dasharray:3 5;opacity:.35;stroke-width:2}
+svg .ac{stroke:var(--red);fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+svg .mx{stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+svg .tie{stroke:currentColor;fill:none;stroke-width:1.6}
+svg text{fill:currentColor;font-family:"IBM Plex Sans KR",sans-serif}
+svg .ts{font:900 27px "Noto Serif KR",serif;text-anchor:middle}
+svg .ct{font-size:14px;text-anchor:middle;fill:var(--soft)}
+svg .ct.b{fill:currentColor;font-weight:700}
+svg .cd{font:700 16px "IBM Plex Sans KR",sans-serif;text-anchor:middle}
+svg .cell{fill:none;stroke:var(--line)}
+svg .cell.on{fill:currentColor;stroke:currentColor}
+svg .bt{stroke:currentColor;stroke-width:2}
+svg .sh{fill:var(--line);opacity:.45}
+svg .dn{fill:currentColor}
+svg .up{fill:var(--blue)}
+svg .hot{fill:var(--red)}
+svg .rest{fill:currentColor}
+@media(max-width:720px){.notes{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}td:first-child{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>찬양팀 통기타 교재 · 주법 표기 시안 5종</h1>
+<p class="lead">같은 두 패턴을 다섯 가지 방식으로 그려 봤습니다. <b>교재 전체에 쓸 표기 스타일 하나</b>(또는 두 개 조합)를 골라 주세요.</p>
+<div class="spec"><span>예시 ① <b>4/4</b> 8비트 컷팅: 2·4박 뮤트 악센트, 3박 헛스트로크</span><span>예시 ② <b>6/8</b> 발라드: 4박째 뮤트 악센트</span></div>
+<nav class="nav" aria-label="시안 바로가기"><a href="#a">A 표준 리듬 슬래시</a><a href="#b">B 카운트 그리드</a><a href="#c">C 화살표 카운트</a><a href="#d">D 1선 상하 분리</a><a href="#e">E 벨로시티 바</a><a href="#legend">공통 기호</a></nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="plates"></div>
+
+<section class="plate" id="legend">
+<h2 class="sec">교재 공통 기호 체계 (초안)</h2>
+<p class="lead" style="margin-bottom:16px">어떤 시안을 고르든 아래 기호 의미는 교재 전체에서 고정합니다. 모양은 고른 시안에 맞춰 다듬습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>기호</th><th>이름</th><th>연주법</th><th>찬양팀에서 쓰는 순간</th></tr></thead>
+<tbody>
+<tr><td>↓ ↑</td><td>다운 / 업</td><td>업은 기본적으로 고음 3~4줄만</td><td>모든 패턴의 뼈대</td></tr>
+<tr><td>&gt;</td><td>악센트</td><td>그 스트로크만 확실히 세게</td><td>드럼 스네어(2·4박)와 맞출 때</td></tr>
+<tr><td>✕</td><td>뮤트 (컷팅)</td><td>왼손을 살짝 띄워 "칙" 소리</td><td>업템포 곡, 드럼 없는 셋팅에서 스네어 대용</td></tr>
+<tr><td>·</td><td>헛스트로크 (에어)</td><td>손은 지나가되 줄은 안 침</td><td>싱코페이션, 당김음 만들기</td></tr>
+<tr><td>⌒</td><td>타이</td><td>앞 소리를 끊지 않고 유지</td><td>코드 체인지 직전 푸시(앤티시페이션)</td></tr>
+<tr><td>P.M.</td><td>팜뮤트</td><td>오른손 날로 브릿지 쪽을 덮고 연주</td><td>1절·인트로의 작은 다이내믹</td></tr>
+<tr><td>≀</td><td>롤 스트럼</td><td>천천히 긁어 줄마다 소리가 퍼지게</td><td>엔딩, 기도 반주, 프리 워십</td></tr>
+<tr><td>L.R.</td><td>렛 링</td><td>왼손 떼지 말고 울리게 둠</td><td>브릿지 전 공백, 마지막 코드</td></tr>
+<tr><td>pp~f · &lt;</td><td>다이내믹 · 크레셴도</td><td>세기 단계와 점점 세게</td><td>후렴 진입, 빌드업 구간</td></tr>
+</tbody></table></div>
+</section>
+<p class="foot">예시 패턴은 표기 비교용 샘플입니다. 실제 교재 수록 패턴은 기획 확정 뒤 정리합니다.</p>
+</main>
+
+<script>
+{
+const P=[
+ {name:'4/4 · 8비트 컷팅',top:4,bot:8,g:2,ct:['1','&','2','&','3','&','4','&'],s:[{d:'D',t:'hit'},{d:'U',t:'air'},{d:'D',t:'mute',a:1},{d:'U',t:'hit'},{d:'D',t:'air'},{d:'U',t:'hit'},{d:'D',t:'mute',a:1},{d:'U',t:'hit'}]},
+ {name:'6/8 · 발라드',top:6,bot:8,g:3,ct:['1','2','3','4','5','6'],s:[{d:'D',t:'hit',a:1},{d:'D',t:'hit'},{d:'U',t:'hit'},{d:'D',t:'mute',a:1},{d:'D',t:'hit'},{d:'U',t:'hit'}]}
+];
+P[0].bot=4;
+const SW=60,LM=70;
+const X=i=>LM+SW*i+SW/2;
+const W=p=>LM+p.s.length*SW+26;
+const grp=p=>{const o=[];for(let i=0;i<p.s.length;i+=p.g)o.push(p.s.slice(i,i+p.g).map((s,j)=>({...s,i:i+j})));return o};
+const isQ=g=>g.length===2&&g[0].t!=='air'&&g[1].t==='air';
+const svg=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const arr=(x,yt,yb,d,c='')=>{const h=9;const head=d==='D'?`M${x-h*.7} ${yb-h} L${x} ${yb} L${x+h*.7} ${yb-h}`:`M${x-h*.7} ${yt+h} L${x} ${yt} L${x+h*.7} ${yt+h}`;return `<g class="ar ${c}"><line x1="${x}" y1="${yt}" x2="${x}" y2="${yb}"/><path d="${head}"/></g>`};
+const acc=(x,y)=>`<path class="ac" d="M${x-7} ${y-5} L${x+7} ${y} L${x-7} ${y+5}"/>`;
+const xh=(x,y,r=5,c='xh')=>`<line class="${c}" x1="${x-r}" y1="${y-r}" x2="${x+r}" y2="${y+r}"/><line class="${c}" x1="${x-r}" y1="${y+r}" x2="${x+r}" y2="${y-r}"/>`;
+const ts=(p,x,y1,y2)=>`<text class="ts" x="${x}" y="${y1}">${p.top}</text><text class="ts" x="${x}" y="${y2}">${p.bot}</text>`;
+const counts=(p,y)=>p.ct.map((c,i)=>`<text class="ct ${i%p.g===0?'b':''}" x="${X(i)}" y="${y}">${c}</text>`).join('');
+const bow=(x,y,d)=>d==='D'?`<path class="sm" fill="none" d="M${x-6} ${y+10} V${y} H${x+6} V${y+10}"/><rect class="bm" x="${x-6}" y="${y-1}" width="12" height="3.2"/>`:`<path class="sm" fill="none" d="M${x-6} ${y-1} L${x} ${y+12} L${x+6} ${y-1}"/>`;
+const bars=(w,y1,y2)=>`<line class="bl" x1="16" y1="${y1}" x2="16" y2="${y2}"/><line class="bl" x1="${w-18}" y1="${y1}" x2="${w-18}" y2="${y2}"/><rect class="bm" x="${w-14}" y="${y1}" width="4" height="${y2-y1}"/>`;
+
+/* A: 5-line staff, rhythm slashes, bow marks */
+function A(p){const w=W(p),y=92,top=40;let s='';
+ for(let k=0;k<5;k++)s+=`<line class="st" x1="16" x2="${w-12}" y1="${y-20+k*10}" y2="${y-20+k*10}"/>`;
+ s+=bars(w,y-20,y+20)+ts(p,42,y-2,y+18);let prev=null;
+ grp(p).forEach(g=>{const q=isQ(g),ns=q?[g[0]]:g;
+  ns.forEach(n=>{const x=X(n.i),sx=x+7;
+   s+=n.t==='mute'?xh(x,y)+`<line class="sm" x1="${x+5}" y1="${y-5}" x2="${x+5}" y2="${top}"/>`:`<path class="sl" d="M${x-7} ${y+7} L${x+7} ${y-7}"/><line class="sm" x1="${sx}" y1="${y-7}" x2="${sx}" y2="${top}"/>`;
+   if(n.t==='air'&&prev){const px=X(prev.i);s+=`<path class="tie" d="M${px+3} ${y+12} Q${(px+x)/2} ${y+27} ${x-3} ${y+12}"/>`}
+   else s+=bow(x,14,n.d);
+   if(n.a)s+=acc(x,y+34);prev=n});
+  if(!q){const a=X(g[0].i)+(g[0].t==='mute'?5:7),b=X(g.at(-1).i)+(g.at(-1).t==='mute'?5:7);s+=`<rect class="bm" x="${a-.8}" y="${top-1}" width="${b-a+1.6}" height="6"/>`}});
+ return svg(w,172,s+counts(p,162),'A '+p.name)}
+
+/* B: count grid */
+function B(p){const w=W(p),y0=40,hc=66;let s=`<text class="cd" x="38" y="${y0+hc/2+6}">${p.top}/${p.bot}</text>`;
+ s+=counts(p,28);
+ p.s.forEach((n,i)=>{const x0=LM+SW*i,x=X(i),on=n.a;
+  s+=`<rect class="cell ${on?'on':''}" x="${x0}" y="${y0}" width="${SW}" height="${hc}"/>`;
+  const col=on?' style="color:var(--bg)"':'';
+  s+=`<g${col}>${arr(x,y0+12,y0+hc-12,n.d,n.t==='air'?'air':'')}${n.t==='mute'?xh(x,y0+hc/2,8,'mx'):''}</g>`;
+  s+=`<text class="cd" x="${x}" y="${y0+hc+28}" ${n.t==='air'?'style="opacity:.4"':''}>${n.t==='air'?'·':n.t==='mute'?'X':n.d}</text>`});
+ for(let i=0;i<=p.s.length;i+=p.g)s+=`<line class="bt" x1="${LM+SW*i}" x2="${LM+SW*i}" y1="${y0}" y2="${y0+hc}"/>`;
+ s+=`<line class="bt" x1="${LM}" x2="${LM+SW*p.s.length}" y1="${y0}" y2="${y0}"/><line class="bt" x1="${LM}" x2="${LM+SW*p.s.length}" y1="${y0+hc}" y2="${y0+hc}"/>`;
+ return svg(w,150,s,'B '+p.name)}
+
+/* C: free arrows + counts */
+function C(p){const w=W(p);let s=`<text class="cd" x="38" y="80">${p.top}/${p.bot}</text>`;
+ p.s.forEach((n,i)=>{const x=X(i);
+  if(n.t==='air')s+=arr(x,46,104,n.d,'air');
+  else s+=arr(x,46,104,n.d,n.a?'hv':'');
+  if(n.t==='mute')s+=xh(x,75,7,'mx');
+  if(n.a)s+=acc(x,28)});
+ for(let i=p.g;i<p.s.length;i+=p.g)s+=`<line class="st" x1="${LM+SW*i}" x2="${LM+SW*i}" y1="40" y2="112" style="stroke-dasharray:2 4"/>`;
+ return svg(w,150,s+counts(p,134),'C '+p.name)}
+
+/* D: one-line staff, down notes above / up notes below */
+function D(p){const w=W(p),y=86,top=30;let s=`<line class="bl" x1="16" x2="${w-12}" y1="${y}" y2="${y}"/>`+ts(p,42,y-4,y+20)+bars(w,y-14,y+14);
+ s+=`<text class="ct" x="${w-6}" y="${y-8}" style="text-anchor:end">↓</text><text class="ct" x="${w-6}" y="${y+20}" style="text-anchor:end">↑</text>`;
+ grp(p).forEach(g=>{const q=isQ(g),ns=(q?[g[0]]:g).filter(n=>n.t!=='air');
+  g.forEach(n=>{if(n.t==='air'&&!q){const x=X(n.i);s+=`<circle class="rest" cx="${x-3}" cy="${y-6}" r="2.8"/><path class="sm" fill="none" d="M${x-5} ${y-5} Q${x} ${y-2} ${x+4} ${y-8} L${x-1} ${y+10}"/>`}});
+  ns.forEach(n=>{const x=X(n.i),hy=n.d==='D'?y-9:y+9,sx=x+6;
+   s+=n.t==='mute'?xh(x,hy,5):`<ellipse class="bm" cx="${x}" cy="${hy}" rx="6.8" ry="4.8" transform="rotate(-20 ${x} ${hy})"/>`;
+   s+=`<line class="sm" x1="${sx}" y1="${hy-2}" x2="${sx}" y2="${top}"/>`;if(n.a)s+=acc(x,16)});
+  if(!q&&ns.length>1){const a=X(ns[0].i)+6,b=X(ns.at(-1).i)+6;s+=`<rect class="bm" x="${a-.8}" y="${top-1}" width="${b-a+1.6}" height="6"/>`}
+  else if(!q&&ns.length===1){const sx=X(ns[0].i)+6;s+=`<path class="sm" fill="none" stroke-width="2.4" d="M${sx} ${top} q10 8 7 22"/>`}});
+ return svg(w,150,s+counts(p,138),'D '+p.name)}
+
+/* E: velocity lane */
+function E(p,k){const w=W(p),base=116,mx=82;const id='h'+k;
+ let s=`<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--line)"/><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="2.4"/></pattern></defs>`;
+ grp(p).forEach((g,j)=>{if(j%2===0)s+=`<rect class="sh" x="${LM+SW*g[0].i}" y="${base-mx-24}" width="${SW*g.length}" height="${mx+24}"/>`});
+ [['f',1],['mf',.62],['p',.38]].forEach(([l,v])=>{const yy=base-mx*v;s+=`<text class="ct" x="40" y="${yy+5}">${l}</text><line class="st" x1="56" x2="${LM+SW*p.s.length}" y1="${yy}" y2="${yy}" style="stroke-dasharray:2 5"/>`});
+ s+=`<line class="bl" x1="${LM}" x2="${LM+SW*p.s.length}" y1="${base}" y2="${base}"/>`;
+ p.s.forEach((n,i)=>{const x=X(i),v=n.t==='air'?0:n.a?1:n.t==='mute'?.38:.62,h=mx*v,bw=24;
+  if(n.t==='air'){s+=`<circle cx="${x}" cy="${base-7}" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/>`;s+=`<g style="opacity:.35">${arr(x,base-34,base-18,n.d)}</g>`;return}
+  const cls=n.a?'hot':n.d==='D'?'dn':'up';
+  s+=`<rect class="${cls}" x="${x-bw/2}" y="${base-h}" width="${bw}" height="${h}" rx="2"/>`;
+  if(n.t==='mute')s+=`<rect x="${x-bw/2}" y="${base-h}" width="${bw}" height="${h}" fill="url(#${id})" opacity=".7"/>`;
+  s+=arr(x,base-h-24,base-h-8,n.d)});
+ return svg(w,156,s+counts(p,142),'E '+p.name)}
+
+const plates=[
+ {id:'a',f:A,name:'표준 리듬 슬래시',from:'Hal Leonard · 버클리 교재 계열 출판 표준',
+  pro:['정식 악보와 같은 언어라 신뢰감이 높음','음가(4분·8분·타이)가 정확히 보임','건반·드럼과 같은 악보로 소통 가능'],
+  con:['악보 못 읽는 단원은 진입 장벽','16비트에서는 빔이 빽빽해짐'],
+  use:['교재 본문 "정식 표기"','심화 파트, 9/8·12/8 박자 설명']},
+ {id:'b',f:B,name:'카운트 그리드',from:'모던 워십 레슨 사이트 · 드럼 머신 스텝 시퀀서 계열',
+  pro:['칸이 곧 박자라 초보도 즉시 읽힘','악센트 칸이 검게 차서 한눈에 들어옴','16칸·12칸으로 그대로 확장'],
+  con:['음 길이(울림)는 표현이 약함','칸이 많아지면 가로가 길어짐'],
+  use:['패턴 카드, 연습용 한 장 요약','콘티 뒷면 "이번 주 주법" 인쇄']},
+ {id:'c',f:C,name:'화살표 카운트',from:'국내 통기타 교재 · 유튜브 강좌 화면 계열',
+  pro:['국내 단원에게 가장 익숙한 모양','악센트를 화살표 굵기로 체감','손 움직임(헛스트로크 포함)이 그대로 보임'],
+  con:['출판물로서 다소 평범해 보일 수 있음','박자 길이 정보는 거의 없음'],
+  use:['입문 1~2장','유튜브·영상 자료와 병행 학습']},
+ {id:'d',f:D,name:'1선 보표 · 상하 분리',from:'퍼커션 리듬 보표 응용 (위=다운, 아래=업)',
+  pro:['방향과 리듬을 한 줄에 동시에','쉼표가 헛스트로크 역할을 정확히 표시','세련되고 교재 고유의 정체성이 생김'],
+  con:['처음 보는 방식이라 1페이지 설명 필요','손글씨로 따라 그리기 어려움'],
+  use:['교재 전체 메인 표기 후보','차별화된 "시그니처" 디자인']},
+ {id:'e',f:E,name:'벨로시티 바',from:'로직 프로 · 큐베이스 벨로시티 레인 계열',
+  pro:['강약(다이내믹)이 높이로 직관적','다운/업이 색으로 분리','셈여림 연습·밴드 합주 설명에 강함'],
+  con:['단독 표기로는 리듬 정밀도가 낮음','흑백 인쇄 시 색 구분이 약해짐'],
+  use:['"악센트와 다이내믹" 챕터 보조 도해','같은 패턴의 1절/후렴 세기 비교']}
+];
+document.getElementById('plates').innerHTML=plates.map((t,k)=>`<section class="plate" id="${t.id}">
+ <div class="ph"><div class="let">${t.id.toUpperCase()}</div><h2>${t.name}</h2><p>${t.from}</p></div>
+ <div class="eng">${P.map((p,j)=>`<div class="fg"><small>${p.name}</small>${t.f(p,k*2+j)}</div>`).join('')}</div>
+ <div class="notes"><div><h3>장점</h3><ul>${t.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>약점</h3><ul>${t.con.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>교재에서 쓸 자리</h3><ul>${t.use.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ ${t.id==='a'?'<div class="pick"><b>디렉터 추천 조합</b> · 메인 표기 A 또는 D + 바로 아래 B 그리드를 붙인 2단 구성. 악보를 읽는 사람은 위를, 못 읽는 사람은 아래를 보면 되고 같은 박에 세로로 정렬됩니다.</div>':''}
+</section>`).join('');
+}
+</script>
+</body>
+</html>
