@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>찬양팀 통기타 주법 교재</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE everyday learning: a friendly, exact method book for church worship-team guitarists
+   IDEA a printed strumming method book: tempo map fold-out, pattern pages engraved in round mono style A-1
+   PICTURE the tempo map up front; every pattern engraved at three levels; a dynamics map for a whole song in Part 5
+   COLOUR white paper, ink #22283a, part fields mint / sky / peach / butter, coral only for accents
+   TYPE Jua for titles, numbers and labels + Gowun Dodum for text (both SIL OFL, print-safe)
+   LAYOUT document: title + how-to + tempo map first; pattern pages = engravings left, practice notes right; stack under 980px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#22283a,#ecebe6);--soft:light-dark(#646a7e,#a0a3b0);--line:light-dark(#e6e4ee,#2b2f3a);--plate:light-dark(#fbfaf7,#1a1d25);--navy:light-dark(#2b3a67,#c9d4ff);--coral:light-dark(#e8503f,#ff8a7e);--mint:light-dark(#c4ebdf,#2d5a4f);--butter:light-dark(#ffe7a0,#55491f);--sky:light-dark(#cfd8f6,#2f3a63);--peach:light-dark(#ffd2c8,#5e2f29);--gray:light-dark(#e4e4ea,#30333d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font:400 clamp(34px,5.4vw,52px)/1.1 "Jua",sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:400 clamp(26px,3.4vw,34px)/1.2 "Jua",sans-serif;margin:0 0 8px;text-wrap:balance}
+h3{font:400 23px/1.25 "Jua",sans-serif;margin:0}
+h4{font:400 18px/1.3 "Jua",sans-serif;margin:0 0 4px}
+p{margin:0 0 10px}
+.lead{max-width:68ch;color:var(--soft)}
+.lead b,.soft b{color:var(--ink)}
+.soft{color:var(--soft)}
+.scroll{overflow-x:auto}
+.toc{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font:400 16px "Jua",sans-serif;min-height:44px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--navy);outline:none}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.how div{border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.how b{font:400 30px/1 "Jua",sans-serif;color:var(--coral);display:block;margin-bottom:6px}
+.box{background:var(--plate);border:2px solid var(--line);border-radius:22px;padding:18px clamp(12px,2vw,24px) 16px;margin-top:18px}
+.mrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:12px;align-items:center;min-height:30px}
+.mrow .nm{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .nm a{color:var(--ink);text-decoration:none}
+.mrow .nm b{font:400 15px "Jua",sans-serif;margin-right:6px}
+.trk{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/12))}
+.bar{position:absolute;top:2px;height:18px;border-radius:9px;font:400 13px/18px "Jua",sans-serif;padding:0 8px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.bar i{font-style:normal;opacity:.7}
+.mh{font:400 17px "Jua",sans-serif;margin:12px 0 4px}
+.axis{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:12px;margin-top:4px}
+#axis{position:relative;height:18px;font:400 13px "Jua",sans-serif;color:var(--soft)}
+#axis span{position:absolute;transform:translateX(-50%)}
+.c0{background:var(--gray)}.c1{background:var(--mint)}.c2{background:var(--sky)}.c3{background:var(--peach)}.c4{background:var(--butter)}
+.chap{padding-top:clamp(34px,5vw,60px)}
+.ptag{display:inline-block;font:400 18px/1 "Jua",sans-serif;border-radius:12px;padding:9px 12px;margin-bottom:10px}
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.syms div{border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px;font-size:14px;color:var(--soft);display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center}
+.syms svg{width:56px;height:56px;color:var(--ink)}
+.syms b{display:block;font:400 16px "Jua",sans-serif;color:var(--ink)}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.counts div{border:2px solid var(--line);border-radius:18px;padding:12px 16px}
+.counts code{font:400 18px "Jua",sans-serif;letter-spacing:.06em}
+.counts code em{font-style:normal;color:var(--coral)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1.5px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:400 15px "Jua",sans-serif;color:var(--soft)}
+.mood td a{display:inline-block;font:400 15px/1 "Jua",sans-serif;color:var(--ink);text-decoration:none;border-radius:10px;padding:6px 9px;margin:2px 4px 2px 0}
+.mood td:first-child{font:400 18px "Jua",sans-serif;white-space:nowrap}
+.mood td small{display:block;font-size:13px;color:var(--soft);font-family:"Gowun Dodum",sans-serif}
+.pat{border:2px solid var(--line);border-radius:24px;padding:18px clamp(12px,2vw,24px);margin-top:18px}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.pid{font:400 22px/1 "Jua",sans-serif;border-radius:12px;padding:8px 10px}
+.core{font:400 14px/1 "Jua",sans-serif;color:var(--coral);border:2px solid var(--coral);border-radius:999px;padding:5px 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.meta span{font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:3px 9px}
+.meta span b{font:400 14px "Jua",sans-serif;color:var(--soft);margin-right:5px}
+.feel{max-width:72ch}
+.pbody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px 26px;margin-top:6px}
+.lvl{background:var(--plate);border-radius:16px;padding:6px 6px 2px;margin-bottom:8px}
+.lvl>b{display:block;font:400 15px "Jua",sans-serif;padding:4px 10px 0}
+.lvl>b span{color:var(--soft);margin-left:6px}
+.fg{overflow-x:auto}
+.fg svg{display:block;width:100%;height:auto;min-width:420px;color:var(--ink)}
+.side ol{margin:0 0 12px;padding-left:20px;font-size:15.5px}
+.side li{margin-bottom:4px}
+.warn{font-size:15px;border-radius:14px;background:var(--plate);padding:10px 12px;margin-bottom:10px}
+.tip{font-size:15px;padding-left:10px;border-left:3px solid var(--coral)}
+.dyn{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;margin-top:16px}
+.dyn div{display:flex;flex-direction:column;justify-content:flex-end;min-height:230px}
+.dyn i{display:block;border-radius:12px 12px 4px 4px;background:var(--sky)}
+.dyn i.hi{background:var(--coral)}
+.dyn b{font:400 14px/1.2 "Jua",sans-serif;margin-top:6px}
+.dyn small{font-size:12.5px;color:var(--soft);line-height:1.3;min-height:3.9em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
+.cards div{border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15.5px}
+.cards ul{margin:0;padding-left:18px}
+.conti td:nth-child(3),.conti td:nth-child(4){white-space:nowrap}
+.code{font:400 15px "Jua",sans-serif;letter-spacing:.04em;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+.foot{font-size:14px;color:var(--soft);margin-top:30px;border-top:1.5px solid var(--line);padding-top:14px}
+svg .st{stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-linecap:round}
+svg .hd{stroke:var(--ink);stroke-linecap:round}
+svg .hin{stroke:var(--plate);stroke-linecap:round}
+svg .xh{stroke:var(--ink);stroke-linecap:round}
+svg .sm{stroke:var(--ink);stroke-linecap:round;fill:none}
+svg .bm{fill:var(--ink)}
+svg .bw{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .ac{stroke:var(--coral);fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .tie{stroke:var(--ink);fill:none;stroke-linecap:round}
+svg .dot{fill:var(--ink)}
+svg .sh{fill:var(--ink)}
+svg text{fill:var(--ink);font-family:"Jua",sans-serif}
+svg .ts{font-size:32px;text-anchor:middle}
+svg .ct{font-size:15px;text-anchor:middle;fill:var(--soft)}
+svg .ct.b{fill:var(--ink)}
+svg .mk{font-size:15px}
+.syms svg .hin{stroke:var(--bg)}
+@media(max-width:980px){.pbody{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.dyn{grid-template-columns:repeat(3,minmax(0,1fr))}.dyn div{min-height:150px}}
+@media(max-width:600px){body{font-size:16px}.mrow,.axis{grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px}.mrow .nm{font-size:13px}.bar i{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+@media print{
+ @page{size:A4;margin:13mm 12mm}
+ :root{color-scheme:light}
+ body{font-size:11.5pt;background:#fff}
+ .toc{display:none}
+ .band{padding:0}
+ .chap{break-before:page;padding-top:0}
+ .pat{break-inside:avoid;border-radius:14px;margin-top:10px;padding:10px 14px}
+ .lvl{break-inside:avoid}
+ .fg{overflow:visible}
+ .fg svg{min-width:0;height:194px;width:auto;max-width:100%}
+ .lvl{margin-bottom:5px;padding:2px 6px 0}
+ .feel{margin-bottom:4px}
+ .pbody{grid-template-columns:minmax(0,1fr);gap:8px}
+ .side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+ .pat+.pat{break-before:page}
+ #map{break-inside:auto}
+ .how{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards div,table,.syms,.counts{break-inside:avoid}
+ .dyn{grid-template-columns:repeat(9,minmax(0,1fr))}
+ a{color:inherit}
+}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<h1>찬양팀 통기타 주법 교재</h1>
+<p class="lead">템포와 분위기로 고르는 <b>실전 스트로크 20가지</b>. 모든 패턴에 Lv1 입문 · Lv2 표준 · Lv3 응용 세 단계가 있어서, 실력이 다른 단원들이 같은 곡을 함께 연주할 수 있습니다.</p>
+<nav class="toc" aria-label="목차">
+<a href="#how">이 책 쓰는 법</a><a href="#read">기호와 카운트</a><a href="#mood">분위기로 찾기</a><a href="#p0">Part 0 기초</a><a href="#p1">Part 1 느린 곡</a><a href="#p2">Part 2 미디엄</a><a href="#p3">Part 3 업템포</a><a href="#p4">Part 4 3박 계열</a><a href="#p5">Part 5 실전 운용</a><a href="#ax">부록</a>
+</nav>
+<section id="how">
+<div class="how">
+<div><b>1</b><h4>곡의 BPM과 분위기를 본다</h4><p class="soft">아래 템포 지도에서 BPM 위치를 세로로 읽거나, 분위기 표에서 칸을 찾으면 후보 패턴 번호가 나옵니다.</p></div>
+<div><b>2</b><h4>Lv1부터 친다</h4><p class="soft">코드 체인지가 편해질 때까지 Lv1. 익숙해지면 Lv2, 곡의 클라이맥스에서 Lv3. ★ 표시는 꼭 익힐 필수 8패턴입니다.</p></div>
+<div><b>3</b><h4>콘티에 번호를 적는다</h4><p class="soft">곡 옆에 <span class="code">2-1 Lv2</span>처럼 적으면 팀 전체가 같은 언어로 소통합니다(Part 5).</p></div>
+</div>
+<div class="box" id="map" aria-label="BPM 템포 지도">
+<h2>템포 지도: 이 곡엔 뭘 치지?</h2>
+<p class="soft" style="font-size:15px">곡 BPM에서 세로로 내려 읽으세요. 6/8 · 9/8 · 12/8은 점4분음표(♩.) 기준입니다. 막대를 누르면 해당 페이지로 이동합니다.</p>
+<div id="maprows"></div>
+<div class="axis"><div></div><div id="axis"></div></div>
+</div>
+</section>
+
+<section class="chap" id="read">
+<h2>기호와 카운트</h2>
+<p class="lead">이 교재는 정식 악보와 같은 <b>리듬 슬래시 표기</b>를 씁니다. 음 높이 대신 리듬만 적고, 코드는 지금 잡고 있는 코드를 그대로 칩니다. 아래 기호만 알면 모든 패턴을 읽을 수 있어요.</p>
+<div class="syms" id="syms"></div>
+<div class="counts">
+<div><h4>4/4 · 8비트</h4><code><em>1</em> & <em>2</em> & <em>3</em> & <em>4</em> &</code><p class="soft" style="margin:4px 0 0">숫자는 다운, &는 업. 한 박에 손이 한 번 왕복합니다.</p></div>
+<div><h4>4/4 · 16비트</h4><code><em>1</em> e & a <em>2</em> e & a …</code><p class="soft" style="margin:4px 0 0">숫자와 &는 다운, e와 a는 업. 한 박에 두 번 왕복합니다.</p></div>
+<div><h4>6/8 · 9/8 · 12/8</h4><code><em>1</em> 2 3 <em>4</em> 5 6</code><p class="soft" style="margin:4px 0 0">세 개씩 한 묶음. 묶음의 머리(1, 4, 7, 10)가 큰 박입니다.</p></div>
+</div>
+<p class="note">헛스트로크는 따로 기호가 없습니다. 악보에 음표가 없거나 타이(⌒)로 이어진 자리에서 손은 지나가되 줄은 치지 않습니다.</p>
+</section>
+
+<section class="chap" id="mood">
+<h2>분위기로 찾기</h2>
+<p class="lead">BPM을 모를 때는 곡의 분위기와 체감 속도로 찾으세요. 같은 곡이라도 교회마다 템포가 다르니, <b>최종 판단은 드럼과 인도자의 템포</b>입니다.</p>
+<div class="scroll"><table class="mood"><thead><tr><th>분위기</th><th>느림 (~72)</th><th>미디엄 (72~100)</th><th>빠름 (100~)</th></tr></thead><tbody id="moodrows"></tbody></table></div>
+</section>
+
+<div id="parts"></div>
+
+<section class="chap" id="p5">
+<span class="ptag c0">Part 5</span>
+<h2>실전 운용: 패턴을 곡으로 만들기</h2>
+<p class="lead">패턴을 아는 것과 예배에서 쓰는 것은 다릅니다. 한 곡 안에서 패턴과 Lv를 바꾸며 흐름을 설계하는 법을 다룹니다.</p>
+
+<h3 style="margin-top:22px">5-1 다이내믹 지도</h3>
+<p class="soft" style="max-width:70ch">BPM 74, 4/4 모던 워십 곡의 예시 설계입니다. 막대 높이가 기타의 세기, 그 아래가 쓰는 패턴입니다. 곡이 바뀌어도 "작게 시작 → 후렴에서 열기 → 브릿지에서 모으기 → 마지막 후렴 최대 → 롤로 닫기"의 뼈대는 거의 같습니다.</p>
+<div class="dyn" id="dyn"></div>
+
+<div class="cards">
+<div><h4>5-2 기타가 2대 이상일 때</h4><ul><li>같은 패턴을 둘이 치지 않습니다. 한 명은 Lv1(롱톤·롤), 한 명은 Lv2.</li><li>또는 한 명이 카포 5~7프렛으로 고음 보이싱을 맡아 소리가 겹치지 않게 합니다.</li><li>세 번째 기타는 2-4 팜뮤트나 쉬기가 최선일 때가 많습니다.</li></ul></div>
+<div><h4>5-3 드럼이 있을 때 / 없을 때</h4><ul><li><b>있을 때</b>: 킥·스네어 위치에만 악센트를 맞추고 나머지는 작게. 컷팅(✕)은 줄입니다.</li><li><b>없을 때</b>: 2·4박 컷팅(0-3, 3-2)으로 스네어를, 1박 다운 악센트로 킥을 대신합니다.</li><li>카혼만 있을 때는 3-3 칼립소와 잘 맞습니다.</li></ul></div>
+<div><h4>5-4 인도자 큐 읽기</h4><ul><li><b>손바닥 아래로</b>: 바로 Lv1 또는 1-1 롱톤으로 내리기.</li><li><b>손 올리기 · "다 같이"</b>: 다음 마디부터 Lv2→Lv3.</li><li><b>"한 번 더"</b>: 같은 구간 반복, 패턴 유지.</li><li><b>주먹 쥐기</b>: 다음 박에서 끊기(컷). 팀마다 신호를 미리 약속하세요.</li></ul></div>
+</div>
+
+<h3 style="margin-top:26px">5-5 콘티에 주법 적는 법</h3>
+<p class="soft" style="max-width:70ch">곡명 옆에 <b>패턴 번호 + Lv</b>, 구간이 바뀌면 화살표(→)로 적습니다. 아래는 가상 곡으로 만든 예시 콘티입니다.</p>
+<div class="scroll"><table class="conti">
+<thead><tr><th>순서</th><th>곡</th><th>키 · 박자</th><th>BPM</th><th>주법</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>여는 찬양 (가상 곡 A)</td><td>G · 4/4</td><td>124</td><td><span class="code">3-2 Lv2 → 후렴 3-1 Lv3</span></td></tr>
+<tr><td>2</td><td>선포 찬양 (가상 곡 B)</td><td>A · 4/4</td><td>86</td><td><span class="code">2-4 P.M. → 2-1 Lv2 → 끝 2-1 Lv3</span></td></tr>
+<tr><td>3</td><td>고백 찬양 (가상 곡 C)</td><td>D · 6/8</td><td>♩. 52</td><td><span class="code">1-4 Lv1 → 후렴 4-2 Lv2</span></td></tr>
+<tr><td>4</td><td>묵상 · 기도</td><td>E · 4/4</td><td>64</td><td><span class="code">1-1 Lv2 → 기도 1-1 Lv1 (롤)</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chap" id="ax">
+<h2>부록 A · 8주 진도표</h2>
+<p class="lead">주 1회 60분 수업 기준입니다. 매주 <b>지난주 패턴 복습 10분 → 새 패턴 35분 → 실제 찬양에 적용 15분</b>으로 진행합니다. ★ 필수 패턴이 모두 들어 있습니다.</p>
+<div class="scroll"><table><thead><tr><th>주차</th><th>목표</th><th>패턴</th><th>과제</th></tr></thead><tbody id="weeks"></tbody></table></div>
+
+<h2 style="margin-top:36px">부록 B · 한 장 요약</h2>
+<p class="lead">Lv2 표준형을 화살표로 줄인 표입니다. 콘티 뒷면에 인쇄해서 쓰세요. ↓ 다운 ↑ 업 ✕ 뮤트 · 헛스트로크, | 박 구분.</p>
+<div class="scroll"><table><thead><tr><th>번호</th><th>패턴</th><th>박자</th><th>BPM</th><th>Lv2</th></tr></thead><tbody id="sum"></tbody></table></div>
+<p class="foot">이 교재의 BPM 범위와 분위기 분류는 워십 기타 레슨 자료와 커뮤니티의 일반적인 경향을 바탕으로 한 가이드입니다. 곡마다 드럼과 인도자의 템포를 우선하세요. 표기: A-1 말랑 모노. 글꼴: Jua, Gowun Dodum (SIL OFL).</p>
+</section>
+</div></main>
+
+<script>
+{
+const PARTS=[
+ {id:'p0',tag:'Part 0',c:'c0',name:'기초: 멈추지 않는 손',desc:'모든 패턴의 엔진입니다. 치지 않을 때도 손은 같은 궤도로 계속 움직입니다. 이 원리만 몸에 붙으면 헛스트로크가 들어간 패턴도 박이 밀리지 않습니다.'},
+ {id:'p1',tag:'Part 1',c:'c1',name:'느린 곡 · 묵상과 고백',desc:'적게 치고 길게 울립니다. 느린 곡에서 기타의 역할은 리듬보다 공간과 울림입니다. 건반과 보컬이 숨 쉴 자리를 남기세요.'},
+ {id:'p2',tag:'Part 2',c:'c2',name:'미디엄 · 모던 워십의 중심',desc:'대부분의 모던 워십 곡이 72~100 BPM입니다. 이 구간에서는 16비트가 기본값입니다. 손은 16분으로 움직이고, 무엇을 비우는지가 그루브를 만듭니다.'},
+ {id:'p3',tag:'Part 3',c:'c3',name:'업템포 · 선포와 축제',desc:'빠를수록 단순하게. 100 BPM을 넘으면 16비트를 내려놓고 8비트로 갑니다. 다운 위주로 힘 있게, 악센트는 확실하게.'},
+ {id:'p4',tag:'Part 4',c:'c4',name:'3박 계열 · 3/4, 6/8, 9/8, 12/8',desc:'찬송가 편곡과 발라드에서 자주 만나는 셋 계열입니다. 큰 박이 몇 개인지(3/4는 3개, 6/8은 2개, 9/8은 3개, 12/8은 4개)를 먼저 느끼는 것이 핵심입니다.'}
+];
+const LVN=['입문','표준','응용'];
+/* code: D/U = strum down/up, X = muted down, x = muted up, . = air, | = barline. acc = accented slot indexes (barlines not counted) */
+const PAT=[
+ {p:0,id:'0-1',core:1,name:'8분 펜듈럼',m:'4/4',bpm:[60,100],mood:'연습',drum:'메트로놈 4분',
+  lv:[{s:'D.D.D.D.'},{s:'DUDUDUDU'},{s:'DUDUDUDU',acc:[2,6]}],
+  feel:'모든 주법의 엔진입니다. 손이 시계추처럼 일정하게 내려가고 올라옵니다. 숫자 박에는 다운, &에는 업.',
+  steps:['메트로놈 60에서 다운만 4번 (Lv1)','업을 더해 8번, 다운과 업의 소리 크기를 같게 (Lv2)','2·4박 다운만 크게: 드럼 스네어 자리 (Lv3)'],
+  warn:'업에서 손이 멈칫하거나 줄을 깊게 긁음. 업은 고음 3~4줄만 스치듯 칩니다.',tip:'익숙해지면 메트로놈을 2·4박에만 울리게 설정해 보세요.'},
+ {p:0,id:'0-2',name:'16분 펜듈럼',m:'4/4',bpm:[50,80],mood:'연습',drum:'메트로놈 4분',
+  lv:[{s:'D.D.D.D.D.D.D.D.'},{s:'DUDUDUDUDUDUDUDU'},{s:'DUDUDUDUDUDUDUDU',acc:[0,4,8,12]}],
+  feel:'미디엄 템포 모던 워십의 기본 단위입니다. 한 박에 손이 두 번 왕복합니다. 숫자와 &는 다운, e와 a는 업.',
+  steps:['"1 e & a"를 소리 내 세며 다운만 8번 (Lv1)','손목 회전을 작게, 팔꿈치는 고정하고 16번 (Lv2)','박 머리 4곳만 악센트 (Lv3)'],
+  warn:'빨라지면 팔 전체가 움직임. 손목만 쓰고 진폭을 줄입니다.',tip:'16비트 패턴은 모두 이 손 위에서 "어디를 비울지"만 정한 것입니다.'},
+ {p:0,id:'0-3',core:1,name:'뮤트 (컷팅) 기초',m:'4/4',bpm:[70,110],mood:'연습',drum:'스네어 2·4',
+  lv:[{s:'D.X.D.X.',acc:[2,6]},{s:'DUXUDUXU',acc:[2,6]},{s:'DUDUXUDUDUDUXUDU',acc:[4,12]}],
+  feel:'왼손을 줄에서 살짝 띄워 "칙" 하는 타악기 소리를 냅니다. 드럼이 없을 때 기타가 스네어 역할을 합니다.',
+  steps:['코드를 잡은 채 손가락 힘만 빼서 소리 죽이기','2·4박 다운에서만 뮤트 (Lv1)','업 스트로크 사이에 넣기 (Lv2), 16비트로 확장 (Lv3)'],
+  warn:'왼손을 완전히 떼서 개방현이 울림. 손가락은 줄에 닿은 채 누르는 힘만 뺍니다.',tip:'뮤트 다운은 오히려 세게 칩니다. 소리를 죽이는 건 왼손의 몫입니다.'},
+ {p:1,id:'1-1',name:'원스트로크 & 렛링',m:'4/4',bpm:[50,72],mood:'묵상 · 기도',drum:'드럼 없음 · 심벌 스웰',
+  lv:[{s:'D.......',roll:1,mark:'L.R.'},{s:'D...D...',mark:'L.R.'},{s:'D...D.DU'}],
+  feel:'가장 적게 치는 주법입니다. 코드 하나를 길게 울리고 공간을 남깁니다. 기도와 묵상, 곡의 엔딩에 씁니다.',
+  steps:['롤 스트럼: 6번 줄부터 1번 줄까지 천천히 긁기 (Lv1)','2박씩 울리기, 코드가 바뀔 때만 치기 (Lv2)','4박째 작은 D U로 다음 마디 예고 (Lv3)'],
+  warn:'빈 공간이 불안해서 채우려 함. 기도 시간에는 비우는 것이 연주입니다.',tip:'렛링(L.R.) 동안 왼손을 떼면 소리가 끊깁니다. 다음 코드 직전까지 누르고 있으세요.'},
+ {p:1,id:'1-2',core:1,name:'8비트 발라드 (슬로우 고고)',m:'4/4',bpm:[60,82],mood:'고백',drum:'킥 1·3, 림샷 2·4',
+  lv:[{s:'D.D.D.D.'},{s:'D.DU.UDU'},{s:'D.XU.UXU',acc:[2,6]}],
+  feel:'느린 곡의 기본값이자 가장 많이 쓰게 될 패턴입니다. 3박 머리를 비우는 헛스트로크(타이)가 부드럽게 흐르는 느낌을 만듭니다.',
+  steps:['Lv1 다운 4번으로 코드 체인지부터 익히기','Lv2: "1 . 2 & . & 4 &", 3박에서 손은 내려가되 줄 위로','드럼이 들어오는 2절부터 2·4박을 뮤트로 (Lv3)'],
+  warn:'헛스트로크에서 손이 멈춤. 멈추면 박이 밀립니다. 손은 항상 왕복합니다.',tip:'국내 교재에서 흔히 "D DU UDU"로 부르는 바로 그 패턴입니다.'},
+ {p:1,id:'1-3',name:'16비트 발라드',m:'4/4',bpm:[56,74],mood:'고백 · 묵상',drum:'하이햇 16분',
+  lv:[{s:'D...D...D...D...'},{s:'D..UD.DUD..UD.DU'},{s:'D..UX.DUD..UX.DU',acc:[4,12]}],
+  feel:'느린 곡에 16분의 섬세함을 더합니다. 건반 아르페지오와 잘 섞이고, 1-2보다 한 단계 촘촘합니다.',
+  steps:['Lv1 4분 다운으로 박 잡기','"1 . . a 2 . & a"를 소리 내며 Lv2','2·4박을 뮤트로 (Lv3), 드럼이 들어오는 구간부터'],
+  warn:'느려서 오히려 박이 빨라짐. 메트로놈을 16분 클릭으로 놓고 연습합니다.',tip:'손을 크게 흔들지 마세요. 느린 16비트일수록 작고 일정하게.'},
+ {p:1,id:'1-4',core:1,name:'6/8 발라드',m:'6/8',bpm:[40,62],mood:'고백 · 찬송가',drum:'킥 1, 스네어 4',
+  lv:[{s:'D..D..',acc:[0,3]},{s:'DDUDDU',acc:[0,3]},{s:'DDUXDU',acc:[0,3]}],
+  feel:'배를 젓듯 1과 4에 무게가 실리는 6/8 발라드입니다. 찬송가 편곡에 자주 쓰입니다.',
+  steps:['"하나 둘 셋 넷 둘 셋"으로 세며 1·4 다운 (Lv1)','D D U 두 묶음 (Lv2)','4를 뮤트로 바꿔 스네어와 맞추기 (Lv3)'],
+  warn:'4/4처럼 세서 셋 계열 느낌이 사라짐. 큰 박은 1과 4, 두 개뿐입니다.',tip:'후렴에서 4-2(6/8 16분)로 넘어가면 자연스럽게 커집니다.'},
+ {p:2,id:'2-1',core:1,name:'16비트 기본 그루브',m:'4/4',bpm:[72,96],mood:'고백 · 선포',drum:'킥 1·3, 스네어 2·4',
+  lv:[{s:'D.D.D.D.D.D.D.D.'},{s:'D.DUX.DUD.DUX.DU',acc:[4,12]},{s:'D.DUX.DU.UDUX.DU',acc:[4,12]}],
+  feel:'모던 워십의 표준 그루브입니다. 처음 보는 곡이 72~96 BPM이면 일단 이 패턴으로 시작하세요.',
+  steps:['Lv1 8분 다운으로 코드 진행 익히기','Lv2: 1박 "D . D U"와 2박 "✕ . D U"를 따로 익힌 뒤 연결','Lv3: 3박 머리를 비워 싱코페이션 추가'],
+  warn:'D U가 뭉개져 8분처럼 들림. 16분 클릭에 맞춰 "1 e & a"를 소리 내 세세요.',tip:'드럼이 있으면 ✕를 일반 다운으로 바꿔도 됩니다. 악센트 위치만 지키면 됩니다.'},
+ {p:2,id:'2-2',name:'16비트 싱코페이션',m:'4/4',bpm:[76,100],mood:'선포',drum:'킥이 2박 &에 들어오는 곡',
+  lv:[{s:'D...D.D.D...D.D.'},{s:'D.DU.UDUD.DU.UDU'},{s:'D.DU.UDUD.DU.UDU',acc:[0,6,8,14]}],
+  feel:'2박과 4박 머리를 비워 몸이 들썩이는 리듬입니다. 킥 드럼이 2박 &에 들어오는 곡과 맞물립니다.',
+  steps:['Lv1 리듬을 박수로 먼저 치기','Lv2: 비운 자리에서 손이 멈추지 않게','Lv3: 비운 자리 뒤의 다운(2&, 4&)에 악센트'],
+  warn:'비운 박에서 다음 박을 당겨 침. 손은 계속 왕복하고 줄만 피합니다.',tip:'베이스와 킥이 어디서 치는지 먼저 들으세요. 같은 자리에 악센트를 두면 밴드가 하나로 들립니다.'},
+ {p:2,id:'2-3',name:'하프타임 (스네어 3박)',m:'4/4',bpm:[64,82],mood:'선포 · 브릿지',drum:'스네어 3박',
+  lv:[{s:'D...D...X...D...',acc:[8]},{s:'D..UD.DUX..UD.DU',acc:[8]},{s:'D..UD.DUX.DUD.DU',acc:[8]}],
+  feel:'드럼이 스네어를 3박에만 치는 하프타임입니다. 브릿지와 빌드업에서 곡이 넓어지는 느낌을 줍니다.',
+  steps:['드럼 패턴을 먼저 듣고 3박 스네어 찾기','Lv1: 3박 뮤트 하나만 악센트','Lv2→Lv3로 16분을 채우며 빌드업'],
+  warn:'2·4박 악센트 습관이 남음. 하프타임에서 악센트는 3박 하나뿐입니다.',tip:'같은 곡의 후렴은 2-1, 브릿지는 2-3으로 바꾸면 드럼과 자연스럽게 맞습니다.'},
+ {p:2,id:'2-4',name:'팜뮤트 드라이브',m:'4/4',bpm:[70,130],mood:'묵상 · 인트로 · 빌드업',drum:'킥 4분, 탐 빌드업',
+  lv:[{s:'D.D.D.D.',mark:'P.M. - - - - - - - - - - - -'},{s:'DDDDDDDD',mark:'P.M. - - - - - - - - - - - -'},{s:'DUDUDUDUDUDUDUDU',acc:[0,4,8,12],mark:'P.M. - - - - - - - - - - - - - - - - - -'}],
+  feel:'오른손 날로 줄을 덮어 짧고 단단한 소리를 냅니다. 인트로와 빌드업에서 에너지를 모으는 패턴입니다.',
+  steps:['오른손 날을 브릿지 새들 바로 앞 줄 위에','Lv1 4분 → Lv2 8분 → Lv3 16분으로 밀도 올리기','후렴 직전에 손을 떼며 오픈 스트럼'],
+  warn:'손날이 너무 안쪽이라 음이 완전히 죽음. 새들에 걸치듯 놓으세요.',tip:'P.M.는 다운만으로 칩니다(Lv2). 업까지 쓰는 Lv3는 빠른 빌드업용.'},
+ {p:2,id:'2-5',core:1,name:'푸시 (앤티시페이션)',m:'4/4',bpm:[72,120],mood:'모든 템포',drum:'필인 끝과 맞추기',
+  lv:[{s:'D.D.D..U|..D.D.D.',acc:[7],mark:'마지막 업에서 다음 코드로'},{s:'D.DU.UDU|..DU.UDU',acc:[7],mark:'마지막 업에서 다음 코드로'},{s:'D.DUX.DUD.DUX..U|..DUX.DUD.DUX.DU',acc:[4,12,15,20,28],mark:'4박 a에서 다음 코드로'}],
+  feel:'다음 코드를 반 박(16비트는 반의반 박) 먼저 치고, 다음 마디 1박은 비웁니다. 곡이 앞으로 굴러가는 힘이 생깁니다.',
+  steps:['악보 2마디를 보고 타이가 마디선을 넘는 걸 확인','마지막 업에서 이미 다음 코드 모양을 잡기','다음 마디 1박: 손은 내려가되 줄은 치지 않기'],
+  warn:'푸시하고 1박을 또 침. 타이는 "치지 않는다"는 뜻입니다.',tip:'모든 마디에 쓰지 마세요. 후렴 진입, 코드가 바뀌는 4마디째처럼 꼭 필요한 곳에만.'},
+ {p:3,id:'3-1',name:'8비트 드라이빙',m:'4/4',bpm:[110,150],mood:'축제 · 선포',drum:'하이햇 8분, 스네어 2·4',
+  lv:[{s:'D.D.D.D.'},{s:'DUDUDUDU',acc:[2,6]},{s:'DUXUDUXU',acc:[2,6]}],
+  feel:'빠른 곡은 단순하게. 8분 다운·업에 2·4박 악센트로 밀어붙입니다.',
+  steps:['Lv1 4분 다운으로 템포에 적응','Lv2: 업은 가볍게, 2·4 다운은 크게','Lv3: 2·4를 뮤트로 바꿔 드럼처럼'],
+  warn:'빠른 곡에서 16비트를 고집함. 소리가 뭉치고 팔이 지칩니다. 빠를수록 8비트.',tip:'130 BPM 이상에서는 Lv1 다운만으로도 충분히 힘이 납니다.'},
+ {p:3,id:'3-2',core:1,name:'2·4 컷팅 고고',m:'4/4',bpm:[100,132],mood:'축제',drum:'드럼 없을 때 스네어 대신',
+  lv:[{s:'D.X.D.X.',acc:[2,6]},{s:'D.XU.UXU',acc:[2,6]},{s:'DUXU.UXU',acc:[2,6]}],
+  feel:'2·4박을 뮤트로 끊는 고고 리듬입니다. 드럼이 없는 셋팅에서 기타가 리듬 섹션 역할을 합니다.',
+  steps:['Lv1 다운과 뮤트 교대','Lv2: "D · ✕ U · U ✕ U"','Lv3: 1박 업을 더해 촘촘하게'],
+  warn:'뮤트 소리가 약해 박이 안 들림. 뮤트 다운은 세게, 왼손으로만 소리를 죽입니다.',tip:'1-2 발라드 패턴의 2·4박을 뮤트로 바꾼 것과 같습니다. 손은 이미 알고 있어요.'},
+ {p:3,id:'3-3',name:'칼립소 (3-3-2)',m:'4/4',bpm:[100,130],mood:'축제 · 어린이 찬양',drum:'카혼 · 퍼커션',
+  lv:[{s:'D..U..D.',acc:[0,3,6]},{s:'D.DU.UDU',acc:[0,3,6]},{s:'D.DU.UXU',acc:[0,3,6]}],
+  feel:'3-3-2로 나뉘는 라틴 계열 리듬입니다. 1-2 발라드와 손은 같고 악센트만 다릅니다. 악센트가 장르를 바꾼다는 걸 체감하는 패턴.',
+  steps:['"쿵 . . 짝 . . 쿵 ." 박수 먼저','Lv1로 악센트 위치(1, 2&, 4)를 손에 익히기','Lv2·3에서 악센트만 유지하고 나머지는 작게'],
+  warn:'악센트를 1·3박에 둠. 칼립소의 악센트는 1, 2&, 4입니다.',tip:'어린이 찬양, 박수 찬양에서 분위기를 확 바꿔 줍니다.'},
+ {p:3,id:'3-4',name:'셔플 · 가스펠',m:'4/4',bpm:[90,130],mood:'축제 · 가스펠',drum:'셔플 비트',
+  lv:[{s:'D.D.D.D.',swing:1},{s:'DUDUDUDU',acc:[2,6],swing:1},{s:'DUXUDUXU',acc:[2,6],swing:1}],
+  feel:'8분을 셋잇단처럼 튀기는 리듬입니다. 악보 왼쪽 위 스윙 기호는 "8분 두 개를 셋잇단의 2:1로 치라"는 뜻입니다.',
+  steps:['"쿵-짝 쿵-짝"을 말로 먼저','다운은 길게(2), 업은 짧게(1)','2·4 뮤트로 가스펠 백비트 (Lv3)'],
+  warn:'스윙이 어느새 정박으로 돌아옴. 셔플 드럼 루프를 틀고 연습하세요.',tip:'12/8(4-4)과 사촌입니다. 4-4가 되면 셔플도 금방 됩니다.'},
+ {p:4,id:'4-1',core:1,name:'3/4 왈츠',m:'3/4',bpm:[80,140],mood:'고백 · 찬송가',drum:'킥 1, 림 2·3',
+  lv:[{s:'D.D.D.',acc:[0]},{s:'D.DUDU',acc:[0]},{s:'D.XUXU',acc:[0]}],
+  feel:'"쿵 짝 짝" 3박입니다. 찬송가 편곡의 기본이며, 큰 박이 세 개라는 점이 6/8과 다릅니다.',
+  steps:['Lv1: 1박만 세게','Lv2: 2·3박을 D U로 쪼개기','Lv3: 2·3박을 뮤트로 "쿵 칙 칙"'],
+  warn:'3박이 4박처럼 늘어짐. 마디마다 "하나"를 크게 세세요.',tip:'Lv1의 1박을 6번 줄 베이스 음 하나로 바꾸면 컨트리 느낌의 베이스-스트럼이 됩니다.'},
+ {p:4,id:'4-2',name:'6/8 16분 발라드 (후렴용)',m:'6/8',bpm:[48,66],mood:'고백 · 후렴',drum:'킥 1, 스네어 4, 하이햇 16분',
+  lv:[{s:'D.D.D.D.D.D.',acc:[0,6]},{s:'D.DUDUX.DUDU',acc:[0,6]},{s:'DUDUDUXUDUDU',acc:[0,6]}],
+  feel:'6/8을 16분으로 채운 후렴용 패턴입니다. 1절 1-4에서 후렴 4-2로 넘어가면 곡이 자연스럽게 커집니다.',
+  steps:['1-4가 먼저 몸에 익어야 합니다','한 묶음(점4분)에 손이 세 번 왕복','4 자리에 뮤트 악센트'],
+  warn:'묶음 경계를 잃음. 1과 4 악센트를 절대 놓치지 마세요.',tip:'드럼이 하이햇을 16분으로 칠 때만 씁니다. 그렇지 않으면 1-4로 충분합니다.'},
+ {p:4,id:'4-3',name:'9/8',m:'9/8',bpm:[44,66],mood:'묵상 · 특송 편곡',drum:'킥-스네어-스네어',
+  lv:[{s:'D..D..D..',acc:[0,3,6]},{s:'DDUDDUDDU',acc:[0,3,6]},{s:'DDUXDUXDU',acc:[0,3,6]}],
+  feel:'셋씩 세 묶음입니다. 3/4를 셔플로 치면 사실상 9/8이 됩니다. 실제 곡은 드물어 특송 편곡과 응용용입니다.',
+  steps:['"하나둘셋 둘둘셋 셋둘셋" 세기','묶음마다 D D U','두·세 번째 묶음 머리를 뮤트로 (Lv3)'],
+  warn:'6/8로 착각해 묶음이 두 개로 들림. 묶음은 반드시 세 개입니다.',tip:'4-1 왈츠를 셔플로 쳐 보세요. 그게 9/8입니다.'},
+ {p:4,id:'4-4',name:'12/8 슬로우 록',m:'12/8',bpm:[48,72],mood:'고백 · 블루스풍',drum:'킥 1·3, 스네어 2·4',
+  lv:[{s:'D..D..D..D..'},{s:'DDUDDUDDUDDU',acc:[3,9]},{s:'DDUXDUDDUXDU',acc:[3,9]}],
+  feel:'4/4 발라드를 셋잇단으로 바꾼 느낌입니다. 묵직한 고백 찬양, 블루스풍 찬양에 씁니다.',
+  steps:['Lv1: 큰 박 4개만','Lv2: 묶음마다 D D U','Lv3: 2·4번째 묶음 머리를 뮤트로'],
+  warn:'셋잇단이 고르게 퍼져 8분처럼 들림. "쿵따따 쿵따따"로 셉니다.',tip:'셔플(3-4)과 같은 셋잇단 감각입니다. 느리면 12/8, 빠르면 셔플.'}
+];
+const BY={};PAT.forEach(x=>BY[x.id]=x);
+/* ---------- tempo map ---------- */
+const MIN=40,MAX=160,pc=v=>(v-MIN)/(MAX-MIN)*100;
+document.getElementById('axis').innerHTML=[40,60,80,100,120,140,160].map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('');
+document.getElementById('maprows').innerHTML=PARTS.map((pt,k)=>`<div class="mh">${pt.tag} ${pt.name.split(' · ')[0]}</div>`+PAT.filter(x=>x.p===k).map(x=>`<div class="mrow"><div class="nm"><a href="#c${x.id}"><b>${x.id}</b>${x.core?'★ ':''}${x.name}</a></div><div class="trk"><a class="bar ${pt.c}" href="#c${x.id}" style="left:${pc(x.bpm[0])}%;width:${pc(x.bpm[1])-pc(x.bpm[0])}%">${x.bpm[0]}–${x.bpm[1]} <i>${x.m}</i></a></div></div>`).join('')).join('');
+/* ---------- mood table ---------- */
+const MOOD=[
+ ['묵상','기도, 말씀 전후',[['1-1','1-3','4-3'],['2-4'],[]]],
+ ['고백','사랑, 은혜, 감사',[['1-2','1-3','1-4','4-4'],['2-1','2-5','4-2'],['4-1']]],
+ ['선포','결단, 승리, 비전',[['2-3'],['2-1','2-2','2-4'],['3-1','3-2']]],
+ ['축제','기쁨, 박수, 어린이',[[],['3-4'],['3-1','3-2','3-3']]]
+];
+const cls=id=>PARTS[BY[id].p].c;
+document.getElementById('moodrows').innerHTML=MOOD.map(([m,d,cols])=>`<tr><td>${m}<small>${d}</small></td>${cols.map(c=>`<td>${c.length?c.map(id=>`<a class="${cls(id)}" href="#c${id}">${id} ${BY[id].name.replace(/ \(.+\)/,'')}</a>`).join(''):'<span class="soft">—</span>'}</td>`).join('')}</tr>`).join('');
+/* ---------- engraving engine (style A-1) ---------- */
+const V={head:8.5,beam:7,stem:2.6,staff:1.8,bow:3};
+const LM=78,MKY=30,BOWY=58,TOP=80,Y=134,CTY=208,H=222;
+function meter(p,L){const [t,b]=p.m.split('/').map(Number);const comp=b===8&&t%3===0;const sub=comp?(L===t?2:4):(L>=t*4?4:2);return {t,b,comp,sub,g:comp?(sub===4?6:3):sub}}
+function cnt(M,j){if(M.comp&&M.sub===2)return {c:String(j+1),b:j%3===0};if(M.comp)return {c:j%2?'&':String(j/2+1),b:j%6===0};if(M.sub===4)return j%4===0?{c:String(j/4+1),b:true}:{c:['','e','&','a'][j%4],b:false};return {c:j%2?'&':String(j/2+1),b:true}}
+function beats(code,acc,M,L){const sl=[...code].map((c,i)=>({i,d:'DX'.includes(c)?'D':'U',t:c==='.'?'air':'Xx'.includes(c)?'mute':'hit',a:acc.includes(i)}));const out=[],bpb=L/M.g;
+ for(let b=0;b<sl.length;b+=M.g){const ns=[];let cur=null;
+  sl.slice(b,b+M.g).forEach(s=>{if(s.t==='air'){if(cur)cur.dur++;else{cur={...s,dur:1,tie:true};ns.push(cur)}}else{cur={...s,dur:1};ns.push(cur)}});
+  ns.forEach(n=>{n.u=n.dur*4/M.sub});out.push(ns)}
+ if(!M.comp)for(let b=0;b<out.length;b++){const ns=out[b];if(ns.length!==1||ns[0].u!==4)continue;let k=b+1;while(k<out.length&&Math.floor(k/bpb)===Math.floor(b/bpb)&&out[k].length===1&&out[k][0].tie&&out[k][0].u===4&&ns[0].u<16){ns[0].u+=4;out[k]=[];k++}b=k-1}
+ out.flat().forEach(n=>{n.beams=n.u===1?2:n.u<4?1:0;n.dotted=[3,6,12].includes(n.u);n.hollow=n.u>=8;n.stem=n.u<16});return out}
+const bow=(x,d,y=BOWY,w=V.bow)=>d==='D'?`<path class="bw" stroke-width="${w}" d="M${x-6} ${y+6} V${y-5} H${x+6} V${y+6}"/>`:`<path class="bw" stroke-width="${w}" d="M${x-6} ${y-6} L${x} ${y+6} L${x+6} ${y-6}"/>`;
+function swingMark(x,y){const h=(cx)=>`<ellipse class="sh" cx="${cx}" cy="${y}" rx="4.6" ry="3.4" transform="rotate(-20 ${cx} ${y})"/>`,st=(cx)=>`<line class="sm" stroke-width="1.8" x1="${cx+4}" y1="${y-1}" x2="${cx+4}" y2="${y-20}"/>`;
+ return h(x)+st(x)+h(x+15)+st(x+15)+`<rect class="bm" x="${x+3}" y="${y-21}" width="17" height="4" rx="2"/><text class="mk" x="${x+33}" y="${y+2}">=</text>`+h(x+50)+st(x+50)+h(x+64)+st(x+64)+`<path class="sm" stroke-width="2" d="M${x+68} ${y-20} q7 5 4 13"/><path class="sm" stroke-width="1.6" d="M${x+46} ${y-24} V${y-28} H${x+72} V${y-24}"/><text x="${x+59}" y="${y-30}" style="font-size:12px;text-anchor:middle">3</text><text class="mk" x="${x+86}" y="${y+2}">Swing</text>`}
+function engrave(p,lv){const bars=lv.s.split('|'),L=bars[0].length,code=bars.join(''),n=code.length,M=meter(p,L),acc=lv.acc||[];
+ const sw=n>24?28:n>12?40:n>9?46:54,X=i=>LM+sw*i+sw/2,w=LM+n*sw+28,end=w-16;let s='';
+ for(let k=0;k<5;k++)s+=`<line class="st" stroke-width="${V.staff}" x1="18" x2="${end+2}" y1="${Y-20+k*10}" y2="${Y-20+k*10}"/>`;
+ s+=`<line class="st" stroke-width="2.4" x1="18" x2="18" y1="${Y-20}" y2="${Y+20}"/>`;
+ for(let k=1;k<bars.length;k++){const bx=LM+sw*L*k;s+=`<line class="st" stroke-width="2.4" x1="${bx}" x2="${bx}" y1="${Y-20}" y2="${Y+20}"/>`}
+ s+=`<line class="st" stroke-width="2.4" x1="${end-8}" x2="${end-8}" y1="${Y-20}" y2="${Y+20}"/><line class="st" stroke-width="5.6" x1="${end}" x2="${end}" y1="${Y-20}" y2="${Y+20}"/>`;
+ s+=`<text class="ts" x="46" y="${Y-2}">${M.t}</text><text class="ts" x="46" y="${Y+21}">${M.b}</text>`;
+ if(lv.mark)s+=`<text class="mk" x="${LM}" y="${MKY-6}">${lv.mark}</text>`;
+ if(lv.swing)s+=swingMark(LM,MKY);
+ const off=V.head*.62+1;let prev=null;
+ beats(code,acc,M,L).forEach(ns=>{
+  ns.forEach(nt=>{const x=X(nt.i);
+   if(nt.t==='mute'){const r=5.5;s+=`<g class="xh" stroke-width="3.2"><line x1="${x-r}" y1="${Y-r}" x2="${x+r}" y2="${Y+r}"/><line x1="${x-r}" y1="${Y+r}" x2="${x+r}" y2="${Y-r}"/></g>`;nt.sx=x+6}
+   else{s+=`<line class="hd" stroke-width="${V.head}" x1="${x-5}" y1="${Y+5}" x2="${x+5}" y2="${Y-5}"/>`;if(nt.hollow)s+=`<line class="hin" stroke-width="${V.head-4.4}" x1="${x-4}" y1="${Y+4}" x2="${x+4}" y2="${Y-4}"/>`;nt.sx=x+off}
+   if(nt.stem)s+=`<line class="sm" stroke-width="${V.stem}" x1="${nt.sx}" y1="${Y-4}" x2="${nt.sx}" y2="${TOP}"/>`;
+   if(nt.dotted)s+=`<circle class="dot" cx="${x+15}" cy="${Y-5}" r="3.2"/>`;
+   if(nt.tie&&prev){const px=X(prev.i);s+=`<path class="tie" stroke-width="${V.stem}" d="M${px+4} ${Y+12} Q${(px+x)/2} ${Y+30} ${x-4} ${Y+12}"/>`}else s+=bow(x,nt.d);
+   if(lv.roll&&nt.i===0){let d=`M${x-17} ${Y-24}`;for(let k=0;k<8;k++)d+=` q${k%2?-5:5} 3 0 6`;s+=`<path class="sm" stroke-width="2.2" d="${d}"/>`}
+   if(nt.a)s+=`<path class="ac" stroke-width="3.4" d="M${x-8} ${Y+33} L${x+8} ${Y+39} L${x-8} ${Y+45}"/>`;
+   prev=nt});
+  const bm=ns.filter(q=>q.beams>0),bh=V.beam,r=3.5;
+  if(bm.length>1){const a=bm[0].sx-V.stem/2,b=bm.at(-1).sx+V.stem/2;s+=`<rect class="bm" x="${a}" y="${TOP-2}" width="${b-a}" height="${bh}" rx="${r}"/>`;const y2=TOP-2+bh+3.5;
+   bm.forEach((q,k)=>{if(q.beams<2)return;const nx=bm[k+1];if(nx&&nx.beams===2)s+=`<rect class="bm" x="${q.sx-V.stem/2}" y="${y2}" width="${nx.sx-q.sx+V.stem}" height="${bh}" rx="${r}"/>`;else if(!(bm[k-1]&&bm[k-1].beams===2)){const Lb=Math.min(12,sw*.4),toR=k===0;s+=`<rect class="bm" x="${toR?q.sx-V.stem/2:q.sx-Lb}" y="${y2}" width="${Lb+V.stem/2}" height="${bh}" rx="${r}"/>`}})}
+  else if(bm.length===1){const q=bm[0];s+=`<path class="sm" stroke-width="${V.stem+.6}" d="M${q.sx} ${TOP} q12 9 8 24"/>`;if(q.beams===2)s+=`<path class="sm" stroke-width="${V.stem+.6}" d="M${q.sx} ${TOP+10} q12 9 8 24"/>`}});
+ for(let i=0;i<n;i++){const o=cnt(M,i%L);s+=`<text class="ct ${o.b?'b':''}" x="${X(i)}" y="${CTY}">${o.c}</text>`}
+ return `<svg viewBox="0 0 ${w} ${H}" style="max-width:${Math.round(w*1.02)}px" role="img" aria-label="${p.id} ${p.name} 악보">${s}</svg>`}
+/* ---------- symbol legend ---------- */
+const c=28,sv=(inner)=>`<svg viewBox="0 0 56 56">${inner}</svg>`;
+const SYM=[
+ ['슬래시','리듬만 표시. 지금 코드로 친다.',`<line class="hd" stroke-width="10" x1="${c-7}" y1="${c+7}" x2="${c+7}" y2="${c-7}"/>`],
+ ['빈 슬래시','2분·온음표. 길게 울린다.',`<line class="hd" stroke-width="10" x1="${c-7}" y1="${c+7}" x2="${c+7}" y2="${c-7}"/><line class="hin" stroke-width="5" x1="${c-6}" y1="${c+6}" x2="${c+6}" y2="${c-6}"/>`],
+ ['✕ 뮤트','왼손 힘을 빼고 "칙".',`<g class="xh" stroke-width="4"><line x1="${c-8}" y1="${c-8}" x2="${c+8}" y2="${c+8}"/><line x1="${c-8}" y1="${c+8}" x2="${c+8}" y2="${c-8}"/></g>`],
+ ['다운','⊓ 위에서 아래로.',`<g transform="translate(${c} ${c}) scale(1.6) translate(${-c} ${-BOWY})">${bow(c,'D')}</g>`],
+ ['업','V 아래에서 위로. 고음 3~4줄.',`<g transform="translate(${c} ${c}) scale(1.6) translate(${-c} ${-BOWY})">${bow(c,'U')}</g>`],
+ ['악센트','그 스트로크만 세게.',`<path class="ac" stroke-width="4.4" d="M${c-11} ${c-9} L${c+11} ${c} L${c-11} ${c+9}"/>`],
+ ['타이 = 헛스트로크','이어진 음은 치지 않고 울린다.',`<path class="tie" stroke-width="3.4" d="M${c-20} ${c-6} Q${c} ${c+16} ${c+20} ${c-6}"/>`],
+ ['점','음 길이를 1.5배로.',`<line class="hd" stroke-width="10" x1="${c-12}" y1="${c+7}" x2="${c+2}" y2="${c-7}"/><circle class="dot" cx="${c+15}" cy="${c-2}" r="4.5"/>`],
+ ['8분 · 16분 빔','빔 1줄은 8분, 2줄은 16분.',`<rect class="bm" x="10" y="14" width="36" height="7" rx="3.5"/><rect class="bm" x="10" y="25" width="36" height="7" rx="3.5"/><line class="sm" stroke-width="3" x1="11" y1="15" x2="11" y2="44"/><line class="sm" stroke-width="3" x1="45" y1="15" x2="45" y2="44"/>`],
+ ['롤 스트럼','천천히 긁어 퍼지게.',`<path class="sm" stroke-width="3" d="M${c} 8 q6 4 0 8 q-6 4 0 8 q6 4 0 8 q-6 4 0 8 q6 4 0 8"/>`],
+ ['P.M. 팜뮤트','오른손 날로 줄을 덮고.',`<text x="${c}" y="${c+7}" style="font-size:19px;text-anchor:middle">P.M.</text>`],
+ ['L.R. 렛 링','왼손 떼지 말고 울리게.',`<text x="${c}" y="${c+7}" style="font-size:19px;text-anchor:middle">L.R.</text>`]
+];
+document.getElementById('syms').innerHTML=SYM.map(([t,d,g])=>`<div>${sv(g)}<span><b>${t}</b>${d}</span></div>`).join('');
+/* ---------- pattern pages ---------- */
+const chip=s=>{const bars=s.split('|');return bars.map(b=>{const M=b.length;return [...b].map(ch=>({D:'↓',U:'↑',X:'✕',x:'✕','.':'·'}[ch])).join('')}).join(' ‖ ')};
+const grouped=(p,s)=>{const bars=s.split('|'),M=meter(p,bars[0].length);return bars.map(b=>{const out=[];for(let i=0;i<b.length;i+=M.g)out.push([...b.slice(i,i+M.g)].map(ch=>({D:'↓',U:'↑',X:'✕',x:'✕','.':'·'}[ch])).join(''));return out.join(' | ')}).join(' ‖ ')};
+document.getElementById('parts').innerHTML=PARTS.map((pt,k)=>`<section class="chap" id="${pt.id}"><span class="ptag ${pt.c}">${pt.tag}</span><h2>${pt.name}</h2><p class="lead">${pt.desc}</p>`+
+ PAT.filter(x=>x.p===k).map(x=>`<article class="pat" id="c${x.id}">
+ <div class="phead"><span class="pid ${pt.c}">${x.id}</span><h3>${x.name}</h3>${x.core?'<span class="core">★ 필수</span>':''}</div>
+ <div class="meta"><span><b>박자</b>${x.m}</span><span><b>BPM</b>${x.bpm[0]}–${x.bpm[1]}${/\/8/.test(x.m)?' (♩.)':''}</span><span><b>분위기</b>${x.mood}</span><span><b>드럼</b>${x.drum}</span></div>
+ <p class="feel">${x.feel}</p>
+ <div class="pbody"><div>${x.lv.map((l,i)=>`<div class="lvl"><b>Lv${i+1}<span>${LVN[i]}</span></b><div class="fg">${engrave(x,l)}</div></div>`).join('')}</div>
+ <div class="side"><div><h4>연습 순서</h4><ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol></div><div class="warn"><h4>자주 하는 실수</h4>${x.warn}</div><p class="tip">${x.tip}</p></div></div>
+ </article>`).join('')+`</section>`).join('');
+/* ---------- dynamics map ---------- */
+const DYN=[['인트로',35,'2-4 P.M. Lv2'],['1절',25,'1-2 Lv1'],['프리코러스',50,'1-2 Lv2'],['후렴',80,'2-1 Lv2'],['2절',45,'2-1 Lv1'],['후렴',80,'2-1 Lv2'],['브릿지',60,'2-3 → 2-4 P.M. 빌드업'],['마지막 후렴',100,'2-1 Lv3 + 2-5 푸시'],['엔딩',20,'1-1 롤']];
+document.getElementById('dyn').innerHTML=DYN.map(([n,v,t])=>`<div><i class="${v>=100?'hi':''}" style="height:${Math.round(v*1.6)}px"></i><b>${n}</b><small>${t}</small></div>`).join('');
+/* ---------- appendix ---------- */
+const WEEKS=[
+ ['1주','손 만들기 · 기호 읽기','0-1, 0-2','메트로놈 60~80에서 매일 5분 펜듈럼'],
+ ['2주','뮤트와 첫 발라드','0-3, 1-2','이번 주 찬양 1곡을 1-2 Lv1→Lv2로'],
+ ['3주','느린 곡의 공간','1-3, 1-1','롤 스트럼으로 기도 반주 1분'],
+ ['4주','모던 워십의 기본값','2-1','2-1 Lv2를 끊기지 않게 4마디 반복'],
+ ['5주','앞으로 굴러가는 힘','2-5, 2-2','후렴 진입 4마디에 푸시 넣기'],
+ ['6주','빠른 곡은 단순하게','3-1, 3-2, 3-3','드럼 없이 3-2로 여는 찬양 1곡'],
+ ['7주','셋 계열','4-1, 1-4, 4-4','찬송가 1곡을 4-1 또는 1-4로'],
+ ['8주','한 곡 완성','Part 5','다이내믹 지도대로 팀 합주, 콘티에 번호 적기']
+];
+document.getElementById('weeks').innerHTML=WEEKS.map(r=>`<tr>${r.map((v,i)=>`<td${i===2?' class="code"':''}>${v}</td>`).join('')}</tr>`).join('')+`<tr><td>심화</td><td>선택 과정</td><td class="code">2-3, 2-4, 3-4, 4-2, 4-3</td><td>팀 상황과 곡 목록에 맞춰 골라서</td></tr>`;
+document.getElementById('sum').innerHTML=PAT.map(x=>`<tr><td class="code">${x.id}${x.core?' ★':''}</td><td>${x.name}</td><td>${x.m}</td><td style="white-space:nowrap">${x.bpm[0]}–${x.bpm[1]}</td><td class="code">${grouped(x,x.lv[1].s)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
