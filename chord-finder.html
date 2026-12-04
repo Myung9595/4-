@@ -340,7 +340,10 @@ function search(){const raw=$('q').value.trim();const out=$('out');st.more=false
  if(!raw){out.innerHTML='';padSync(null);return}
  const c=E.parse(toInput(raw));padSync(c);
  if(c.err){const near=suggest(raw);out.innerHTML=`<p class="err">${c.err}</p>${near.length?`<div class="sugg">혹시 ${near.map(n=>`<button data-go="${n}">${n}</button>`).join('')}</div>`:''}`;return}
- render(c,raw);try{history.replaceState(null,'','#q='+encodeURIComponent(dn(c)))}catch(_){}}
+ render(c,raw);try{history.replaceState(null,'','#q-'+tok(c))}catch(_){}}
+/* claude.ai passes only plain #names (letters, digits, hyphens): # -> x, / -> z, 6/9 -> 69, chords joined by - */
+function tok(c){return (toInput(c.rn)+c.q.replace('6/9','69')+(c.slash?'z'+toInput(c.bn):'')).replace(/#/g,'x')}
+const untok=t=>t.replace(/x/g,'#').replace(/z/,'/');
 function suggest(raw){const m=raw.match(/^([A-Ga-g][#b♭♯]?)/);if(!m)return [];const r=m[1][0].toUpperCase()+m[1].slice(1);return ['','m','7','maj7','m7','add9'].map(q=>r+qd(q))}
 function render(c,raw){const t0=performance.now();const r=best(c,16);const ms=Math.round(performance.now()-t0);
  const ints=[...new Set(c.ints)].sort((a,b)=>a-b);
@@ -383,7 +386,7 @@ function conti(){const toks=tokens($('cin').value);const out=$('cout');const unk
  ${unk.length?`<p class="unk">모르는 코드는 건너뛰었어요: ${unk.join(' ')}</p>`:''}
  <div class="cs">${uniq.map(c=>{const s=capo?shift(c,-capo):c;const v=best(s,1).list[0];return `<button class="cc${hard(v)?' hard':''}" data-go="${dn(s)}">${v?dia(v,s):''}<div class="nm">${dn(s)}</div>${capo?`<div class="sd">소리 ${dn(c)}</div>`:''}</button>`}).join('')}</div>
  <p class="meta">살구색 테두리는 바레가 필요한 코드입니다. 코드를 누르면 다른 운지를 볼 수 있어요.</p>`;
- try{history.replaceState(null,'','#conti='+encodeURIComponent($('cin').value.trim())+(tr?'&t='+tr:'')+(capo?'&c='+capo:''))}catch(_){}}
+ try{history.replaceState(null,'','#conti'+(capo?'-capo'+capo:'')+(tr?(tr>0?'-up'+tr:'-dn'+(-tr)):'')+'-'+seq.map(tok).join('-'))}catch(_){}}
 function saveC(){try{localStorage.setItem('cfConti',$('cin').value);localStorage.setItem('cfTitle',$('ctitle').value)}catch(_){}}
 $('cin').addEventListener('input',()=>{saveC();conti()});$('ctitle').addEventListener('input',()=>{saveC();conti()});
 $('kup').onclick=()=>{tr=tr>=11?0:tr+1;conti()};$('kdn').onclick=()=>{tr=tr<=-11?0:tr-1;conti()};
@@ -394,7 +397,11 @@ $('cout').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 function show(n){[1,2].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n})}
 $('t1').onclick=()=>{show(1);search()};$('t2').onclick=()=>{show(2);conti()};
 try{$('cin').value=localStorage.getItem('cfConti')||'';$('ctitle').value=localStorage.getItem('cfTitle')||'';if(localStorage.getItem('cfPad')==='0'){$('pad').hidden=true;$('padt').setAttribute('aria-expanded','false')}}catch(_){}
-function fromHash(){const h=location.hash.slice(1);if(!h)return false;const p=new URLSearchParams(h);
+function fromHash(){let h=location.hash.slice(1);if(!h)return false;try{h=decodeURIComponent(h)}catch(_){}
+ if(/^q-/.test(h)){$('q').value=untok(h.slice(2));show(1);search();return true}
+ if(/^conti-/.test(h)){let cap=0,t=0;const ch=[];h.slice(6).split('-').forEach(x=>{let m;if(m=x.match(/^capo(\d)$/))cap=+m[1];else if(m=x.match(/^up(\d+)$/))t=+m[1];else if(m=x.match(/^dn(\d+)$/))t=-m[1];else if(x)ch.push(untok(x))});
+  $('cin').value=ch.join(' ');tr=t%12;$('capo').value=cap;saveC();show(2);conti();return true}
+ const p=new URLSearchParams(h);
  if(p.has('q')){$('q').value=p.get('q');show(1);search();return true}
  if(p.has('conti')){$('cin').value=p.get('conti');tr=+(p.get('t')||0);$('capo').value=+(p.get('c')||0);show(2);conti();return true}return false}
 addEventListener('hashchange',fromHash);
