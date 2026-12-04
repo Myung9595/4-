@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>찬양팀 통기타 코드 사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE everyday learning: a worship-team member opens this on Saturday with the setlist key in hand
+   IDEA the chord appendix of a printed worship songbook, in the same round mono style as the strumming textbook
+   PICTURE the chord boxes themselves, grouped by key and Nashville number; the diagrams are the page
+   COLOUR white, ink #22283a, coral for roots and changed tones, mint ring for anchor fingers, part pastels per key
+   TYPE Jua for chord names, numbers and labels + Gowun Dodum for one-line notes
+   LAYOUT sticky one-row filter bar; reading guide; five key sections (numbered rows of chord tiles); capo table; progressions; name index */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#22283a,#ecebe6);--soft:light-dark(#646a7e,#a0a3b0);--line:light-dark(#e6e4ee,#2b2f3a);--plate:light-dark(#fbfaf7,#1a1d25);--coral:light-dark(#e8503f,#ff8a7e);--mint:light-dark(#c4ebdf,#2d5a4f);--mintd:light-dark(#2f9c7d,#7fd8bd);--butter:light-dark(#ffe7a0,#55491f);--sky:light-dark(#cfd8f6,#2f3a63);--peach:light-dark(#ffd2c8,#5e2f29);--gray:light-dark(#e4e4ea,#30333d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,3.6vw,46px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--plate)}
+h1{font:400 clamp(32px,4.8vw,48px)/1.1 "Jua",sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:400 clamp(25px,3.2vw,34px)/1.15 "Jua",sans-serif;margin:0 0 6px}
+h3{font:400 20px/1.25 "Jua",sans-serif;margin:0 0 4px}
+.lead{max-width:74ch;color:var(--soft);margin:0}
+.lead b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{font:400 15px/1 "Jua",sans-serif;text-decoration:none;border-radius:99px;padding:9px 14px;background:var(--ink);color:var(--bg)}
+.links a.l2{background:var(--plate);color:var(--ink);border:2px solid var(--line)}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);max-width:none;scrollbar-width:thin}
+.bar input{flex:0 0 150px;font:400 16px "Jua",sans-serif;border:2px solid var(--line);border-radius:99px;padding:7px 14px;background:var(--bg);color:var(--ink)}
+.chip{flex:0 0 auto;font:400 15px/1 "Jua",sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{flex:0 0 2px;height:24px;background:var(--line)}
+#count{flex:0 0 auto;font:400 14px "Jua",sans-serif;color:var(--soft);margin-left:4px}
+/* guide */
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.box{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.alt .box{border-color:transparent}
+.box p{margin:4px 0 0;font-size:15px}
+.box ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.anat{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.anat ol{margin:0;padding-left:1.2em;font-size:14.5px}
+.warnbox{border-left:6px solid var(--coral)}
+/* key sections */
+.key{scroll-margin-top:70px}
+.khd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-bottom:12px}
+.ktab{font:400 34px/1 "Jua",sans-serif;border-radius:16px;padding:12px 18px}
+.ktab small{display:block;font-size:14px;margin-bottom:4px}
+.khd p{margin:0;color:var(--soft);max-width:60ch}
+.khd p b{color:var(--ink)}
+.scale{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.scale span{font:400 15px/1 "Jua",sans-serif;background:var(--plate);border-radius:10px;padding:7px 10px;text-align:center}
+.scale span i{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:3px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,600px),1fr));column-gap:28px}
+.pos{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:2px dashed var(--line)}
+.pn{text-align:center;padding-top:8px}
+.pn b{display:block;font:400 28px/1 "Jua",sans-serif;border-radius:14px;padding:10px 0}
+.pn span{display:block;font:400 14px/1.2 "Jua",sans-serif;color:var(--soft);margin-top:6px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{width:168px;background:var(--plate);border-radius:16px;padding:8px 10px 10px;position:relative;scroll-margin-top:80px}
+.tile:target{outline:3px solid var(--coral)}
+.tile .nm{font:400 21px/1.1 "Jua",sans-serif;margin:2px 0 4px;text-align:center}
+.tile .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.tg span{font:400 12px/1 "Jua",sans-serif;border-radius:99px;padding:4px 8px;background:var(--bg)}
+.tg .t-a{background:var(--mint)}
+.tg .t-l{background:var(--sky)}
+.tg .t-s{background:var(--butter)}
+.tg .t-r{background:var(--gray)}
+.tile .d{font-size:13px;line-height:1.4;color:var(--soft);margin:6px 0 0;text-align:center}
+.tile .st{position:absolute;top:6px;right:9px;color:var(--coral);font:400 17px "Jua",sans-serif}
+.compact .tile{width:118px;padding:6px 6px 8px}
+.compact .tile .nm{font-size:17px}
+.compact .tile .d,.compact .tile .tg span.lv{display:none}
+.plist .prog{grid-column:1/-1}
+.prog{margin-top:14px;background:var(--plate);border-radius:16px;padding:12px 14px}
+.prog h3{font-size:17px}
+.prog ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.prog li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14.5px}
+.prog li b{font:400 15px "Jua",sans-serif;min-width:150px;margin-right:6px;color:var(--soft)}
+.prog li em{font:400 17px "Jua",sans-serif;font-style:normal}
+.prog li a{font:400 13px "Jua",sans-serif;color:var(--coral);text-decoration:none}
+.hidden{display:none!important}
+/* diagram */
+.ch{display:block;width:100%;height:auto;color:var(--ink)}
+.ch .str{stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-linecap:round}
+.ch .fr{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-linecap:round}
+.ch .nut{stroke:var(--ink);stroke-linecap:round}
+.ch .dt{fill:var(--ink)}
+.ch .rt{fill:var(--coral)}
+.ch .an{fill:none;stroke:var(--mintd)}
+.ch .fn{fill:var(--bg);font:400 15px "Jua",sans-serif;text-anchor:middle}
+.ch .op{fill:none;stroke:var(--ink)}
+.ch .opr{fill:none;stroke:var(--coral)}
+.ch .mu{stroke:color-mix(in srgb,var(--ink) 50%,transparent);stroke-linecap:round}
+.ch .bf{fill:var(--soft);font:400 15px "Jua",sans-serif}
+.ch .dg{fill:var(--soft);font:400 13px "Jua",sans-serif;text-anchor:middle}
+.ch .dg.x{fill:var(--coral)}
+.ch .bar{fill:var(--ink)}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}
+th{font:400 15px "Jua",sans-serif;color:var(--soft)}
+td.k{font:400 18px "Jua",sans-serif;text-align:left}
+td .cp{font:400 16px "Jua",sans-serif;color:var(--soft)}
+td.best .cp{display:inline-block;background:var(--coral);color:#fff;border-radius:99px;padding:3px 10px}
+td.no{color:var(--line)}
+.ptab td{white-space:normal;text-align:left}
+.ptab td em{font:400 16px "Jua",sans-serif;font-style:normal}
+/* index */
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.ix{background:var(--plate);border-radius:14px;padding:6px 6px 8px;text-align:center;text-decoration:none;display:block}
+.ix b{display:block;font:400 17px/1.1 "Jua",sans-serif;margin-top:2px}
+.ix small{display:block;font-size:12px;color:var(--soft);line-height:1.35}
+.ixh{font:400 22px "Jua",sans-serif;margin:18px 0 8px}
+.foot{font-size:14px;color:var(--soft)}
+.c0{background:var(--gray)}.c1{background:var(--mint)}.c2{background:var(--sky)}.c3{background:var(--peach)}.c4{background:var(--butter)}
+@media (max-width:640px){.tile{width:calc(50% - 5px)}.compact .tile{width:calc(33.3% - 7px)}.pos{grid-template-columns:1fr}.pn{display:flex;align-items:center;gap:10px;text-align:left;padding:0}.pn b{padding:8px 14px;font-size:22px}.pn span{margin:0}.anat{grid-template-columns:120px 1fr}}
+@media print{
+ @page{size:A4;margin:12mm 11mm}
+ :root{color-scheme:light}
+ html,body{background:#fff;font-size:12.5px}
+ .bar,.links{display:none}
+ .band{padding:5mm 0}
+ .alt{background:none}
+ .key{break-before:page}
+ #capo,#prog{break-before:page}
+ #index{break-before:page}
+ .plist{grid-template-columns:1fr 1fr;column-gap:6mm}
+ .pos{grid-template-columns:10mm 1fr;padding:2mm 0;break-inside:avoid;gap:2mm}
+ .g3{grid-template-columns:1fr 1fr;gap:3mm}
+ .anat{grid-template-columns:30mm 1fr}
+ .box{padding:3mm 4mm}
+ .ixh{break-after:avoid}
+ .khd{margin-bottom:2mm}
+ .scale{margin-bottom:2mm}
+ .pn b{font-size:17px;padding:5px 0}
+ .pn span{font-size:11px}
+ .tile{width:20mm;padding:.8mm 1mm 1mm;break-inside:avoid}
+ .pos.w4{grid-column:1/-1}
+ .plist .prog{grid-column:auto;align-self:start;margin-top:2mm}
+ .prog{padding:2mm 3mm}
+ .prog li{display:block;line-height:1.35;margin:0 0 1mm}
+ .prog li span{display:none}
+ .prog h3{font-size:13px}
+ .pos{padding:1.1mm 0!important}
+ .key .khd p{font-size:11px}
+ .prog li a{margin-left:2mm}
+ .prog li{font-size:10.5px}
+ .prog li b{display:inline-block;min-width:24mm;margin-right:2mm}
+ .tiles{gap:1.6mm!important}
+ .tile .nm{font-size:15px}
+ .tile .d{font-size:8.5px;margin-top:2px}
+ .tg span{font-size:8.5px;padding:2px 4px}
+ .tile .st{font-size:12px;top:2px;right:4px}
+ .tiles{gap:2mm}
+ .prog,.box,.idx .ix{break-inside:avoid}
+ .idx{grid-template-columns:repeat(7,1fr);gap:2mm}
+ .tile:target{outline:0}
+ .hidden{display:revert!important}
+}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:18px"><div class="wrap">
+<h1>찬양팀 통기타 코드 사전</h1>
+<p class="lead">콘티의 <b>키로 찾는</b> 코드 사전입니다. G·D·C·A·E 다섯 키마다 숫자 코드(1 · 2m · 3m · 4 · 5 · 6m) 순서로 <b>기본 → 대체 → 앵커 → 슬래시 → 바레</b>를 모았습니다. 키가 B♭이나 F라면 아래 <a href="#capo">카포 표</a>에서 익숙한 모양을 고르세요. 코드 이름만 알면 맨 아래 <a href="#index">이름 색인</a>에서 찾을 수 있습니다.</p>
+<div class="links"><a href="https://claude.ai/artifact/K9bGNj8PZZkgH5k3E3ygCA">주법 교재 열기 →</a><a class="l2" href="https://claude.ai/artifact/U2nejJSegNdadRWRP3BZG5">주법 사전 →</a><a class="l2" href="#capo">카포 표</a><a class="l2" href="#prog">진행 연습</a><a class="l2" href="#index">이름 색인</a></div>
+</div></header>
+
+<nav class="bar" aria-label="필터"><div class="wrap">
+<input id="q" type="search" placeholder="코드 이름 (예: Cadd9)" aria-label="코드 이름 검색">
+<span class="sep"></span>
+<span id="fk"></span>
+<span class="sep"></span>
+<span id="ft"></span>
+<span class="sep"></span>
+<span id="fl"></span>
+<span class="sep"></span>
+<button class="chip" id="star" aria-pressed="false">★ 필수만</button>
+<button class="chip" id="view" aria-pressed="false">촘촘하게</button>
+<span id="count"></span>
+</div></nav>
+
+<main id="main">
+<section class="band alt" id="guide"><div class="wrap">
+<h2>읽는 법</h2>
+<div class="g3">
+<div class="box"><div class="anat"><div id="anat"></div><ol><li>가로줄 맨 위 굵은 선이 <b>너트</b>(0프렛). 숫자가 붙으면 그 프렛부터</li><li>세로줄 왼쪽이 <b>6번 줄</b>(가장 굵은 줄)</li><li>점 안 숫자는 <b>왼손 손가락</b>: 1 검지 · 2 중지 · 3 약지 · 4 새끼 · T 엄지</li><li>○ 개방현 · ✕ 치지 않는 줄</li><li><b style="color:var(--coral)">산호색</b>은 근음(코드 이름의 음)</li></ol></div></div>
+<div class="box"><h3>숫자 코드와 카포</h3><p>키가 바뀌어도 곡의 뼈대는 같습니다. <b>1 = 키의 첫 코드</b>, 4와 5는 장조, 2m · 3m · 6m은 단조. G키의 "1 5 6m 4"는 G D Em C, D키에서는 D A Bm G.</p><p><b>모양 + 카포 = 실제 키.</b> G 모양에 카포 3이면 B♭ 소리가 납니다. 리더에게 "카포 몇, 무슨 모양"으로 공유하세요.</p></div>
+<div class="box"><h3>코드 종류 태그</h3><ul><li><b>기본</b> 처음 배우는 모양</li><li><span style="background:var(--butter);border-radius:6px;padding:0 5px">대체</span> sus · add9 · 7. 아래 작은 글자가 <b>각 줄의 음 역할</b>(R 근음, 3, 5, 9, 4…), <b style="color:var(--coral)">산호색</b>이 바뀐 음</li><li><span style="background:var(--mint);border-radius:6px;padding:0 5px">앵커</span> 코드가 바뀌어도 <b style="color:var(--mintd)">민트 테두리</b> 손가락은 그대로</li><li><span style="background:var(--sky);border-radius:6px;padding:0 5px">슬래시</span> 베이스 음을 바꾼 코드(D/F# = D 코드, 베이스 F#)</li><li><span style="background:var(--gray);border-radius:6px;padding:0 5px">바레</span> 검지로 여러 줄을 누르는 모양</li></ul></div>
+<div class="box warnbox"><h3>앵커를 쓰지 말아야 할 때</h3><ul><li><b>건반이 같은 음역</b>에서 add9 · sus를 칠 때: 소리가 부딪힘. 기타는 기본형이나 낮은 음역으로</li><li><b>기타가 두 대</b>면 한 명만 앵커, 한 명은 기본형</li><li>후렴 클라이맥스처럼 <b>진행이 또렷해야</b> 할 때: 앵커는 모든 코드를 비슷하게 만듦</li><li>단조 곡에서 sus를 남발하면 <b>슬픔이 흐려짐</b></li></ul></div>
+<div class="box"><h3>난이도</h3><ul><li><b>Lv1 입문</b> 개방 코드. 이것만으로 예배 가능</li><li><b>Lv2 표준</b> 앵커·슬래시·바레 없는 대용</li><li><b>Lv3 응용</b> 바레와 손가락이 먼 슬래시</li></ul><p><b style="color:var(--coral)">★ 필수</b>: 그 키에서 꼭 손에 익혀야 할 모양</p></div>
+<div class="box"><h3>주법과 함께</h3><p>각 키 아래 <b>단골 진행</b>에 어울리는 주법 번호를 달았습니다. 누르면 주법 교재의 해당 패턴으로 갑니다. 필수 카드 뒷면의 "코드를 바꾸며 끊김 없이(G→C→D→Em)"는 <a href="#kG">G 키</a>의 기본형으로 연습하세요.</p></div>
+</div>
+</div></section>
+
+<div id="keys"></div>
+
+<section class="band alt" id="capo"><div class="wrap">
+<h2>카포 표</h2>
+<p class="lead" style="margin-bottom:14px">실제 키(왼쪽)를 찾고, 익숙한 <b>모양</b> 열에서 카포 번호를 읽습니다. <b style="color:var(--coral)">산호색</b>이 추천입니다. 카포 번호와 함께 바레가 적은 모양(G·D)을 우선했습니다. 카포 7 이상은 소리가 얇아져 뺐습니다.</p>
+<div class="tw"><table id="capot"></table></div>
+<p class="foot" style="margin-top:10px">단조 곡은 나란한 장조로 찾습니다. 예) Em 곡 = G 키, Bm 곡 = D 키, Am 곡 = C 키.</p>
+</div></section>
+
+<section class="band" id="prog"><div class="wrap">
+<h2>진행 연습</h2>
+<p class="lead" style="margin-bottom:14px">찬양에 가장 많이 나오는 진행을 다섯 키로 옮겼습니다. 한 진행을 정해 <b>모든 키로</b> 돌면 카포 없이도 키 전환이 빨라집니다. 4마디마다 코드 하나, 주법은 오른쪽 번호부터.</p>
+<div class="tw"><table class="ptab" id="progt"></table></div>
+</div></section>
+
+<section class="band alt" id="index"><div class="wrap">
+<h2>이름 색인</h2>
+<p class="lead">악보에 적힌 코드 이름으로 찾습니다. 아래 작은 글씨가 그 모양이 실린 키와 번호입니다.</p>
+<div id="idx"></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p class="foot">찬양팀 통기타 코드 사전 · 주법 교재, 주법 사전, 필수 8패턴 카드와 한 세트입니다. 다이어그램은 표준 조율(E A D G B E) 기준입니다.</p></div></footer>
+
+<script>
+{
+const TB='https://claude.ai/artifact/K9bGNj8PZZkgH5k3E3ygCA';
+/* f: frets 6th→1st (x muted) ; g: fingers (T thumb, 0 none) ; t: b 기본 · s 대체 · a 앵커 · l 슬래시 · r 바레 ; l: level ; s: ★ ; an: anchored string indexes (0 = 6th) ; bar 'fret:from-to' */
+const K=[
+{k:'G',c:'c1',sc:'G A B C D E F#',snd:'개방현이 가장 많이 울리는 <b>찬양 기타의 기본 키</b>. 앵커는 위 두 줄 3프렛(D·G)입니다.',cap:'카포 2 = A · 카포 3 = B♭',P:[
+ ['1',[{n:'G',f:'320003',g:'210003',t:'b',l:1,s:1},{n:'G',f:'320033',g:'210034',t:'a',l:2,s:1,an:'45',d:'위 두 줄 3프렛 고정. 이 키 앵커의 출발점'},{n:'G/B',f:'x20033',g:'010034',t:'l',l:2,an:'45',d:'C로 올라가거나 Am로 내려갈 때'}]],
+ ['2m',[{n:'Am',f:'x02210',g:'002310',t:'b',l:1,s:1},{n:'Am7',f:'x02010',g:'002010',t:'s',l:1},{n:'A7sus4',f:'x02033',g:'001034',t:'a',l:2,an:'45',d:'Am 자리의 앵커형'}]],
+ ['3m',[{n:'Bm7',f:'x20202',g:'010203',t:'s',l:2,s:1,d:'바레 없는 Bm 대용'},{n:'Bm',f:'x24432',g:'013421',t:'r',l:3,bar:'2:1-5'}]],
+ ['4',[{n:'C',f:'x32010',g:'032010',t:'b',l:1,s:1},{n:'Cadd9',f:'x32033',g:'021034',t:'a',l:2,s:1,an:'45',d:'가장 많이 쓰는 앵커형. C보다 밝고 넓게'},{n:'Cmaj7',f:'x32000',g:'032000',t:'s',l:1,d:'C에서 검지만 떼기. 잔잔한 곡'}]],
+ ['5',[{n:'D',f:'xx0232',g:'000132',t:'b',l:1,s:1},{n:'Dsus4',f:'xx0233',g:'000134',t:'a',l:2,s:1,an:'45'},{n:'D/F#',f:'2x0232',g:'T00132',t:'l',l:2,s:1,d:'엄지로 6번 줄. G → D/F# → Em 워크다운'},{n:'Dsus4/F#',f:'2x0233',g:'T00134',t:'a',l:3,an:'45',d:'D/F#의 앵커형'}]],
+ ['6m',[{n:'Em',f:'022000',g:'023000',t:'b',l:1,s:1},{n:'Em7',f:'022033',g:'012034',t:'a',l:2,s:1,an:'45'}]]]},
+{k:'D',c:'c2',sc:'D E F# G A B C#',snd:'밝고 높은 키. 앵커는 <b>2번 줄 3프렛(D)</b> 하나, 약지를 거의 떼지 않습니다.',cap:'카포 1 = E♭ · 카포 2 = E',P:[
+ ['1',[{n:'D',f:'xx0232',g:'000132',t:'b',l:1,s:1,an:'4'},{n:'Dsus2',f:'xx0230',g:'000130',t:'s',l:1,s:1,an:'4',d:'D에서 중지만 떼기'},{n:'Dsus4',f:'xx0233',g:'000134',t:'s',l:1,an:'4'},{n:'D/F#',f:'2x0232',g:'T00132',t:'l',l:2,an:'4'}]],
+ ['2m',[{n:'Em',f:'022000',g:'023000',t:'b',l:1,s:1},{n:'Em7',f:'022030',g:'012030',t:'a',l:2,s:1,an:'4',d:'2번 줄 3프렛을 그대로 두는 Em'}]],
+ ['3m',[{n:'F#m7',f:'2x2220',g:'102340',t:'s',l:2,s:1,d:'바레 없는 F#m 대용'},{n:'F#m',f:'244222',g:'134111',t:'r',l:3,bar:'2:0-5'}]],
+ ['4',[{n:'G',f:'320003',g:'210003',t:'b',l:1,s:1},{n:'G',f:'320033',g:'210034',t:'a',l:2,an:'4',d:'D 키에서도 약지 자리 그대로'},{n:'Gmaj7',f:'3x0002',g:'200001',t:'s',l:2,d:'G보다 부드럽게. Bm으로 갈 때'},{n:'G/B',f:'x20003',g:'010003',t:'l',l:2}]],
+ ['5',[{n:'A',f:'x02220',g:'001230',t:'b',l:1,s:1},{n:'Asus4',f:'x02230',g:'002340',t:'s',l:1,an:'4'},{n:'A7sus4',f:'x02030',g:'002030',t:'a',l:2,s:1,an:'4',d:'D 키 앵커형 5. 후렴 직전'},{n:'A/C#',f:'x42220',g:'041230',t:'l',l:3,d:'D → A/C# → Bm 워크다운'}]],
+ ['6m',[{n:'Bm7',f:'x20202',g:'010203',t:'s',l:2,s:1,d:'바레 없는 Bm 대용'},{n:'Bm',f:'x24432',g:'013421',t:'r',l:3,bar:'2:1-5'}]]]},
+{k:'C',c:'c3',sc:'C D E F G A B',snd:'가장 처음 배우는 키. <b>F만 넘으면</b> 됩니다. 4 자리 Fmaj7로 시작하세요.',cap:'카포 2 = D 소리(D 모양이 편하면 그쪽)',P:[
+ ['1',[{n:'C',f:'x32010',g:'032010',t:'b',l:1,s:1},{n:'Cadd9',f:'x32033',g:'021034',t:'s',l:2},{n:'Cmaj7',f:'x32000',g:'032000',t:'s',l:1},{n:'C/E',f:'032010',g:'032010',t:'l',l:2,d:'6번 줄 개방 E까지 치기. F로 올라갈 때'}]],
+ ['2m',[{n:'Dm',f:'xx0231',g:'000231',t:'b',l:1,s:1},{n:'Dm7',f:'xx0211',g:'000211',t:'s',l:2,bar:'1:4-5'}]],
+ ['3m',[{n:'Em',f:'022000',g:'023000',t:'b',l:1,s:1},{n:'Em7',f:'020000',g:'020000',t:'s',l:1,d:'손가락 하나'}]],
+ ['4',[{n:'Fmaj7',f:'xx3210',g:'003210',t:'s',l:1,s:1,d:'바레 없는 F. 입문자는 F 대신 이것'},{n:'F',f:'xx3211',g:'003211',t:'b',l:2,s:1,bar:'1:4-5',d:'작은 F (위 네 줄)'},{n:'Fadd9',f:'xx3213',g:'003214',t:'s',l:2},{n:'F',f:'133211',g:'134211',t:'r',l:3,bar:'1:0-5'}]],
+ ['5',[{n:'G',f:'320003',g:'210003',t:'b',l:1,s:1},{n:'G/B',f:'x20003',g:'010003',t:'l',l:2,s:1,d:'C → G/B → Am 워크다운'},{n:'G7',f:'320001',g:'320001',t:'s',l:1,d:'C로 돌아가는 힘'},{n:'Gsus4',f:'3x0013',g:'200013',t:'s',l:2}]],
+ ['6m',[{n:'Am',f:'x02210',g:'002310',t:'b',l:1,s:1},{n:'Am7',f:'x02010',g:'002010',t:'s',l:1}]]]},
+{k:'A',c:'c4',sc:'A B C# D E F# G#',snd:'높고 힘 있는 키. 3m과 6m에 바레가 있어 <b>m7 대용</b>을 먼저 익힙니다.',cap:'카포 1 = B♭ · 카포 2 = B',P:[
+ ['1',[{n:'A',f:'x02220',g:'001230',t:'b',l:1,s:1},{n:'Asus2',f:'x02200',g:'001200',t:'s',l:1,s:1,d:'A에서 약지 떼기. 밝게 열린 소리'},{n:'Asus4',f:'x02230',g:'002340',t:'s',l:1}]],
+ ['2m',[{n:'Bm7',f:'x20202',g:'010203',t:'s',l:2,s:1},{n:'Bm',f:'x24432',g:'013421',t:'r',l:3,bar:'2:1-5'}]],
+ ['3m',[{n:'C#m7',f:'x42100',g:'042100',t:'s',l:2,d:'위 두 줄 개방. 바레 없는 C#m 대용'},{n:'C#m',f:'x46654',g:'013421',t:'r',l:3,bar:'4:1-5'}]],
+ ['4',[{n:'D',f:'xx0232',g:'000132',t:'b',l:1,s:1},{n:'Dsus2',f:'xx0230',g:'000130',t:'s',l:1},{n:'D/F#',f:'2x0232',g:'T00132',t:'l',l:2}]],
+ ['5',[{n:'E',f:'022100',g:'023100',t:'b',l:1,s:1},{n:'Esus4',f:'022200',g:'023400',t:'s',l:1},{n:'E/G#',f:'4x2100',g:'402100',t:'l',l:3,d:'A → E/G# → F#m 워크다운'}]],
+ ['6m',[{n:'F#m7',f:'2x2220',g:'102340',t:'s',l:2,s:1},{n:'F#m',f:'244222',g:'134111',t:'r',l:3,bar:'2:0-5'}]]]},
+{k:'E',c:'c0',sc:'E F# G# A B C# D#',snd:'6번 줄 개방이 울리는 깊은 키. 위 두 줄 <b>개방현(B·E)이 계속 울리게</b> 두면 찬양다운 소리가 납니다.',cap:'카포 1 = F · 카포 2 = F#',P:[
+ ['1',[{n:'E',f:'022100',g:'023100',t:'b',l:1,s:1},{n:'Esus4',f:'022200',g:'023400',t:'s',l:1},{n:'Eadd9',f:'024100',g:'024100',t:'s',l:2,d:'새끼손가락으로 F# 더하기'}]],
+ ['2m',[{n:'F#m7',f:'2x2220',g:'102340',t:'s',l:2,s:1},{n:'F#m',f:'244222',g:'134111',t:'r',l:3,bar:'2:0-5'}]],
+ ['3m',[{n:'G#m',f:'466444',g:'134111',t:'r',l:3,bar:'4:0-5',d:'E 키에서 드물게. 막히면 E로 대신'}]],
+ ['4',[{n:'A',f:'x02220',g:'001230',t:'b',l:1,s:1},{n:'Asus2',f:'x02200',g:'001200',t:'s',l:1,s:1}]],
+ ['5',[{n:'B7',f:'x21202',g:'021304',t:'s',l:1,s:1,d:'바레 없는 B 대용'},{n:'B',f:'x24442',g:'012341',t:'r',l:3,bar:'2:1-5'}]],
+ ['6m',[{n:'C#m7',f:'x42100',g:'042100',t:'s',l:2,s:1},{n:'C#m',f:'x46654',g:'013421',t:'r',l:3,bar:'4:1-5'}]]]}
+];
+const TN={b:'기본',s:'대체',a:'앵커',l:'슬래시',r:'바레'};
+const TUNE=[40,45,50,55,59,64];
+const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const pcOf=s=>(PC[s[0]]+(s[1]==='#'?1:s[1]==='b'?-1:0)+12)%12;
+const DEG={0:'R',1:'♭9',2:'9',3:'m3',4:'3',5:'4',6:'♭5',7:'5',8:'♭6',9:'6',10:'7',11:'M7'};
+const CORE=new Set(['R','3','m3','5']);
+let uid=0;
+K.forEach(k=>k.P.forEach((p,pi)=>p[1].forEach((c,i)=>{c.id=`t${k.k}-${pi}-${i}`;c.key=k.k;c.pos=p[0];c.r=pcOf(c.n);c.F=[...c.f].map(x=>x==='x'?-1:+x);c.G=[...c.g];uid++})));
+/* ---------- chord diagram (CD1 + degree row) ---------- */
+function dia(c,{deg=false,mini=false}={}){const L=26,R=124,T=mini?30:40,FH=26,N=4,gap=(R-L)/5,xs=i=>L+gap*i;
+ const fr=c.F.filter(x=>x>0),mx=Math.max(...fr,0),base=mx>4?Math.min(...fr):1,H=T+N*FH+(deg?30:12);let s='';
+ for(let k=0;k<=N;k++)s+=`<line class="${k===0&&base===1?'nut':'fr'}" stroke-width="${k===0&&base===1?7:2.4}" x1="${L-2}" x2="${R+2}" y1="${T+k*FH}" y2="${T+k*FH}"/>`;
+ for(let i=0;i<6;i++)s+=`<line class="str" stroke-width="${2.4-i*.22}" x1="${xs(i)}" x2="${xs(i)}" y1="${T}" y2="${T+N*FH}"/>`;
+ if(base>1)s+=`<text class="bf" x="${R+8}" y="${T+FH*.5+5}">${base}fr</text>`;
+ let bar=null;if(c.bar){const [f,r]=c.bar.split(':'),[a,b]=r.split('-').map(Number);bar={f:+f,a,b};const y=T+(bar.f-base+.5)*FH;s+=`<rect class="bar" x="${xs(a)-11}" y="${y-11}" width="${xs(b)-xs(a)+22}" height="22" rx="11"/>`}
+ c.F.forEach((f,i)=>{const x=xs(i);
+  if(f<0){s+=`<g class="mu" stroke-width="3"><line x1="${x-5}" y1="${T-21}" x2="${x+5}" y2="${T-11}"/><line x1="${x-5}" y1="${T-11}" x2="${x+5}" y2="${T-21}"/></g>`;return}
+  const pc=(TUNE[i]+f)%12,root=pc===c.r;
+  if(deg){const d=DEG[(pc-c.r+12)%12];s+=`<text class="dg ${CORE.has(d)?'':'x'}" x="${x}" y="${T+N*FH+20}">${d}</text>`}
+  if(f===0){s+=`<circle class="${root?'opr':'op'}" stroke-width="2.6" cx="${x}" cy="${T-16}" r="5.5"/>`;return}
+  const y=T+(f-base+.5)*FH,onBar=bar&&f===bar.f&&i>=bar.a&&i<=bar.b&&c.G[i]==='1';
+  if(c.an&&c.an.includes(String(i)))s+=`<circle class="an" stroke-width="3.4" cx="${x}" cy="${y}" r="14.5"/>`;
+  if(onBar&&i!==bar.a){if(root)s+=`<circle class="rt" cx="${x}" cy="${y}" r="6"/>`;return}
+  s+=`<circle class="${root?'rt':'dt'}" cx="${x}" cy="${y}" r="11"/><text class="fn" x="${x}" y="${y+5.3}">${c.G[i]==='0'?'':c.G[i]}</text>`});
+ return `<svg class="ch" viewBox="0 ${mini?6:0} 150 ${H-(mini?6:0)}" role="img" aria-label="${c.n} 코드 다이어그램">${s}</svg>`}
+const showDeg=c=>c.t==='s'||c.t==='a'||c.t==='l';
+const tile=c=>`<div class="tile" id="${c.id}" data-n="${c.n.toLowerCase()}" data-t="${c.t}" data-l="${c.l}" data-s="${c.s?1:0}">${c.s?'<span class="st" title="필수">★</span>':''}${dia(c,{deg:showDeg(c)})}<div class="nm">${c.n}</div><div class="tg"><span class="t-${c.t}">${TN[c.t]}</span><span class="lv">Lv${c.l}</span></div>${c.d?`<p class="d">${c.d}</p>`:''}</div>`;
+/* progressions */
+const NUM={G:{'1':'G','2m':'Am','3m':'Bm','4':'C','5':'D','6m':'Em','5/7':'D/F#','1/3':'G/B'},D:{'1':'D','2m':'Em','3m':'F#m','4':'G','5':'A','6m':'Bm','5/7':'A/C#','1/3':'D/F#'},C:{'1':'C','2m':'Dm','3m':'Em','4':'F','5':'G','6m':'Am','5/7':'G/B','1/3':'C/E'},A:{'1':'A','2m':'Bm','3m':'C#m','4':'D','5':'E','6m':'F#m','5/7':'E/G#','1/3':'A/C#'},E:{'1':'E','2m':'F#m','3m':'G#m','4':'A','5':'B','6m':'C#m','5/7':'B/D#','1/3':'E/G#'}};
+const PR=[{n:'1 5 6m 4',w:'가장 흔한 진행',p:['1-2','2-1']},{n:'1 4 6m 5',w:'고백 찬양 1절',p:['1-2','1-4']},{n:'4 5 3m 6m',w:'후렴 단골 (4536)',p:['2-1','2-5']},{n:'6m 4 1 5',w:'단조로 여는 후렴',p:['2-1','3-2']},{n:'1 5/7 6m 1/3 4 1 2m 5',w:'베이스 워크다운',p:['1-2','1-1']}];
+const prog=k=>`<div class="prog"><h3>${k} 키 단골 진행</h3><ul>${PR.map(r=>`<li><b>${r.n}</b><em>${r.n.split(' ').map(x=>NUM[k][x]).join(' ')}</em><span>${r.w}</span>${r.p.map(id=>`<a href="${TB}#c${id}">주법 ${id} →</a>`).join('')}</li>`).join('')}</ul></div>`;
+document.getElementById('keys').innerHTML=K.map((k,ki)=>`<section class="band key${ki%2?' alt':''}" id="k${k.k}"><div class="wrap">
+ <div class="khd"><div class="ktab ${k.c}"><small>Key</small>${k.k}</div><div><h2>${k.k} 키</h2><p>${k.snd} <b>${k.cap}</b></p></div></div>
+ <div class="scale">${k.sc.split(' ').map((n,i)=>`<span>${n}<i>${['1','2','3','4','5','6','7'][i]}</i></span>`).join('')}</div>
+ <div class="plist">${k.P.map(([n,cs])=>`<div class="pos${cs.length>=4?' w4':''}"><div class="pn"><b class="${k.c}">${n}</b><span>${NUM[k.k][n]}</span></div><div class="tiles">${cs.map(tile).join('')}</div></div>`).join('')}${prog(k.k)}</div>
+</div></section>`).join('');
+/* anatomy sample */
+document.getElementById('anat').innerHTML=dia(K[0].P[4][1][2],{deg:false});
+/* capo table */
+const SH=['G','D','C','A','E'],PEN={G:0,D:0,C:1,A:2,E:2};
+const KEYS=[['C',0],['D♭ / C#',1],['D',2],['E♭',3],['E',4],['F',5],['F# / G♭',6],['G',7],['A♭',8],['A',9],['B♭',10],['B',11]];
+document.getElementById('capot').innerHTML=`<thead><tr><th style="text-align:left">실제 키</th>${SH.map(s=>`<th><a href="#k${s}">${s} 모양</a></th>`).join('')}</tr></thead><tbody>${KEYS.map(([nm,pc])=>{const cs=SH.map(s=>{const n=(pc-pcOf(s)+12)%12;return {s,n,ok:n<=7,sc:n+PEN[s]}});const best=cs.filter(x=>x.ok).sort((a,b)=>a.sc-b.sc)[0];
+ return `<tr><td class="k">${nm}</td>${cs.map(x=>x.ok?`<td class="${x===best?'best':''}"><span class="cp">${x.n===0?'카포 없음':'카포 '+x.n}</span></td>`:`<td class="no">—</td>`).join('')}</tr>`}).join('')}</tbody>`;
+/* progression table */
+document.getElementById('progt').innerHTML=`<thead><tr><th>진행</th>${SH.map(s=>`<th>${s} 키</th>`).join('')}<th>주법</th></tr></thead><tbody>${PR.map(r=>`<tr><td><b style="font-family:Jua">${r.n}</b><br><small style="color:var(--soft)">${r.w}</small></td>${SH.map(s=>`<td><em>${r.n.split(' ').map(x=>NUM[s][x]).join(' ')}</em></td>`).join('')}<td>${r.p.map(id=>`<a href="${TB}#c${id}">${id}</a>`).join(' · ')}</td></tr>`).join('')}</tbody>`;
+/* name index */
+const all=K.flatMap(k=>k.P.flatMap(p=>p[1]));const by={};
+all.forEach(c=>{(by[c.n]=by[c.n]||[]).push(c)});
+const names=Object.keys(by).sort((a,b)=>a.localeCompare(b,'en'));const groups={};names.forEach(n=>(groups[n[0]]=groups[n[0]]||[]).push(n));
+document.getElementById('idx').innerHTML=Object.keys(groups).sort().map(g=>`<div class="ixh">${g}</div><div class="idx">${groups[g].map(n=>{const cs=by[n],f=cs[0];const where=[...new Set(cs.map(c=>`${c.key} 키 ${c.pos}${c.t==='a'?' 앵커':c.t==='r'?' 바레':''}`))];return `<a class="ix" href="#${f.id}">${dia(f,{mini:true})}<b>${n}</b><small>${where.join('<br>')}</small></a>`}).join('')}</div>`).join('');
+/* filters */
+const st={q:'',k:'',t:new Set(),l:new Set(),s:false};
+const mk=(id,items,cb)=>{document.getElementById(id).outerHTML=items.map(([v,l])=>`<button class="chip" data-g="${id}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')};
+mk('fk',[['','전체 키'],...SH.map(s=>[s,s+' 키'])]);mk('ft',Object.entries(TN));mk('fl',[['1','Lv1'],['2','Lv2'],['3','Lv3']]);
+document.querySelector('[data-g=fk][data-v=""]').setAttribute('aria-pressed','true');
+function apply(){let n=0;
+ document.querySelectorAll('.key').forEach(sec=>{const kk=sec.id.slice(1);let any=0;
+  sec.querySelectorAll('.pos').forEach(pos=>{let pa=0;pos.querySelectorAll('.tile').forEach(t=>{const ok=(!st.k||st.k===kk)&&(!st.q||t.dataset.n.includes(st.q))&&(!st.t.size||st.t.has(t.dataset.t))&&(!st.l.size||st.l.has(t.dataset.l))&&(!st.s||t.dataset.s==='1');t.classList.toggle('hidden',!ok);if(ok){pa++;n++}});pos.classList.toggle('hidden',!pa);any+=pa});
+  sec.classList.toggle('hidden',!any)});
+ document.getElementById('count').textContent=`${n} / ${uid}개`}
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='star'){st.s=!st.s;b.setAttribute('aria-pressed',st.s)}
+ else if(b.id==='view'){const on=document.body.classList.toggle('compact');b.setAttribute('aria-pressed',on);try{localStorage.setItem('chordView',on?'c':'')}catch(_){}return}
+ else if(b.dataset.g==='fk'){st.k=b.dataset.v;document.querySelectorAll('[data-g=fk]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else{const set=b.dataset.g==='ft'?st.t:st.l,v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.setAttribute('aria-pressed',set.has(v))}
+ apply()});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();apply()});
+try{if(localStorage.getItem('chordView')==='c'){document.body.classList.add('compact');document.getElementById('view').setAttribute('aria-pressed','true')}}catch(_){}
+apply();
+/* hash navigation (only the hash reaches the page) */
+function go(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const el=document.getElementById(h);if(!el)return;
+ if(el.closest('.hidden')){st.q='';st.k='';st.t.clear();st.l.clear();st.s=false;document.getElementById('q').value='';document.querySelectorAll('.bar .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==='fk'&&x.dataset.v===''));apply()}
+ requestAnimationFrame(()=>el.scrollIntoView({block:el.classList.contains('tile')?'center':'start'}))}
+addEventListener('hashchange',go);addEventListener('load',()=>setTimeout(go,60));
+}
+</script>
+</body>
+</html>
