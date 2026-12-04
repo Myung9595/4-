@@ -76,6 +76,13 @@ p{margin:0 0 8px}
 .tg span{font:400 12.5px/1 "Jua",sans-serif;border-radius:7px;padding:5px 7px;border:1.5px solid var(--line)}
 .tg .u{background:var(--mint);border-color:transparent}
 .tg .s{background:var(--butter);border-color:transparent}
+.tg .k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.k2{font:400 13px/1 "Jua",sans-serif;background:var(--ink);color:var(--bg)!important;border-radius:7px;padding:4px 7px;margin-left:8px!important}
+.tbl{display:inline-block;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:12px;padding:7px 12px;margin:0 0 10px}
+.tbl:hover,.tbl:focus-visible{border-color:var(--ink);outline:none}
+.tbl b{font-family:"Jua",sans-serif;font-weight:400}
+.toTB{display:inline-block;margin-top:12px;font:400 16px "Jua",sans-serif;color:var(--bg);background:var(--ink);text-decoration:none;border-radius:12px;padding:10px 16px;min-height:44px}
+.v:target,.fam:target .base{outline:3px solid var(--coral);outline-offset:4px;border-radius:14px}
 .fg{overflow-x:auto}
 .fg svg{display:block;width:100%;height:auto;color:var(--ink);min-width:400px;max-width:var(--mw,700px)}
 .cards .vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:12px;margin-top:12px}
@@ -140,6 +147,8 @@ svg .aw.a{fill:var(--soft)}
 <header class="band" style="padding-bottom:16px"><div class="wrap">
 <h1>찬양팀 통기타 주법 사전</h1>
 <p class="lead">패턴 <b>20 패밀리</b>, 응용 <b id="nv">0</b>가지. 각 패밀리는 <b>기본형</b>으로 시작하고, 그 아래 변형마다 <b style="color:var(--coral)">기본형과 달라진 박</b>을 살구색 띠로 표시했습니다. 악보 아래 화살표 줄(↓ 다운 ↑ 업 ✕ 뮤트 · 헛스트로크)만 봐도 칠 수 있습니다. 변형 번호는 <b>패밀리 · 축+순번</b>(예: 1-2 · D1)이며, 콘티에 그대로 적으면 됩니다.</p>
+<p class="lead" style="margin-top:6px"><b>교재와 함께 쓰기</b>: 교재의 Lv1은 사전의 A1, Lv2는 기본형과 같습니다. 각 변형의 검은 태그 <b>교재 Lv</b>는 교재 악보와 같은 형태라는 표시입니다. 콘티에는 <b>2-1 Lv2</b>(교재)와 <b>2-1 · C1</b>(사전) 둘 다 쓸 수 있습니다.</p>
+<a class="toTB" href="https://claude.ai/artifact/K9bGNj8PZZkgH5k3E3ygCA">교재 열기 →</a>
 <div class="axes">
 <div><b>A 밀도</b>음표를 줄이거나 채우기</div>
 <div><b>B 악센트</b>손은 같고 강세만 이동</div>
@@ -257,10 +266,11 @@ const F=[
  {c:'A3',n:'16분 채움',s:'D.DUD.DUX.DUD.DU',a:[8],u:['브릿지'],l:2,w:'<b>비운 자리를 채움</b>'},
  {c:'C1',n:'박마다 a',s:'D..UD..UX..UD..U',a:[8],u:['브릿지'],l:2,w:'<b>& 다운을 비움</b>, 공간 넓게'},
  {c:'E1',n:'빌드업 (2마디)',s:'D...D...X...D...|D.DUD.DUX.DUDUDU',a:[8,24],mk:'점점 세게',u:['브릿지'],l:2,st:1,w:'<b>4분 → 16분</b>으로 밀도를 올리며 빌드업'},
- {c:'F1',n:'원래 비트로',s:'D.DUX.DUD.DUX.DU',a:[4,12],u:['후렴'],l:2,w:'<b>악센트를 2·4로</b> 되돌림 (→ 2-1)'}]},
+ {c:'F1',n:'원래 비트로',s:'D.DUX.DUD.DUX.DU',a:[4,12],u:['후렴'],l:2,w:'<b>악센트를 2·4로</b> 되돌림 (→ 2-1)'},
+ {c:'A4',n:'3박 & 채움',s:'D..UD.DUX.DUD.DU',a:[8],u:['브릿지'],l:2,w:'<b>3박 & 다운을 추가</b>, 브릿지 후반'}]},
 {p:2,id:'2-4',n:'팜뮤트 드라이브',al:'P.M. · 팜뮤팅',m:'4/4',bpm:[70,130],mood:'인트로 · 빌드업',dr:'킥 4분, 탐 빌드업',base:{s:'DDDDDDDD',mk:'P.M. - - - - - - - - - - - -'},combo:'인트로 A1 → 1절 기본 → 프리코러스 A2 → 후렴 E1(오픈)',v:[
  {c:'A1',n:'4분 P.M.',s:'D.D.D.D.',mk:'P.M. - - - - - - - - - - - -',u:['인트로'],t:['기타 2대'],l:1,st:1,w:'<b>박마다 한 번</b>'},
- {c:'A2',n:'16분 P.M.',s:'DUDUDUDUDUDUDUDU',mk:'P.M. - - - - - - - - - - - - - - - - - -',u:['프리코러스','브릿지'],l:2,w:'<b>16분으로 채워</b> 긴장감'},
+ {c:'A2',n:'16분 P.M.',s:'DUDUDUDUDUDUDUDU',a:[0,4,8,12],mk:'P.M. - - - - - - - - - - - - - - - - - -',u:['프리코러스','브릿지'],l:2,w:'<b>16분으로 채우고</b> 박 머리 악센트'},
  {c:'B1',n:'1·3 악센트',s:'DDDDDDDD',a:[0,4],mk:'P.M. - - - - - - - - - - - -',u:['절'],l:1,w:'<b>1·3박 머리를 세게</b>, 킥과 맞춤'},
  {c:'B2',n:'& 악센트',s:'DDDDDDDD',a:[1,3,5,7],mk:'P.M. - - - - - - - - - - - -',u:['프리코러스'],l:2,w:'<b>&만 세게</b>, 펌핑 느낌'},
  {c:'E1',n:'P.M. → 오픈 (2마디)',s:'DDDDDDDD|D.DU.UDU',mk:'P.M. - - - - - - - - - - - - - - -  오픈',u:['후렴'],l:2,st:1,w:'<b>2마디째에 손을 떼고</b> 오픈 스트럼'},
@@ -309,6 +319,7 @@ const F=[
  {c:'A1',n:'8분 다운',s:'D.D.D.D.D.D.',a:[0,6],u:['1절'],l:1,st:1,w:'<b>업을 빼고</b> 8분 다운'},
  {c:'A2',n:'16분 전부',s:'DUDUDUDUDUDU',a:[0,6],u:['후렴'],l:2,w:'<b>모두 채움</b>'},
  {c:'C1',n:'3 · 6 비우기',s:'D.DUD.D.DUD.',a:[0,6],u:['절'],l:2,st:1,w:'<b>묶음 끝 업을 비움</b>'},
+ {c:'D1',n:'4 뮤트 16분',s:'DUDUDUXUDUDU',a:[0,6],u:['후렴'],t:['드럼 없음'],l:2,w:'16분을 모두 채우고 <b>4를 뮤트</b>'},
  {c:'E1',n:'빌드업',s:'D.DUDUDUDUDU',a:[0,6,7,8,9,10,11],mk:'4부터 점점 세게',u:['프리코러스'],l:2,w:'<b>4부터 16분으로</b> 세게'}]},
 {p:4,id:'4-3',n:'9/8',al:'나인에잇 · 셔플 왈츠',m:'9/8',bpm:[44,66],mood:'묵상 · 특송 편곡',dr:'킥-스네어-스네어',base:{s:'DDUDDUDDU',a:[0,3,6]},combo:'묵상 A1 → 고조 기본',v:[
  {c:'A1',n:'큰 박 세 개',s:'D..D..D..',a:[0,3,6],u:['절'],t:['기도·묵상'],l:1,st:1,w:'<b>묶음 머리만</b>'},
@@ -323,6 +334,10 @@ const F=[
  {c:'E1',n:'엔딩',s:'DDUDDUD.....',a:[3],u:['엔딩'],l:1,w:'<b>3박에서 길게</b> 울리며 마무리'},
  {c:'F1',n:'4/4 발라드로',m:'4/4',s:'D.DU.UDU',u:['절'],l:1,w:'<b>셋잇단을 펴서</b> 4/4로 (→ 1-2)'}]}
 ];
+const TBURL='https://claude.ai/artifact/K9bGNj8PZZkgH5k3E3ygCA';
+/* textbook level -> dictionary code (Lv1, Lv2, Lv3) */
+const TB={'0-1':['A1','기본','B1'],'0-2':['A1','기본','B1'],'0-3':['A1','기본','A2'],'1-1':['A1','기본','E1'],'1-2':['A1','기본','D1'],'1-3':['A1','기본','D1'],'1-4':['A1','기본','D1'],'2-1':['A1','기본','C1'],'2-2':['A1','기본','B1'],'2-3':['A1','기본','A4'],'2-4':['A1','기본','A2'],'2-5':['A1','기본','A2'],'3-1':['A1','기본','D1'],'3-2':['A1','기본','C1'],'3-3':['A1','기본','D1'],'3-4':['A1','기본','D1'],'4-1':['A1','기본','D1'],'4-2':['A1','기본','D1'],'4-3':['A1','기본','D1'],'4-4':['A1','기본','D1']};
+const tbLv=(id,c)=>{const i=(TB[id]||[]).indexOf(c);return i<0?0:i+1};
 const USE=['인트로','1절','절','2절','프리코러스','후렴','브릿지','엔딩'];
 const USEF=['인트로','절','프리코러스','후렴','브릿지','엔딩'];
 const SIT=['드럼 없음','드럼 있음','기타 2대','카혼','기도·묵상'];
@@ -381,13 +396,14 @@ document.getElementById('dict').innerHTML=F.map(f=>{const pc=PARTS[f.p][1];
  const vs=f.v.map(v=>{total++;const m=v.m||f.m,us=[...new Set(v.u.map(useKey))];
   return `<article class="v" id="v${f.id}-${v.c}" data-use="${us.join(',')}" data-sit="${(v.t||[]).join(',')}" data-ax="${v.c[0]}" data-st="${v.st?1:0}" data-q="${esc((f.id+' '+f.n+' '+f.al+' '+v.c+' '+v.n+' '+v.w.replace(/<[^>]+>/g,'')).toLowerCase())}">
   <div><span class="vid">${f.id} · <em>${v.c}</em>${v.st?'<i>★</i>':''}</span><h3>${v.n}${m!==f.m?` <span style="color:var(--soft);font-size:14px">${m}</span>`:''}</h3><p class="what">${v.w}</p>
-  <div class="tg"><span>${AX[v.c[0]]}</span>${us.map(u=>`<span class="u">${u}</span>`).join('')}${(v.t||[]).map(t=>`<span class="s">${t}</span>`).join('')}<span>${'●'.repeat(v.l)}${'○'.repeat(3-v.l)}</span></div></div>
+  <div class="tg"><span>${AX[v.c[0]]}</span>${us.map(u=>`<span class="u">${u}</span>`).join('')}${(v.t||[]).map(t=>`<span class="s">${t}</span>`).join('')}${tbLv(f.id,v.c)?`<span class="k">교재 Lv${tbLv(f.id,v.c)}</span>`:''}<span>${'●'.repeat(v.l)}${'○'.repeat(3-v.l)}</span></div></div>
   ${fig(m,v,diff(f,v))}</article>`}).join('');
  return `<section class="fam" id="f${f.id}" data-bpm="${f.bpm.join(',')}" data-q="${esc((f.id+' '+f.n+' '+f.al).toLowerCase())}">
  <div class="fh"><span class="fid ${pc}">${f.id}</span><h2>${f.n}</h2><span class="al">${f.al}</span></div>
  <div class="meta"><span><b>박자</b>${f.m}</span><span><b>BPM</b>${f.bpm[0]}–${f.bpm[1]}${/\/8/.test(f.m)?' (♩.)':''}</span><span><b>분위기</b>${f.mood}</span><span><b>드럼</b>${f.dr}</span><span><b>변형</b>${f.v.length}</span></div>
  <p class="combo"><b>추천 조합</b><code>${f.combo}</code></p>
- <div class="base"><h3>기본형<span>모든 변형은 이 형태와 비교됩니다</span></h3>${fig(f.m,f.base,[])}</div>
+ <a class="tbl" href="${TBURL}#c${f.id}">교재에서 배우기 <b>${f.id} ${f.n}</b> · 연습 순서와 자주 하는 실수 →</a>
+ <div class="base"><h3>기본형<span class="k2">교재 Lv2</span><span>모든 변형은 이 형태와 비교됩니다</span></h3>${fig(f.m,f.base,[])}</div>
  <div class="vs">${vs}</div></section>`}).join('');
 document.getElementById('nv').textContent=total;
 document.getElementById('tabs').innerHTML=F.map(f=>`<a class="${PARTS[f.p][1]}" href="#f${f.id}">${f.id} ${f.n.replace(/ \(.+\)/,'')}</a>`).join('')+`<a class="c0" href="#ix-use">색인</a>`;
@@ -419,6 +435,8 @@ function view(c){dict.classList.toggle('cards',c);bS.setAttribute('aria-pressed'
 bS.addEventListener('click',()=>view(false));bC.addEventListener('click',()=>view(true));
 try{if(localStorage.getItem('dictView')==='card')view(true)}catch(e){}
 apply();
+function go(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;if(el.hidden||el.closest('[hidden]'))document.getElementById('reset').click();requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+addEventListener('hashchange',go);go();
 }
 </script>
 </body>

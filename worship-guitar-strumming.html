@@ -83,6 +83,14 @@ th{font:400 15px "Jua",sans-serif;color:var(--soft)}
 .side li{margin-bottom:4px}
 .warn{font-size:15px;border-radius:14px;background:var(--plate);padding:10px 12px;margin-bottom:10px}
 .tip{font-size:15px;padding-left:10px;border-left:3px solid var(--coral)}
+.dc{font:400 13px/1 "Jua",sans-serif;color:var(--bg);background:var(--ink);text-decoration:none;border-radius:7px;padding:4px 7px;margin-left:8px;white-space:nowrap}
+.more{margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.mlink{display:block;font-size:15px;color:var(--ink);text-decoration:none}
+.mlink b{font-family:"Jua",sans-serif;font-weight:400}
+.mst{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;font-size:13px;color:var(--soft);align-items:center}
+.mst a{font:400 13px/1 "Jua",sans-serif;color:var(--coral);text-decoration:none;border:1.5px solid var(--coral);border-radius:999px;padding:5px 8px}
+.toD{display:inline-block;margin-top:10px;font:400 16px "Jua",sans-serif;color:var(--bg);background:var(--ink);text-decoration:none;border-radius:12px;padding:10px 16px;min-height:44px}
+.pat:target{outline:3px solid var(--coral);outline-offset:4px}
 .dyn{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;margin-top:16px}
 .dyn div{display:flex;flex-direction:column;justify-content:flex-end;min-height:230px}
 .dyn i{display:block;border-radius:12px 12px 4px 4px;background:var(--sky)}
@@ -144,6 +152,8 @@ svg .mk{font-size:15px}
 <main class="band"><div class="wrap">
 <h1>찬양팀 통기타 주법 교재</h1>
 <p class="lead">템포와 분위기로 고르는 <b>실전 스트로크 20가지</b>. 모든 패턴에 Lv1 입문 · Lv2 표준 · Lv3 응용 세 단계가 있어서, 실력이 다른 단원들이 같은 곡을 함께 연주할 수 있습니다.</p>
+<p class="lead" style="margin-top:6px">응용이 더 필요하면 <b>주법 사전</b>을 펴세요. 패턴마다 6가지 축으로 4~13개의 변형이 있고, 교재 Lv1은 사전 A1, Lv2는 사전 기본형과 같습니다.</p>
+<a class="toD" href="https://claude.ai/artifact/U2nejJSegNdadRWRP3BZG5">주법 사전 열기 →</a>
 <nav class="toc" aria-label="목차">
 <a href="#how">이 책 쓰는 법</a><a href="#read">기호와 카운트</a><a href="#mood">분위기로 찾기</a><a href="#p0">Part 0 기초</a><a href="#p1">Part 1 느린 곡</a><a href="#p2">Part 2 미디엄</a><a href="#p3">Part 3 업템포</a><a href="#p4">Part 4 3박 계열</a><a href="#p5">Part 5 실전 운용</a><a href="#ax">부록</a>
 </nav>
@@ -197,13 +207,13 @@ svg .mk{font-size:15px}
 </div>
 
 <h3 style="margin-top:26px">5-5 콘티에 주법 적는 법</h3>
-<p class="soft" style="max-width:70ch">곡명 옆에 <b>패턴 번호 + Lv</b>, 구간이 바뀌면 화살표(→)로 적습니다. 아래는 가상 곡으로 만든 예시 콘티입니다.</p>
+<p class="soft" style="max-width:70ch">곡명 옆에 <b>패턴 번호 + Lv</b>(교재) 또는 <b>패턴 번호 · 변형 코드</b>(사전)를 적고, 구간이 바뀌면 화살표(→)로 잇습니다. 두 표기는 섞어 써도 됩니다. 아래는 가상 곡으로 만든 예시 콘티입니다.</p>
 <div class="scroll"><table class="conti">
 <thead><tr><th>순서</th><th>곡</th><th>키 · 박자</th><th>BPM</th><th>주법</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>여는 찬양 (가상 곡 A)</td><td>G · 4/4</td><td>124</td><td><span class="code">3-2 Lv2 → 후렴 3-1 Lv3</span></td></tr>
-<tr><td>2</td><td>선포 찬양 (가상 곡 B)</td><td>A · 4/4</td><td>86</td><td><span class="code">2-4 P.M. → 2-1 Lv2 → 끝 2-1 Lv3</span></td></tr>
-<tr><td>3</td><td>고백 찬양 (가상 곡 C)</td><td>D · 6/8</td><td>♩. 52</td><td><span class="code">1-4 Lv1 → 후렴 4-2 Lv2</span></td></tr>
+<tr><td>2</td><td>선포 찬양 (가상 곡 B)</td><td>A · 4/4</td><td>86</td><td><span class="code">2-4 P.M. → 2-1 Lv2 → 브릿지 2-1 · F1 → 끝 2-1 Lv3</span></td></tr>
+<tr><td>3</td><td>고백 찬양 (가상 곡 C)</td><td>D · 6/8</td><td>♩. 52</td><td><span class="code">1-4 Lv1 → 후렴 4-2 Lv2 → 끝 1-4 · E1</span></td></tr>
 <tr><td>4</td><td>묵상 · 기도</td><td>E · 4/4</td><td>64</td><td><span class="code">1-1 Lv2 → 기도 1-1 Lv1 (롤)</span></td></tr>
 </tbody></table></div>
 </section>
@@ -215,7 +225,7 @@ svg .mk{font-size:15px}
 
 <h2 style="margin-top:36px">부록 B · 한 장 요약</h2>
 <p class="lead">Lv2 표준형을 화살표로 줄인 표입니다. 콘티 뒷면에 인쇄해서 쓰세요. ↓ 다운 ↑ 업 ✕ 뮤트 · 헛스트로크, | 박 구분.</p>
-<div class="scroll"><table><thead><tr><th>번호</th><th>패턴</th><th>박자</th><th>BPM</th><th>Lv2</th></tr></thead><tbody id="sum"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>번호</th><th>패턴</th><th>박자</th><th>BPM</th><th>Lv2</th><th>사전</th></tr></thead><tbody id="sum"></tbody></table></div>
 <p class="foot">이 교재의 BPM 범위와 분위기 분류는 워십 기타 레슨 자료와 커뮤니티의 일반적인 경향을 바탕으로 한 가이드입니다. 곡마다 드럼과 인도자의 템포를 우선하세요. 표기: A-1 말랑 모노. 글꼴: Jua, Gowun Dodum (SIL OFL).</p>
 </section>
 </div></main>
@@ -334,6 +344,13 @@ const PAT=[
   warn:'셋잇단이 고르게 퍼져 8분처럼 들림. "쿵따따 쿵따따"로 셉니다.',tip:'셔플(3-4)과 같은 셋잇단 감각입니다. 느리면 12/8, 빠르면 셔플.'}
 ];
 const BY={};PAT.forEach(x=>BY[x.id]=x);
+const DURL='https://claude.ai/artifact/U2nejJSegNdadRWRP3BZG5';
+/* dictionary summary per family: variant count, recommended codes, and which code each textbook level equals */
+const DICT={'0-1':{n:4,st:['A1','B1']},'0-2':{n:4,st:['A1','B1']},'0-3':{n:4,st:['A1','C1']},'1-1':{n:5,st:['A1','E1']},'1-2':{n:13,st:['A1','B2','D1']},'1-3':{n:7,st:['A2','C1','D1']},'1-4':{n:9,st:['A1','C1','D1']},'2-1':{n:13,st:['A1','C1','D1']},'2-2':{n:6,st:['A1','B1']},'2-3':{n:7,st:['A1','E1']},'2-4':{n:6,st:['A1','E1']},'2-5':{n:4,st:['A1','A2']},'3-1':{n:6,st:['A1','D1']},'3-2':{n:6,st:['A1','C1']},'3-3':{n:5,st:['A1','C1']},'3-4':{n:5,st:['A1','D1']},'4-1':{n:8,st:['A1','D1','D2']},'4-2':{n:5,st:['A1','C1']},'4-3':{n:4,st:['A1','F1']},'4-4':{n:6,st:['A1','C1']}};
+const LV3={'0-1':'B1','0-2':'B1','0-3':'A2','1-1':'E1','1-2':'D1','1-3':'D1','1-4':'D1','2-1':'C1','2-2':'B1','2-3':'A4','2-4':'A2','2-5':'A2','3-1':'D1','3-2':'C1','3-3':'D1','3-4':'D1','4-1':'D1','4-2':'D1','4-3':'D1','4-4':'D1'};
+const dcode=(id,i)=>i===0?'A1':i===1?'기본형':LV3[id];
+const dhref=(id,i)=>i===1?`${DURL}#f${id}`:`${DURL}#v${id}-${dcode(id,i)}`;
+
 /* ---------- tempo map ---------- */
 const MIN=40,MAX=160,pc=v=>(v-MIN)/(MAX-MIN)*100;
 document.getElementById('axis').innerHTML=[40,60,80,100,120,140,160].map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('');
@@ -412,8 +429,8 @@ document.getElementById('parts').innerHTML=PARTS.map((pt,k)=>`<section class="ch
  <div class="phead"><span class="pid ${pt.c}">${x.id}</span><h3>${x.name}</h3>${x.core?'<span class="core">★ 필수</span>':''}</div>
  <div class="meta"><span><b>박자</b>${x.m}</span><span><b>BPM</b>${x.bpm[0]}–${x.bpm[1]}${/\/8/.test(x.m)?' (♩.)':''}</span><span><b>분위기</b>${x.mood}</span><span><b>드럼</b>${x.drum}</span></div>
  <p class="feel">${x.feel}</p>
- <div class="pbody"><div>${x.lv.map((l,i)=>`<div class="lvl"><b>Lv${i+1}<span>${LVN[i]}</span></b><div class="fg">${engrave(x,l)}</div></div>`).join('')}</div>
- <div class="side"><div><h4>연습 순서</h4><ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol></div><div class="warn"><h4>자주 하는 실수</h4>${x.warn}</div><p class="tip">${x.tip}</p></div></div>
+ <div class="pbody"><div>${x.lv.map((l,i)=>`<div class="lvl"><b>Lv${i+1}<span>${LVN[i]}</span><a class="dc" href="${dhref(x.id,i)}">사전 ${dcode(x.id,i)}</a></b><div class="fg">${engrave(x,l)}</div></div>`).join('')}</div>
+ <div class="side"><div><h4>연습 순서</h4><ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol></div><div class="warn"><h4>자주 하는 실수</h4>${x.warn}</div><p class="tip">${x.tip}</p>${DICT[x.id]?`<div class="more"><a class="mlink" href="${DURL}#f${x.id}">사전에서 응용 더 보기 <b>${x.id} · 변형 ${DICT[x.id].n}개</b> →</a><div class="mst">추천 변형 ${DICT[x.id].st.map(c=>`<a href="${DURL}#v${x.id}-${c}">★ ${c}</a>`).join('')}</div></div>`:''}</div></div>
  </article>`).join('')+`</section>`).join('');
 /* ---------- dynamics map ---------- */
 const DYN=[['인트로',35,'2-4 P.M. Lv2'],['1절',25,'1-2 Lv1'],['프리코러스',50,'1-2 Lv2'],['후렴',80,'2-1 Lv2'],['2절',45,'2-1 Lv1'],['후렴',80,'2-1 Lv2'],['브릿지',60,'2-3 → 2-4 P.M. 빌드업'],['마지막 후렴',100,'2-1 Lv3 + 2-5 푸시'],['엔딩',20,'1-1 롤']];
@@ -430,7 +447,9 @@ const WEEKS=[
  ['8주','한 곡 완성','Part 5','다이내믹 지도대로 팀 합주, 콘티에 번호 적기']
 ];
 document.getElementById('weeks').innerHTML=WEEKS.map(r=>`<tr>${r.map((v,i)=>`<td${i===2?' class="code"':''}>${v}</td>`).join('')}</tr>`).join('')+`<tr><td>심화</td><td>선택 과정</td><td class="code">2-3, 2-4, 3-4, 4-2, 4-3</td><td>팀 상황과 곡 목록에 맞춰 골라서</td></tr>`;
-document.getElementById('sum').innerHTML=PAT.map(x=>`<tr><td class="code">${x.id}${x.core?' ★':''}</td><td>${x.name}</td><td>${x.m}</td><td style="white-space:nowrap">${x.bpm[0]}–${x.bpm[1]}</td><td class="code">${grouped(x,x.lv[1].s)}</td></tr>`).join('');
+document.getElementById('sum').innerHTML=PAT.map(x=>`<tr><td class="code">${x.id}${x.core?' ★':''}</td><td>${x.name}</td><td>${x.m}</td><td style="white-space:nowrap">${x.bpm[0]}–${x.bpm[1]}</td><td class="code">${grouped(x,x.lv[1].s)}</td><td style="white-space:nowrap"><a class="dc" href="${DURL}#f${x.id}">${DICT[x.id].n}개 →</a></td></tr>`).join('');
+function go(){const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+addEventListener('hashchange',go);go();
 }
 </script>
 </body>
