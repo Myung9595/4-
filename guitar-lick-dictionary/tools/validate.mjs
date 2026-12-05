@@ -39,7 +39,7 @@ function pickShift(notes, d) {
   const fr = notes.map(n => n.f);
   const slideFrets = notes.filter(n => n.tech === 'sl' || n.tech === 'si').map(n => n.f);
   notes.forEach(n => { if (n.tech === 'sl') { const p = notes.filter(m => m.s === n.s && m.t < n.t).sort((a, b) => b.t - a.t)[0]; if (p) slideFrets.push(p.f); } });
-  const ok = s => Math.min(...fr) + s >= 0 && Math.max(...fr) + s <= 20 && slideFrets.every(f => f + s >= 1);
+  const ok = s => Math.min(...fr) + s >= 0 && Math.max(...fr) + s <= 21 && slideFrets.every(f => f + s >= 1);
   const opts = [d, d - 12].filter(ok);
   opts.sort((a, b) => ((Math.min(...fr) + a >= 1 ? 0 : 1) - (Math.min(...fr) + b >= 1 ? 0 : 1)) || Math.abs(a) - Math.abs(b));
   return opts.length ? opts[0] : null;
@@ -139,6 +139,18 @@ for (const l of DATA.licks) {
   for (const s of l.slots) stats.slot[s] = (stats.slot[s] || 0) + 1;
   console.log(`✓ ${id} ${l.name} — 음 ${notes.length}개, 코드톤 ${Math.round(ct / notes.length * 100)}%`);
 }
+// 8. 필수 릭 목록
+const ess = DATA.essentials || [];
+for (const e of ess) {
+  const l = DATA.licks.find(x => x.id === e.id);
+  if (!l) err(e.id, '필수 목록에 없는 릭 id');
+  else if (!l.movable) err(e.id, '필수 릭은 모든 키에서 쓸 수 있어야 함(이동형)');
+  if (!e.line) err(e.id, '필수 릭 설명(line) 없음');
+}
+const essSlots = {};
+for (const e of ess) { const l = DATA.licks.find(x => x.id === e.id); if (l) for (const s of l.slots) essSlots[s] = (essSlots[s] || 0) + 1; }
+for (const s of DATA.slots) if (!essSlots[s]) warn('필수', `${s} 자리에 필수 릭이 없음`);
+console.log('\n필수 릭 자리 분포', JSON.stringify(essSlots));
 console.log('\n분포', JSON.stringify(stats));
 console.log(`릭 ${DATA.licks.length}개 · 오류 ${errors} · 경고 ${warns}`);
 process.exit(errors ? 1 : 0);
