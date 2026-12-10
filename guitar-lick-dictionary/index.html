@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>찬양 일렉 릭 사전</title>
-<meta name="description" content="찬양팀 초보 일렉기타를 위한 느린 곡 릭 사전 48개 · 스케일 지도 · 톤 가이드 · 4주 로드맵">
+<meta name="description" content="찬양팀 초보 일렉기타를 위한 느린 곡 릭 사전 52개 · 코드별 안전한 음 · 스케일 지도 · 톤 가이드 · 4주 로드맵">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -216,6 +216,20 @@ body.live header.top,body.live nav.tabs,body.live .tabpane,body.live footer,body
 .lv-nums{font:600 clamp(18px,4.2vw,26px) var(--f-num);color:var(--muted);letter-spacing:.02em}
 .lv-head .fav{margin-left:auto}
 .live-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.modeseg{display:grid;grid-template-columns:1fr 1fr}
+.live-chordui{display:flex;flex-direction:column;gap:6px}
+.live-dia{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.live-dia .lvb{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;min-height:52px}
+.live-dia .lvb b{font:700 22px var(--f-num);line-height:1.1}
+.live-dia .lvb span{font:600 14px var(--f-num);opacity:.75}
+.live-trans{display:flex;flex-wrap:wrap;gap:6px}
+.live-trans .lvb{font-size:15px;min-height:42px;padding:6px 12px}
+.live-trans .lvb b{font-family:var(--f-num);font-size:18px}
+.live-trans .lvb small{font:600 14px var(--f-num);opacity:.75;margin-left:5px}
+.live-trans .lvb .n{font-size:12px;opacity:.65;margin-left:5px}
+.live-trans .lvb:disabled{opacity:.35;cursor:default}
+.lv-tones{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.lv-tones span{font:700 18px var(--f-num);padding:2px 10px;border-radius:8px;background:var(--chip)}
 .live-secs .lvb{font-size:15.5px;padding:10px 6px}
 .live-secs .lvb .n{font-size:12px;font-weight:500;opacity:.65;margin-left:4px}
 @media (min-width:700px){.live-secs{grid-template-columns:repeat(6,1fr)}}
@@ -247,7 +261,19 @@ body.live header.top,body.live nav.tabs,body.live .tabpane,body.live footer,body
   .seg .lvb{min-height:34px;padding:3px 10px;font-size:13.5px}
   .lv-nums{font-size:13px}
   .live-hint{display:none}
-  .live-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+  .live-ctl{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px;align-items:start}
+  .modeseg{display:inline-flex}
+  .live-chordui{grid-column:1 / -1;flex-direction:row;flex-wrap:nowrap;gap:8px;align-items:center}
+  .live-dia{display:flex;flex:none;gap:3px}
+  .live-dia .lvb{min-width:52px}
+  .live-trans{flex-wrap:nowrap;overflow-x:auto;gap:4px}
+  .live-trans .lvb{white-space:nowrap}
+  .live-trans .lvb small{display:none}
+  .live-dia .lvb{min-height:36px;flex-direction:row;gap:4px}
+  .live-dia .lvb b{font-size:17px} .live-dia .lvb span{font-size:12px}
+  .live-trans .lvb{min-height:34px;padding:3px 8px;font-size:13px}
+  .live-trans .lvb b{font-size:15px}
+  .lv-tones span{font-size:15px}
   .live-keys,.live-menu{grid-column:1 / -1}
   .live-bar #lvMenuBtn{margin-left:0}
   .live-secs{gap:4px}
@@ -321,12 +347,12 @@ svg text{font-family:var(--f-num)}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>찬양 일렉 릭 사전 <span class="ver">v1.2</span></h1>
-    <p class="sub">찬양팀 초보 일렉기타를 위한 느린 곡 릭 48개와 실전 참고자료</p>
+    <h1>찬양 일렉 릭 사전 <span class="ver">v1.3</span></h1>
+    <p class="sub">찬양팀 초보 일렉기타를 위한 느린 곡 릭 52개와 실전 참고자료</p>
   </header>
 
   <div class="live-open">
-    <p><b>반주할 때는 반주 모드</b> · 큰 지판, 곡 구간 버튼, 화면 꺼짐 방지</p>
+    <p><b>반주할 때는 반주 모드</b> · 큰 지판, 구간별·코드별 찾기, 화면 꺼짐 방지</p>
     <button type="button" id="openLive">반주 모드 열기</button>
   </div>
 
@@ -343,7 +369,12 @@ svg text{font-family:var(--f-num)}
       <button class="lvb small" id="lvTheme" type="button">화면: 자동</button>
       <button class="lvb small" id="lvExit" type="button">연습 모드로 나가기</button>
     </div>
+    <div class="seg modeseg" id="lvMode" aria-label="찾는 방법"></div>
     <div class="live-secs" id="lvSecs"></div>
+    <div class="live-chordui" id="lvChordUI" hidden>
+      <div class="live-dia" id="lvDia" aria-label="지금 코드"></div>
+      <div class="live-trans" id="lvTrans" aria-label="넘어갈 코드"></div>
+    </div>
     </div>
     <div id="lvCard"></div>
     <p class="live-hint" id="lvHint">좌우로 밀어 넘기기 · 페이지 페달(← →) 사용 가능</p>
@@ -386,7 +417,7 @@ svg text{font-family:var(--f-num)}
 
     <details class="panel top12" id="top12box" open>
       <summary style="cursor:pointer"><h2 style="display:inline">현장에서 진짜 자주 쓰는 12개</h2></summary>
-      <p class="muted" style="font-size:14px">48개를 다 외울 필요는 없습니다. 아래 12개만으로 한 곡의 처음부터 끝까지를 채울 수 있고, 모두 <b>어느 키로든</b> 옮겨집니다. 반주 모드도 처음에는 이 12개만 보여 줍니다. 쉬운 순서로 정렬했습니다.</p>
+      <p class="muted" style="font-size:14px">52개를 다 외울 필요는 없습니다. 아래 12개만으로 한 곡의 처음부터 끝까지를 채울 수 있고, 모두 <b>어느 키로든</b> 옮겨집니다. 반주 모드도 처음에는 이 12개만 보여 줍니다. 쉬운 순서로 정렬했습니다.</p>
       <ol id="top12"></ol>
       <h3>한 곡 채우기 예시</h3>
       <div class="songmap" id="songmap"></div>
@@ -398,6 +429,7 @@ svg text{font-family:var(--f-num)}
       <div class="crow"><span class="lab">모아보기</span><span id="pickChips"></span></div>
       <div class="crow"><span class="lab">난이도</span><span id="levelChips"></span></div>
       <div class="crow"><span class="lab">자리</span><span id="slotChips"></span></div>
+      <div class="crow"><span class="lab">코드 전환</span><span id="transChips"></span></div>
       <div class="crow"><span class="lab">검색</span><input class="search" id="q" type="search" placeholder="이름·기술 (예: 스웰, 벤딩)"><span class="count" id="count"></span></div>
       <details class="morefilters"><summary>보기 설정 · 소재 필터</summary>
         <div class="crow"><span class="lab">소재</span><span id="familyChips"></span></div>
@@ -416,6 +448,7 @@ svg text{font-family:var(--f-num)}
     <div class="panel">
       <div class="crow"><span class="lab">키</span><span id="smKey"></span></div>
       <div class="crow"><span class="lab">스케일</span><span id="smScale"></span></div>
+      <div class="crow"><span class="lab">코드톤</span><span id="smChord"></span></div>
       <div class="crow"><span class="lab">자리</span><span id="smBox"></span></div>
       <div class="scroll" id="smNeck" style="margin-top:10px"></div>
       <p class="muted" id="smNote" style="font-size:13.5px"></p>
@@ -630,7 +663,7 @@ const STRNAME = {1:'e',2:'B',3:'G',4:'D',5:'A',6:'E'};
 const DEG = ['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 const LVNAME = {1:'Lv1 공간 만들기',2:'Lv2 멜로디 채우기',3:'Lv3 필인 완성'};
 
-const state = { key:null, pick:'all', label:'deg', view:'closed', level:'all', family:'all', slot:'all', fx:true, q:'' };
+const state = { trans:'all', key:null, pick:'all', label:'deg', view:'closed', level:'all', family:'all', slot:'all', fx:true, q:'' };
 const PSTORE='lickdict.practice.v1', FSTORE='lickdict.fav.v1';
 try{ const sv=JSON.parse(localStorage.getItem(PSTORE)||'{}'); ['key','pick','label','view','fx'].forEach(k=>{ if(k in sv) state[k]=sv[k]; }); }catch(e){}
 if(state.key && !DATA.keys.includes(state.key)) state.key=null;
@@ -709,6 +742,36 @@ function build(lick, key=state.key){
   const total = Math.ceil(end/barLen)*barLen;
   const fine = notes.some(n=>n.t%1||n.d%1);
   return {lick, tr, notes, chords, events, barLen, total, fine};
+}
+/* ---- 코드 기능(넘버)과 코드 전환 ---- */
+const DIA = [['1',0,''],['2m',2,'m'],['3m',4,'m'],['4',5,''],['5',7,''],['6m',9,'m']];
+function fnOf(name, keyPc){ const main=name.split('/')[0], q=main.replace(/^[A-G][#b]?/,''); return NUM[(pcOf(main)-keyPc+12)%12]+(/^m(?!aj)/.test(q)?'m':''); }
+DATA.licks.forEach(l=>{
+  const r=pcOf(l.homeKey), k=isMinor(l.homeKey)?(r+3)%12:r, f=l.chords.map(c=>fnOf(c.n,k)), tr=[];
+  for(let i=1;i<f.length;i++) if(f[i]!==f[i-1]) tr.push(f[i-1]+'→'+f[i]);
+  l._tr = new Set(tr);
+});
+const TRANS_ALL = (()=>{ const ord=DIA.map(d=>d[0]), set=new Set(); DATA.licks.forEach(l=>l._tr.forEach(t=>set.add(t)));
+  return [...set].filter(t=>t.split('→').every(x=>ord.includes(x))).sort((a,b)=>{ const [a1,a2]=a.split('→'),[b1,b2]=b.split('→'); return ord.indexOf(a1)-ord.indexOf(b1)||ord.indexOf(a2)-ord.indexOf(b2); }); })();
+function diaInfo(keyName, d){ const kp=pcOf(keyName), flat=FLATKEYS.has(keyName), it=DIA.find(x=>x[0]===d)||DIA[0]; const root=(kp+it[1])%12, minor=it[2]==='m';
+  return {d:it[0], root, minor, flat, name:nm(root,flat)+it[2], tones:(minor?[0,3,7]:[0,4,7]).map(i=>(root+i)%12)}; }
+// 키의 '본진'(2번줄에서 키 루트가 잡히는 자리) 주변 6프렛
+function zoneOf(keyName){ let r2=(pcOf(keyName)-11+12)%12; if(r2<3) r2+=12; return [r2-2, r2+3]; }
+function chordMapSVG(keyName, d, label){
+  const C=diaInfo(keyName,d), set=new Set(C.tones), [first,last]=zoneOf(keyName);
+  const fw=44,gap=20,padL=22,top=18,padR=10,m=14,cells=last-first+1,W=padL+cells*fw+padR,H=top+5*gap+m+26;
+  const pn=[]; for(const s of [3,2,1]){ for(let f=first;f<=last;f++){ const midi=OPEN[s]+f; if(set.has(midi%12)){ pn.push({t:0,d:8,s,f,midi,tech:'sw'}); break; } } }
+  let o=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${C.name} 코드 구성음 지도">`;
+  o+=boardSVG(first,last,padL,top,fw,gap,H,true,m);
+  for(let s=1;s<=6;s++) for(let f=first;f<=last;f++){
+    const midi=OPEN[s]+f; if(!set.has(midi%12)) continue;
+    const deg=DEG[(midi-C.root+120)%12], x=padL+(f-first+0.5)*fw, y=top+(s-1)*gap;
+    const lab = label==='note'?nm(midi,C.flat):deg, on=pn.some(n=>n.s===s&&n.f===f);
+    o+=`<g class="fb-note ${role(deg)}" data-evs="${on?'0':''}"><circle cx="${x}" cy="${y}" r="10.5"/><text class="${lab.length>2?'small':''}" x="${x}" y="${y+0.5}">${lab}</text></g>`;
+  }
+  o+='</svg>';
+  const B={lick:{meter:'4/4'}, notes:pn, events:[{t:0,idx:0,notes:pn}], barLen:8, total:8, chords:[]};
+  return {svg:o, B, C};
 }
 function role(deg){ return deg==='R'?'root':(deg==='3'||deg==='5'||deg==='♭3')?'chord':'scale'; }
 
@@ -940,10 +1003,11 @@ function chips(el, items, key, after){
 }
 function renderControls(){
   chips(document.getElementById('keyChips'), [['home','원래 키'],...DATA.keys.map(k=>[k,k.replace('b','♭')])], 'key');
-  chips(document.getElementById('pickChips'), [['all','전체 48'],['ess','★ 필수 12'],['fav',`☆ 내 릭 ${FAV.size}`]], 'pick');
+  chips(document.getElementById('pickChips'), [['all',`전체 ${DATA.licks.length}`],['ess','★ 필수 12'],['fav',`☆ 내 릭 ${FAV.size}`]], 'pick');
   chips(document.getElementById('levelChips'), [['all','전체'],['1','Lv1 공간 만들기'],['2','Lv2 멜로디 채우기'],['3','Lv3 필인 완성']], 'level');
   chips(document.getElementById('familyChips'), [['all','전체'],...Object.entries(DATA.families).map(([k,v])=>[k,v.name])], 'family');
   chips(document.getElementById('slotChips'), [['all','전체'],...DATA.slots.map(s=>[s,s])], 'slot');
+  chips(document.getElementById('transChips'), [['all','전체'],...TRANS_ALL.map(t=>[t,t.replace('→',' → ')])], 'trans');
   chips(document.getElementById('labelChips'), [['deg','도수'],['note','음이름'],['order','연주 순서']], 'label');
   chips(document.getElementById('viewChips'), [['closed','접어 두기'],['open','모두 펼치기']], 'view');
   chips(document.getElementById('fxChips'), [['true','딜레이+리버브'],['false','드라이']], 'fx');
@@ -953,6 +1017,7 @@ function matches(l){
   if(state.level!=='all' && String(l.level)!==state.level) return false;
   if(state.family!=='all' && l.family!==state.family) return false;
   if(state.slot!=='all' && !l.slots.includes(state.slot)) return false;
+  if(state.trans!=='all' && !l._tr.has(state.trans)) return false;
   if(state.q){ const q=state.q.toLowerCase(); const hay=(l.id+' '+l.name+' '+l.techs.join(' ')+' '+l.slots.join(' ')).toLowerCase(); if(!hay.includes(q)) return false; }
   return true;
 }
@@ -1020,7 +1085,7 @@ document.getElementById('tabs').onclick = e=>{ const b=e.target.closest('button'
 document.addEventListener('click', e=>{
   const b=e.target.closest('.lick-link'); if(!b) return;
   const id=b.dataset.id;
-  state.level='all'; state.family='all'; state.slot='all'; state.pick='all'; state.q=''; document.getElementById('q').value='';
+  state.level='all'; state.family='all'; state.slot='all'; state.trans='all'; state.pick='all'; state.q=''; document.getElementById('q').value='';
   renderControls(); renderList(); showTab('licks');
   const el=document.getElementById('lick-'+id);
   if(el){ history.replaceState(null,'','#lick-'+id); el.scrollIntoView({behavior:'smooth',block:'start'}); el.style.outline='3px solid var(--hl)'; setTimeout(()=>{el.style.outline='';},1800); }
@@ -1048,7 +1113,7 @@ function renderTop12(){
 }
 
 /* ---------- 스케일 지도 ---------- */
-const SM = { key:'G', scale:'mpent', box:'all' };
+const SM = { key:'G', scale:'mpent', box:'all', chord:'' };
 const SCALES = {
   mpent:{name:'메이저 펜타토닉', iv:[0,2,4,7,9]},
   major:{name:'메이저 스케일', iv:[0,2,4,5,7,9,11]},
@@ -1059,11 +1124,13 @@ function renderScaleMap(){
   const mk=(el,items,key)=>{ el.innerHTML=items.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${SM[key]===v}">${l}</button>`).join(' '); el.onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; SM[key]=b.dataset.v; renderScaleMap(); }; };
   mk(document.getElementById('smKey'), DATA.keys.map(k=>[k,k.replace('b','♭')]), 'key');
   mk(document.getElementById('smScale'), Object.entries(SCALES).map(([k,v])=>[k,v.name]), 'scale');
+  mk(document.getElementById('smChord'), [['','끄기'],...DIA.map(([d])=>[d,`${d} · ${diaInfo(SM.key,d).name}`])], 'chord');
   mk(document.getElementById('smBox'), [['all','지판 전체'],['1','박스 1'],['2','박스 2'],['3','박스 3'],['4','박스 4'],['5','박스 5']], 'box');
   const sc = SCALES[SM.scale];
   const keyPc = pcOf(SM.key), flat = FLATKEYS.has(SM.key);
-  const rootPc = sc.minor ? (keyPc+9)%12 : keyPc;
-  const set = new Set(sc.iv.map(i=>(rootPc+i)%12));
+  const CH = SM.chord ? diaInfo(SM.key, SM.chord) : null;
+  const rootPc = CH ? CH.root : sc.minor ? (keyPc+9)%12 : keyPc;
+  const set = CH ? new Set(CH.tones) : new Set(sc.iv.map(i=>(rootPc+i)%12));
   // 박스 범위: 나란한조 단조 루트의 6번줄 위치 기준
   const m = ((keyPc+9)%12 - 4 + 12)%12;
   const ranges = [[m,m+3],[m+2,m+5],[m+4,m+8],[m+7,m+10],[m+9,m+12]];
@@ -1086,7 +1153,9 @@ function renderScaleMap(){
   o+='</svg>';
   document.getElementById('smNeck').innerHTML=o;
   const rel = nm(keyPc+9,flat)+'m';
-  document.getElementById('smNote').innerHTML = sc.minor
+  document.getElementById('smNote').innerHTML = CH
+    ? `<b>${CH.name}</b> 코드(${SM.key} 키의 ${CH.d})의 구성음 R·${CH.minor?'♭3':'3'}·5만 표시합니다. 도수는 ${CH.name}의 루트 기준입니다. 이 코드가 울리는 동안에는 어느 원을 길게 내도 틀리지 않습니다. 스케일 선택은 코드톤을 끄면 다시 적용됩니다.`
+    : sc.minor
     ? `${SM.key} 키의 나란한조 <b>${rel}</b> 마이너 펜타토닉입니다. 도수는 ${rel}의 루트 기준입니다. 음은 ${SM.key} 메이저 펜타와 같고 '집'만 다릅니다.`
     : `${SM.key} 키 ${sc.name}. 도수는 ${SM.key} 기준입니다. 박스를 고르면 그 자리만 밝게 표시됩니다(박스 번호는 ${rel} 마이너 펜타 관례를 따릅니다).`;
 }
@@ -1107,17 +1176,25 @@ const LABELS = [['order','순서'],['deg','도수'],['note','음이름']];
 const THEMES = [['auto','자동'],['dark','어둡게'],['light','밝게']];
 const SHORT = {'프리코러스':'프리','턴어라운드':'턴'};
 const PICKS = [['ess','★ 필수'],['fav','☆ 내 릭'],['all','전체']];
-const LV = { key:'G', sec:'인트로', idx:0, label:'order', theme:'dark', on:false, pick:'ess' };
+const LV = { key:'G', sec:'인트로', idx:0, label:'order', theme:'dark', on:false, pick:'ess', mode:'sec', chord:'1', trans:'' };
 const STORE='lickdict.live.v1';
 try{ Object.assign(LV, JSON.parse(localStorage.getItem(STORE)||'{}')); }catch(e){}
 if(!DATA.keys.includes(LV.key)) LV.key='G';
 if(!PICKS.some(x=>x[0]===LV.pick)) LV.pick='ess';
+if(!['sec','chord'].includes(LV.mode)) LV.mode='sec';
+if(!DIA.some(d=>d[0]===LV.chord)) LV.chord='1';
+if(LV.trans && !TRANS_ALL.includes(LV.trans)) LV.trans='';
+let curSafeB=null;
+const sortPick = pick => (a,b)=> pick==='ess' ? ESS.get(a.id).rank-ESS.get(b.id).rank : (ESS.has(b.id)-ESS.has(a.id) || a.level-b.level || a.id.localeCompare(b.id));
+function transList(t=LV.trans, pick=LV.pick){
+  return DATA.licks.filter(l=>l._tr.has(t) && (l.movable || l.homeKey===LV.key) && inPick(l,pick)).sort(sortPick(pick));
+}
 function saveLV(){ try{ localStorage.setItem(STORE, JSON.stringify(LV)); }catch(e){} }
 function applyTheme(){ if(LV.theme==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', LV.theme); }
 function liveList(sec=LV.sec, pick=LV.pick){
   const slot = (SECS.find(x=>x[0]===sec)||SECS[0])[1];
   return DATA.licks.filter(l=>l.slots.includes(slot) && (l.movable || l.homeKey===LV.key) && inPick(l,pick))
-    .sort((a,b)=> pick==='ess' ? ESS.get(a.id).rank-ESS.get(b.id).rank : (a.level-b.level || a.id.localeCompare(b.id)));
+    .sort(sortPick(pick));
 }
 function rhythmSVG(B){
   const cw=24, H=58, bars=B.total/B.barLen, lab=B.lick.meter==='6/8'?['1','2','3','4','5','6']:['1','&','2','&','3','&','4','&'];
@@ -1147,7 +1224,18 @@ function renderLive(){
   document.getElementById('lvKeyNow').textContent = LV.key.replace('b','♭');
   keyEl.innerHTML = DATA.keys.map(k=>`<button class="lvb key" type="button" data-k="${k}" aria-pressed="${LV.key===k}">${k.replace('b','♭')}</button>`).join('');
   document.getElementById('lvPick').innerHTML = PICKS.map(([v,n])=>`<button class="lvb" type="button" data-pick="${v}" aria-pressed="${LV.pick===v}">${n}${v==='fav'?` ${FAV.size}`:''}</button>`).join('');
-  const list = liveList();
+  const chordMode = LV.mode==='chord';
+  document.getElementById('lvMode').innerHTML = [['sec','구간별'],['chord','코드별']].map(([v,n])=>`<button class="lvb" type="button" data-mode="${v}" aria-pressed="${LV.mode===v}">${n}</button>`).join('');
+  document.getElementById('lvSecs').hidden = chordMode;
+  document.getElementById('lvChordUI').hidden = !chordMode;
+  if(chordMode){
+    document.getElementById('lvDia').innerHTML = DIA.map(([d])=>`<button class="lvb" type="button" data-dia="${d}" aria-pressed="${LV.chord===d}"><b>${d}</b><span>${diaInfo(LV.key,d).name}</span></button>`).join('');
+    const nameOf = d => diaInfo(LV.key,d).name;
+    document.getElementById('lvTrans').innerHTML = `<button class="lvb" type="button" data-tr="" aria-pressed="${!LV.trans}">안전한 음</button>` +
+      TRANS_ALL.filter(t=>t.split('→')[0]===LV.chord).map(t=>{ const [a,b]=t.split('→'), n=transList(t).length;
+        return `<button class="lvb" type="button" data-tr="${t}" aria-pressed="${LV.trans===t}"${n?'':' disabled'}><b>${a} → ${b}</b><small>${nameOf(a)}→${nameOf(b)}</small><span class="n">${n}</span></button>`; }).join('');
+  }
+  const list = chordMode ? (LV.trans ? transList() : []) : liveList();
   document.getElementById('lvSecs').innerHTML = SECS.map(([name])=>{
     const n = liveList(name).length;
     return `<button class="lvb" type="button" data-sec="${name}" aria-pressed="${LV.sec===name}"><span class="full">${name}</span><span class="short">${SHORT[name]||name}</span><span class="n">${n}개</span></button>`;
@@ -1155,9 +1243,26 @@ function renderLive(){
   document.getElementById('lvLabel').textContent = '표시: '+LABELS.find(x=>x[0]===LV.label)[1];
   document.getElementById('lvTheme').textContent = '화면: '+THEMES.find(x=>x[0]===LV.theme)[1];
   const card=document.getElementById('lvCard');
+  curSafeB=null;
+  if(chordMode && !LV.trans){
+    const i=DIA.findIndex(d=>d[0]===LV.chord), {svg,B,C}=chordMapSVG(LV.key, LV.chord, LV.label);
+    curSafeB=B;
+    const lab = pc => LV.label==='note' ? nm(pc,C.flat) : DEG[(pc-C.root+12)%12];
+    const third = C.tones[1];
+    const outs = TRANS_ALL.filter(t=>t.split('→')[0]===LV.chord && transList(t).length).map(t=>t.split('→')[1]);
+    card.innerHTML = `<div class="lv-card" id="lvInner">
+      <div class="lv-head"><span class="lv-no">${LV.key.replace('b','♭')} 키의 ${C.d}</span><h2>안전한 음</h2></div>
+      <div class="lv-chords">${C.name}</div>
+      <div class="lv-nums lv-tones">${C.tones.map(pc=>`<span>${lab(pc)}${LV.label==='note'?'':' '+nm(pc,C.flat)}</span>`).join('')}</div>
+      <div class="lv-fb">${svg}</div>
+      <p class="lv-tip">${C.name} 코드가 울리는 동안 원 안의 음은 어느 것을 길게 내도 맞습니다. <b>${C.minor?'♭3':'3'}도 ${nm(third,C.flat)}</b>가 가장 노래하는 음이고, R(루트)은 가장 안전한 음입니다. 코드가 바뀌면 지금 짚은 곳에서 가장 가까운 원으로 옮기세요.${outs.length?` 넘어갈 때 쓸 릭은 위의 <b>${C.d} → ${outs.join(' / ')}</b> 버튼에 있습니다.`:''}</p>
+    </div>`;
+    document.getElementById('lvPos').textContent = `${i+1} / ${DIA.length}`;
+    saveLV(); return;
+  }
   if(!list.length){
     const msg = LV.pick==='fav' ? (FAV.size ? `내 릭 중에 '${LV.sec}'에 쓰는 릭이 없습니다.<br>위에서 <b>★ 필수</b>나 <b>전체</b>를 눌러 보세요.` : `아직 담은 릭이 없습니다.<br>릭 이름 옆 ☆을 누르면 여기에 모입니다.<br>위에서 <b>★ 필수</b>나 <b>전체</b>를 눌러 고르세요.`)
-      : LV.pick==='ess' ? `'${LV.sec}'에는 필수 릭이 없습니다. <b>전체</b>를 눌러 보세요.` : '이 키에서 쓸 수 있는 릭이 없습니다.';
+      : LV.pick==='ess' ? `'${chordMode?LV.trans.replace('→',' → '):LV.sec}'에는 필수 릭이 없습니다. <b>전체</b>를 눌러 보세요.` : '이 키에서 쓸 수 있는 릭이 없습니다.';
     card.innerHTML=`<div class="lv-card lv-empty">${msg}</div>`; document.getElementById('lvPos').textContent='0 / 0'; saveLV(); return;
   }
   if(LV.idx>=list.length) LV.idx=0;
@@ -1177,7 +1282,12 @@ function renderLive(){
   document.getElementById('lvPos').textContent = `${LV.idx+1} / ${list.length}`;
   saveLV();
 }
-function liveStep(dir){ stopAll(); LV.idx+=dir; renderLive(); }
+function liveStep(dir){
+  stopAll();
+  if(LV.mode==='chord' && !LV.trans){ const i=DIA.findIndex(d=>d[0]===LV.chord); LV.chord=DIA[(i+dir+DIA.length)%DIA.length][0]; }
+  else LV.idx+=dir;
+  renderLive();
+}
 let wakeLock=null;
 async function keepAwake(){
   const hint=document.getElementById('lvHint');
@@ -1214,7 +1324,12 @@ document.getElementById('lvLabel').onclick=()=>{ const i=LABELS.findIndex(x=>x[0
 document.getElementById('lvTheme').onclick=()=>{ const i=THEMES.findIndex(x=>x[0]===LV.theme); LV.theme=THEMES[(i+1)%THEMES.length][0]; applyTheme(); renderLive(); };
 document.getElementById('lvPrev').onclick=()=>liveStep(-1);
 document.getElementById('lvNext').onclick=()=>liveStep(1);
-document.getElementById('lvPlay').onclick=()=>{ const live=document.getElementById('live'); if(A.playing===live){ stopAll(); return; } const l=liveList()[LV.idx]; if(l) play(live, build(l, LV.key), l.bpm); };
+document.getElementById('lvPlay').onclick=()=>{ const live=document.getElementById('live'); if(A.playing===live){ stopAll(); return; }
+  if(curSafeB){ play(live, curSafeB, 60); return; }
+  const l=(LV.mode==='chord'?transList():liveList())[LV.idx]; if(l) play(live, build(l, LV.key), l.bpm); };
+document.getElementById('lvMode').onclick=e=>{ const b=e.target.closest('[data-mode]'); if(!b) return; stopAll(); LV.mode=b.dataset.mode; LV.idx=0; renderLive(); };
+document.getElementById('lvDia').onclick=e=>{ const b=e.target.closest('[data-dia]'); if(!b) return; stopAll(); LV.chord=b.dataset.dia; LV.trans=''; LV.idx=0; renderLive(); };
+document.getElementById('lvTrans').onclick=e=>{ const b=e.target.closest('[data-tr]'); if(!b||b.disabled) return; stopAll(); LV.trans=b.dataset.tr; LV.idx=0; renderLive(); };
 let tx=null, ty=null;
 document.getElementById('lvCard').addEventListener('touchstart',e=>{ const t=e.changedTouches[0]; tx=t.clientX; ty=t.clientY; },{passive:true});
 document.getElementById('lvCard').addEventListener('touchend',e=>{ if(tx===null) return; const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty; tx=null; if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) liveStep(dx<0?1:-1); },{passive:true});
@@ -1230,7 +1345,7 @@ const h=location.hash.slice(1);
 if(h==='live' || (LV.on && !h)) enterLive();
 if(h.startsWith('lick-')){ const el=document.getElementById(h); if(el) setTimeout(()=>el.scrollIntoView({block:'start'}),50); }
 else if(['scales','tech','tone','road','gloss'].includes(h)) showTab(h);
-window.__LICKS__ = {DATA, build, transpose, chordPcs, fmt, LV, liveList, state, FAV, numOf};
+window.__LICKS__ = {DATA, build, transpose, chordPcs, fmt, LV, liveList, transList, TRANS_ALL, diaInfo, state, FAV, numOf};
 })();
 </script>
 </body>
