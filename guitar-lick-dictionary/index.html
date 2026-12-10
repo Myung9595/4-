@@ -7,48 +7,52 @@
 <meta name="description" content="찬양팀 초보 일렉기타를 위한 느린 곡 릭 사전 48개 · 스케일 지도 · 톤 가이드 · 4주 로드맵">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f3ec; --surface:#ffffff; --surface-2:#faf8f3; --ink:#1f1c17; --muted:#6d675c; --line:#e4dfd3;
-  --root:#d9480f; --root-ink:#ffffff;
-  --chord:#0f766e; --chord-ink:#ffffff;
-  --scale-ink:#1f1c17; --scale-bg:#ffffff;
-  --board:#efe5d3; --board-edge:#d9ccb3; --fret:#b9ab92; --string:#8b7f6d; --inlay:#d6c8ad; --shade:#fab00533;
-  --tabline:#bdb6a8; --dur:#d9480f33; --dur-on:#d9480f;
-  --chip:#efebe2; --chip-on:#1f1c17; --chip-on-ink:#ffffff;
-  --lv1:#2f9e44; --lv2:#1971c2; --lv3:#ae3ec9;
-  --hl:#fab005; --tk:#d9480f14;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --bg:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa; --ink:#15191e; --muted:#525c69; --line:#d5dbe2;
+  --root:#a3520a; --root-ink:#ffffff; --chord:#0b6b82; --chord-ink:#ffffff;
+  --tabline:#b3bcc6; --dur:#8f99a5; --dur-on:#d97706;
+  --chip:#e3e8ee; --chip-on:#15191e; --chip-on-ink:#ffffff;
+  --lv1:#2b8a3e; --lv2:#1864ab; --lv3:#9c36b5; --tk:#ffb22433;
+  --stage:#15191e; --stage-ink:#eef1f4;
+  --shadow:0 1px 2px rgba(21,25,30,.06),0 6px 18px rgba(21,25,30,.06);
+  /* 지판은 테마와 상관없이 로즈우드 + 튜너 LED 색 */
+  --board:#2b1d17; --board-edge:#4a362b; --fret:#8e979f; --nut:#e9e4d8; --string:#c9ced3; --inlay:#5a4a3f; --shade:#ffb2242e;
+  --dot-root:#ffb224; --dot-root-ink:#1c1204; --dot-chord:#3fd0ec; --dot-chord-ink:#031b22; --dot-scale:#f3efe6; --dot-scale-ink:#1c1204; --dot-ring:#3a2c24;
+  --hl:#ffb224;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-num:"Barlow Condensed","Arial Narrow","IBM Plex Sans KR",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#15130f; --surface:#1f1c17; --surface-2:#252119; --ink:#f1ece2; --muted:#a49d90; --line:#36312a;
-    --root:#ff7a45; --root-ink:#1a0f08; --chord:#2dd4bf; --chord-ink:#06201d; --scale-ink:#f1ece2; --scale-bg:#1f1c17;
-    --board:#2b251d; --board-edge:#3a3227; --fret:#6b5f4d; --string:#a69a86; --inlay:#4a4035; --shade:#ffd43b26;
-    --tabline:#5a544a; --dur:#ff7a4533; --dur-on:#ff7a45;
-    --chip:#2c2820; --chip-on:#f1ece2; --chip-on-ink:#15130f;
-    --lv1:#69db7c; --lv2:#74c0fc; --lv3:#e599f7; --hl:#ffd43b; --tk:#ff7a451f;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
-    color-scheme:dark;
+  --bg:#0e1114; --surface:#161a1f; --surface-2:#1c2127; --ink:#eef1f4; --muted:#a3afbc; --line:#2b333c;
+  --root:#ffb224; --root-ink:#1c1204; --chord:#5fd8f0; --chord-ink:#031b22;
+  --tabline:#4a5562; --dur:#5b6672; --dur-on:#ffb224;
+  --chip:#232a32; --chip-on:#eef1f4; --chip-on-ink:#0e1114;
+  --lv1:#69db7c; --lv2:#74c0fc; --lv3:#e599f7; --tk:#ffb22433;
+  --stage:#1c2127; --stage-ink:#eef1f4;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#15130f; --surface:#1f1c17; --surface-2:#252119; --ink:#f1ece2; --muted:#a49d90; --line:#36312a;
-  --root:#ff7a45; --root-ink:#1a0f08; --chord:#2dd4bf; --chord-ink:#06201d; --scale-ink:#f1ece2; --scale-bg:#1f1c17;
-  --board:#2b251d; --board-edge:#3a3227; --fret:#6b5f4d; --string:#a69a86; --inlay:#4a4035; --shade:#ffd43b26;
-  --tabline:#5a544a; --dur:#ff7a4533; --dur-on:#ff7a45;
-  --chip:#2c2820; --chip-on:#f1ece2; --chip-on-ink:#15130f;
-  --lv1:#69db7c; --lv2:#74c0fc; --lv3:#e599f7; --hl:#ffd43b; --tk:#ff7a451f;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  --bg:#0e1114; --surface:#161a1f; --surface-2:#1c2127; --ink:#eef1f4; --muted:#a3afbc; --line:#2b333c;
+  --root:#ffb224; --root-ink:#1c1204; --chord:#5fd8f0; --chord-ink:#031b22;
+  --tabline:#4a5562; --dur:#5b6672; --dur-on:#ffb224;
+  --chip:#232a32; --chip-on:#eef1f4; --chip-on-ink:#0e1114;
+  --lv1:#69db7c; --lv2:#74c0fc; --lv3:#e599f7; --tk:#ffb22433;
+  --stage:#1c2127; --stage-ink:#eef1f4;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.65;font-size:16px;word-break:keep-all}
 .wrap{max-width:920px;margin:0 auto;padding:28px 16px 80px}
 a{color:var(--root)}
-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--chip);padding:1px 5px;border-radius:5px}
+code{font-family:var(--f-num);font-size:.9em;background:var(--chip);padding:1px 5px;border-radius:5px}
 header.top h1{font-size:clamp(24px,5vw,34px);line-height:1.25;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
 header.top .sub{color:var(--muted);margin:0}
 .ver{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);vertical-align:middle;margin-left:6px}
@@ -66,38 +70,38 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(-
 .panel li{margin:3px 0}
 .lead{font-size:15.5px;color:var(--muted);margin:16px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px;color:var(--muted)}
-.legend .dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:700 11px "JetBrains Mono",ui-monospace,monospace;margin-right:6px;vertical-align:middle}
-.dot.root{background:var(--root);color:var(--root-ink)}
-.dot.chord{background:var(--chord);color:var(--chord-ink)}
-.dot.scale{background:var(--scale-bg);color:var(--scale-ink);border:2px solid var(--scale-ink)}
+.legend .dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:700 11px var(--f-num);margin-right:6px;vertical-align:middle}
+.dot.root{background:var(--dot-root);color:var(--dot-root-ink);box-shadow:0 0 0 1.5px var(--dot-ring)}
+.dot.chord{background:var(--dot-chord);color:var(--dot-chord-ink);box-shadow:0 0 0 1.5px var(--dot-ring)}
+.dot.scale{background:var(--dot-scale);color:var(--dot-scale-ink);box-shadow:0 0 0 1.5px var(--dot-ring)}
 .legend b{color:var(--ink);font-weight:700}
 .howto{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
 .howto li{margin:2px 0}
 details.guide summary{cursor:pointer;font-weight:700;font-size:15px}
 .controls{padding:10px 0;margin-top:10px;border-bottom:1px solid var(--line)}
 .crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
-.crow .lab{font-size:12.5px;color:var(--muted);min-width:52px;font-weight:500}
-.chip{border:0;background:var(--chip);color:var(--ink);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;line-height:1.3}
+.crow .lab{font-size:13.5px;color:var(--muted);min-width:64px;font-weight:700}
+.chip{border:0;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;padding:6px 13px;min-height:36px;border-radius:999px;cursor:pointer;line-height:1.3}
 .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);font-weight:700}
-.chip:focus-visible,.btn:focus-visible,nav.tabs button:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.chip:focus-visible,.btn:focus-visible,nav.tabs button:focus-visible,.lvb:focus-visible,.lick-link:focus-visible,.fav:focus-visible,summary:focus-visible,.search:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .search{flex:1;min-width:160px;max-width:320px;font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .count{font-size:12.5px;color:var(--muted);margin-left:auto}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden;scroll-margin-top:12px}
 .card:target{outline:3px solid var(--hl)}
 .card-head{padding:16px 16px 6px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
-.card-head .no{font:700 13px "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
-.card-head h3{margin:0;font-size:19px;letter-spacing:-.01em;line-height:1.35}
+.card-head .no{font:700 17px var(--f-num);color:var(--muted)}
+.card-head h3{margin:0;font-size:20px;letter-spacing:-.01em;line-height:1.35}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
-.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);white-space:nowrap}
 .tag.lv1{background:color-mix(in srgb,var(--lv1) 18%,transparent);font-weight:700}
 .tag.lv2{background:color-mix(in srgb,var(--lv2) 18%,transparent);font-weight:700}
 .tag.lv3{background:color-mix(in srgb,var(--lv3) 18%,transparent);font-weight:700}
-.tag.fixed{background:var(--hl);color:#1f1c17;font-weight:700}
-.tag.key{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
+.tag.fixed{background:var(--hl);color:var(--dot-root-ink);font-weight:700}
+.tag.key{font-family:var(--f-num);font-weight:700}
 .meta{padding:0 16px 8px;font-size:13.5px;color:var(--muted)}
 .meta b{color:var(--ink)}
 .viz{padding:6px 16px 4px}
-.viz .cap{font-size:12px;color:var(--muted);margin:8px 0 4px;font-weight:500}
+.viz .cap{font-size:13px;color:var(--muted);margin:8px 0 4px;font-weight:500}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
 .scroll svg{display:block}
 .player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
@@ -106,18 +110,43 @@ details.guide summary{cursor:pointer;font-weight:700;font-size:15px}
 .btn.ghost{background:var(--chip);color:var(--ink);min-width:0}
 .player label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .player input[type=range]{width:120px;accent-color:var(--root)}
-.player .bpm{font:700 13px "JetBrains Mono",ui-monospace,monospace;color:var(--ink);min-width:58px}
+.player .bpm{font:700 13px var(--f-num);color:var(--ink);min-width:58px}
 .text{display:grid;grid-template-columns:1fr 1fr}
 .text section{padding:14px 16px;border-bottom:1px solid var(--line)}
 .text section:nth-child(odd){border-right:1px solid var(--line)}
-.text h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.02em}
-.text p{margin:0;font-size:14.5px}
-.text ul{margin:0;padding-left:18px;font-size:14.5px}
+.text h4{margin:0 0 4px;font-size:14px;color:var(--muted);font-weight:700}
+.text p{margin:0;font-size:15.5px}
+.text ul{margin:0;padding-left:18px;font-size:15.5px}
 .text li{margin:3px 0}
 .text section.full{grid-column:1 / -1;border-right:0}
-.text .why p{font-size:15px}
+.text .why p{font-size:16px}
 .tk{background:var(--tk);border-radius:4px;padding:0 2px;font-weight:700}
-.compact .text{display:none}
+.fit svg{display:block;width:100%;height:auto}
+.nums{font:600 15px var(--f-num);color:var(--muted);white-space:nowrap}
+.tag.ess{background:var(--root);color:var(--root-ink);font-weight:700}
+.ess-line{margin:0 16px 10px;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--root) 9%,transparent);font-size:14px;line-height:1.55}
+.ess-line b{color:var(--root)}
+.fav{margin-left:auto;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;min-width:44px;min-height:40px;align-self:center}
+.fav[aria-pressed="true"]{color:var(--hl)}
+details.more{border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;padding:12px 16px;font-size:14px;font-weight:700;color:var(--muted);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'▸ ';}
+details.more[open]>summary::before{content:'▾ ';}
+details.more[open]>summary{border-bottom:1px solid var(--line)}
+details.morefilters{margin-top:4px}
+details.morefilters>summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0;font-weight:500}
+.top12 ol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.top12 li{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--surface-2);margin:0}
+.top12 .t{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.top12 .rk{font:700 20px var(--f-num);color:var(--root);min-width:22px}
+.top12 .nm{font-weight:700;font-size:14.5px}
+.top12 .sl{font-size:12px;color:var(--muted)}
+.top12 .ln{font-size:13px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+.songmap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13.5px}
+.songmap .step{border:1px solid var(--line);border-radius:10px;padding:5px 9px;background:var(--surface)}
+.songmap .step b{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.songmap .ar{color:var(--muted)}
 .empty{padding:40px 16px;text-align:center;color:var(--muted)}
 .note-fixed{font-size:13px;padding:8px 16px;background:color-mix(in srgb,var(--hl) 20%,transparent)}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -126,17 +155,17 @@ th{font-size:12.5px;color:var(--muted);font-weight:700}
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tablewrap table{min-width:560px}
 th:first-child,td:first-child{white-space:nowrap}
-.lick-link{border:0;background:var(--chip);color:var(--ink);font:700 12.5px "JetBrains Mono",ui-monospace,monospace;padding:2px 7px;border-radius:6px;cursor:pointer;margin:1px 2px 1px 0}
-.lick-link:hover{background:var(--hl);color:#1f1c17}
+.lick-link{border:0;background:var(--chip);color:var(--ink);font:700 15px var(--f-num);padding:4px 9px;min-height:32px;border-radius:8px;cursor:pointer;margin:1px 2px 1px 0}
+.lick-link:hover{background:var(--hl);color:var(--dot-root-ink)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2)}
 .box h4{margin:0 0 6px;font-size:14.5px}
 .box p,.box li{font-size:14px}
 .calc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
-.calc input{width:90px;font:700 16px "JetBrains Mono",ui-monospace,monospace;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.calc input{width:90px;font:700 16px var(--f-num);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .calc-out div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.calc-out b{display:block;font:700 20px "JetBrains Mono",ui-monospace,monospace}
+.calc-out b{display:block;font:700 26px var(--f-num)}
 .calc-out span{font-size:12.5px;color:var(--muted)}
 dl.gloss{margin:0}
 dl.gloss dt{font-weight:700;margin-top:12px}
@@ -150,11 +179,12 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
   .text section:nth-child(odd){border-right:0}
   .player input[type=range]{width:100px}
   .grid2{grid-template-columns:1fr}
+  .top12 ol{grid-template-columns:1fr}
 }
 /* ---- 반주 모드 ---- */
-.live-open{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:var(--surface)}
-.live-open p{margin:0;font-size:14px;opacity:.85}
-.live-open button{border:0;font:inherit;font-weight:800;font-size:16px;padding:10px 18px;border-radius:10px;background:var(--root);color:var(--root-ink);cursor:pointer;min-height:44px}
+.live-open{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line)}
+.live-open p{margin:0;font-size:15px;opacity:.9}
+.live-open button{border:0;font:inherit;font-weight:700;font-size:17px;padding:10px 20px;border-radius:10px;background:var(--hl);color:var(--dot-root-ink);cursor:pointer;min-height:48px}
 body.live .wrap{max-width:1100px;padding-top:12px;padding-bottom:0}
 body.live header.top,body.live nav.tabs,body.live .tabpane,body.live footer,body.live .live-open{display:none!important}
 #live{display:flex;flex-direction:column;gap:10px}
@@ -162,44 +192,79 @@ body.live header.top,body.live nav.tabs,body.live .tabpane,body.live footer,body
 .live-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .lvb{border:0;background:var(--chip);color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:44px;min-width:44px;line-height:1.2}
 .lvb[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
-.lvb.key{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;min-width:48px}
+.lvb.key{font-family:var(--f-num);font-size:21px;min-width:48px}
 .lvb.small{font-size:13.5px;font-weight:500;min-height:40px}
+.live-bar{display:flex;gap:6px;align-items:center}
+.live-bar .keybtn{font-size:16px;white-space:nowrap}
+.live-bar .keybtn b{font:700 26px var(--f-num);color:var(--root)}
+.live-bar .keybtn .car,.live-bar #lvMenuBtn{font-size:12px}
+.live-bar #lvMenuBtn{margin-left:auto;white-space:nowrap}
+.live-bar .seg{flex:none}
+.live-ctl{display:flex;flex-direction:column;gap:8px}
+.live-secs .short{display:none}
+.live-menu{display:none;flex-wrap:wrap;gap:6px}
+.live-menu.show{display:flex}
+.live-keys{display:none;grid-template-columns:repeat(6,1fr);gap:5px}
+.live-keys.show{display:grid}
+@media (min-width:700px) and (min-height:700px){ .live-keys{display:grid} .live-bar .keybtn{display:none} }
+.live-keys .lvb.key{padding:6px 0;min-width:0}
+@media (min-width:700px){.live-keys{grid-template-columns:repeat(12,1fr)}}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:3px;gap:2px}
+.seg .lvb{background:none;font-size:14.5px;padding:6px 11px;min-height:40px;white-space:nowrap}
+@media (max-width:380px){ .seg .lvb{padding:6px 8px;font-size:13.5px} .live-bar .keybtn{padding:8px 10px} }
+.seg .lvb[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.lv-nums{font:600 clamp(18px,4.2vw,26px) var(--f-num);color:var(--muted);letter-spacing:.02em}
+.lv-head .fav{margin-left:auto}
 .live-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .live-secs .lvb{font-size:15.5px;padding:10px 6px}
-.live-secs .lvb .n{display:block;font-size:11.5px;font-weight:500;opacity:.7}
+.live-secs .lvb .n{font-size:12px;font-weight:500;opacity:.65;margin-left:4px}
 @media (min-width:700px){.live-secs{grid-template-columns:repeat(6,1fr)}}
 .lv-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);touch-action:pan-y}
 .lv-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.lv-head .lv-no{font:700 14px "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
-.lv-head h2{margin:0;font-size:clamp(19px,4.2vw,28px);letter-spacing:-.01em;line-height:1.3}
-.lv-chords{font:700 clamp(17px,3.6vw,24px) "JetBrains Mono",ui-monospace,monospace;margin:4px 0 0;letter-spacing:-.01em}
+.lv-head .lv-no{font:700 18px var(--f-num);color:var(--muted)}
+.lv-head h2{margin:0;font-size:clamp(17px,3.6vw,24px);letter-spacing:-.01em;line-height:1.3}
+.lv-chords{font:700 clamp(30px,7.5vw,48px) var(--f-num);margin:6px 0 0;line-height:1.05;letter-spacing:.01em}
 .lv-meta{font-size:13px;color:var(--muted)}
 .lv-fb{margin-top:8px}
 .lv-fb svg{display:block;width:100%;height:auto;max-height:50vh}
 .lv-rhythm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:6px}
 .lv-rhythm svg{display:block;width:100%;height:auto}
-.lv-ord{fill:var(--ink);font-size:11px;font-weight:700}
+.lv-ord{fill:var(--ink);font-size:13px;font-weight:700}
+.lv-rhythm .tab-count{font-size:12px}
 .lv-barline{fill:none;stroke:var(--tabline)}
-.lv-tip{font-size:14px;color:var(--muted);margin:8px 0 0}
+.lv-tip{font-size:15.5px;color:var(--muted);margin:8px 0 0}
 .lv-empty{padding:40px 10px;text-align:center;color:var(--muted);font-size:16px}
 .live-nav{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1fr auto auto 1fr;gap:8px;align-items:center;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 .live-nav .lvb{min-height:56px;font-size:18px}
-.live-nav .pos{font:700 16px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);text-align:center;min-width:64px}
+.live-nav .pos{font:700 20px var(--f-num);color:var(--muted);text-align:center;min-width:64px}
 .live-nav .btn{min-height:56px}
 .live-hint{font-size:12.5px;color:var(--muted);margin:0 0 6px;text-align:center}
 @media (max-height:500px) and (orientation:landscape){
   #live{gap:6px}
   .live-secs{grid-template-columns:repeat(6,1fr)}
-  .live-secs .lvb .n,.live-hint{display:none}
+  .live-keys{grid-template-columns:repeat(12,1fr);gap:4px}
+  .live-keys .lvb.key{min-height:34px;font-size:14px;padding:2px 0}
+  .seg .lvb{min-height:34px;padding:3px 10px;font-size:13.5px}
+  .lv-nums{font-size:13px}
+  .live-hint{display:none}
+  .live-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+  .live-keys,.live-menu{grid-column:1 / -1}
+  .live-bar #lvMenuBtn{margin-left:0}
+  .live-secs{gap:4px}
+  .live-secs .lvb{padding:4px 2px;font-size:14px}
+  .live-secs .full,.live-secs .n{display:none}
+  .live-secs .short{display:inline}
+  .lv-head .fav{min-height:28px;font-size:20px;padding:0 4px}
   .lvb{min-height:36px;padding:5px 10px;font-size:14.5px}
   .lvb.key{font-size:16px}
-  .lv-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-areas:"head fb" "chords fb" "rhythm fb";column-gap:14px;align-content:start;padding:8px 12px}
+  .lv-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-areas:"head fb" "chords fb" "nums fb" "rhythm fb";column-gap:14px;align-content:start;padding:8px 12px}
   .lv-head{grid-area:head}
   .lv-head h2{font-size:18px}
-  .lv-chords{grid-area:chords;font-size:17px}
+  .lv-chords{grid-area:chords;font-size:28px}
+  .lv-nums{grid-area:nums;font-size:18px}
   .lv-rhythm{grid-area:rhythm;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
   .lv-fb{grid-area:fb;margin:0;align-self:center}
-  .lv-fb svg{max-height:calc(100vh - 170px)}
+  .lv-fb svg{max-height:calc(100vh - 150px)}
   .lv-meta,.lv-tip{display:none}
   .live-nav{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   .live-nav .lvb,.live-nav .btn{min-height:44px}
@@ -211,52 +276,52 @@ body.live header.top,body.live nav.tabs,body.live .tabpane,body.live footer,body
   body{background:#fff}
 }
 /* svg */
-svg text{font-family:"JetBrains Mono",ui-monospace,monospace}
+svg text{font-family:var(--f-num)}
 .fb-board{fill:var(--board);stroke:var(--board-edge)}
 .fb-shade{fill:var(--shade)}
 .fb-fret{stroke:var(--fret);stroke-width:2}
-.fb-nut{stroke:var(--ink);stroke-width:5}
+.fb-nut{stroke:var(--nut);stroke-width:6}
 .fb-string{stroke:var(--string)}
 .fb-inlay{fill:var(--inlay)}
-.fb-num{fill:var(--muted);font-size:11px;text-anchor:middle}
-.fb-sname{fill:var(--muted);font-size:10.5px;text-anchor:middle}
-.fb-note circle{stroke-width:2}
-.fb-note.root circle{fill:var(--root);stroke:var(--root)}
-.fb-note.root text{fill:var(--root-ink)}
-.fb-note.chord circle{fill:var(--chord);stroke:var(--chord)}
-.fb-note.chord text{fill:var(--chord-ink)}
-.fb-note.scale circle{fill:var(--scale-bg);stroke:var(--scale-ink)}
-.fb-note.scale text{fill:var(--scale-ink)}
-.fb-note.dim{opacity:.22}
-.fb-note text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.fb-note text.small{font-size:9px}
-.fb-note.on circle{stroke:var(--hl);stroke-width:4}
-.fb-conn{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.75}
-.fb-conn-lab{fill:var(--ink);font-size:10px;font-weight:700;text-anchor:middle}
-.fb-arrow{fill:var(--ink)}
+.fb-num{fill:var(--muted);font-size:14px;font-weight:600;text-anchor:middle}
+.fb-sname{fill:var(--muted);font-size:13px;font-weight:600;text-anchor:middle}
+.fb-note circle{stroke:var(--dot-ring);stroke-width:1.5}
+.fb-note.root circle{fill:var(--dot-root)}
+.fb-note.root text{fill:var(--dot-root-ink)}
+.fb-note.chord circle{fill:var(--dot-chord)}
+.fb-note.chord text{fill:var(--dot-chord-ink)}
+.fb-note.scale circle{fill:var(--dot-scale)}
+.fb-note.scale text{fill:var(--dot-scale-ink)}
+.fb-note.dim{opacity:.25}
+.fb-note text{font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.fb-note text.small{font-size:11px}
+.fb-note.on circle{stroke:#ffffff;stroke-width:4}
+.fb-conn{fill:none;stroke:var(--dot-scale);stroke-width:1.8;opacity:.9}
+.fb-conn-lab{fill:var(--dot-scale);font-size:12px;font-weight:700;text-anchor:middle}
+.fb-arrow{fill:var(--dot-scale)}
 .tab-line{stroke:var(--tabline)}
 .tab-bar{stroke:var(--ink);stroke-width:1.5}
-.tab-sname{fill:var(--muted);font-size:11px;text-anchor:middle;dominant-baseline:central}
-.tab-num{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.tab-sname{fill:var(--muted);font-size:13px;text-anchor:middle;dominant-baseline:central}
+.tab-num{fill:var(--ink);font-size:16px;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .tab-num.ct{fill:var(--chord)}
 .tab-num.rt{fill:var(--root)}
 .tab-bg{fill:var(--surface)}
-.tab-count{fill:var(--muted);font-size:11px;text-anchor:middle}
+.tab-count{fill:var(--muted);font-size:13px;text-anchor:middle}
 .tab-count.strong{fill:var(--ink);font-weight:700}
-.tab-chord{fill:var(--ink);font-size:13px;font-weight:700;font-family:"Noto Sans KR",system-ui,sans-serif}
-.tab-tech{fill:var(--muted);font-size:10px;font-weight:700;text-anchor:middle}
+.tab-chord{fill:var(--ink);font-size:15px;font-weight:700}
+.tab-tech{fill:var(--muted);font-size:12px;font-weight:700;text-anchor:middle}
 .tab-arc{fill:none;stroke:var(--muted);stroke-width:1.2}
 .tab-slide{stroke:var(--ink);stroke-width:1.5}
 .tab-dur{fill:var(--dur)}
 .ev.on .tab-dur{fill:var(--dur-on)}
 .ev.on .tab-bg{fill:var(--hl)}
-.ev.on .tab-num{fill:#1f1c17}
+.ev.on .tab-num{fill:var(--dot-root-ink)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>찬양 일렉 릭 사전 <span class="ver">v1.0</span></h1>
+    <h1>찬양 일렉 릭 사전 <span class="ver">v1.2</span></h1>
     <p class="sub">찬양팀 초보 일렉기타를 위한 느린 곡 릭 48개와 실전 참고자료</p>
   </header>
 
@@ -266,17 +331,22 @@ svg text{font-family:"JetBrains Mono",ui-monospace,monospace}
   </div>
 
   <section id="live" hidden aria-label="반주 모드">
-    <div class="live-top">
-      <div class="live-row" id="lvKeys" aria-label="곡의 키"></div>
-      <div class="live-row">
-        <button class="lvb small" id="lvLabel" type="button">원 안: 순서</button>
-        <button class="lvb small" id="lvTheme" type="button">화면: 자동</button>
-        <button class="lvb small" id="lvExit" type="button">연습 모드</button>
-      </div>
+    <div class="live-ctl">
+    <div class="live-bar">
+      <button class="lvb keybtn" id="lvKeyBtn" type="button" aria-expanded="false" aria-controls="lvKeys">키 <b id="lvKeyNow">G</b> <span class="car">▾</span></button>
+      <div class="seg" id="lvPick" aria-label="모아보기"></div>
+      <button class="lvb small" id="lvMenuBtn" type="button" aria-expanded="false" aria-controls="lvMenu" aria-label="설정">설정 ▾</button>
+    </div>
+    <div class="live-keys" id="lvKeys" aria-label="곡의 키"></div>
+    <div class="live-menu" id="lvMenu">
+      <button class="lvb small" id="lvLabel" type="button">표시: 순서</button>
+      <button class="lvb small" id="lvTheme" type="button">화면: 자동</button>
+      <button class="lvb small" id="lvExit" type="button">연습 모드로 나가기</button>
     </div>
     <div class="live-secs" id="lvSecs"></div>
+    </div>
     <div id="lvCard"></div>
-    <p class="live-hint" id="lvHint">좌우로 밀어서 넘기기 · 블루투스 페이지 페달(← →) 사용 가능</p>
+    <p class="live-hint" id="lvHint">좌우로 밀어 넘기기 · 페이지 페달(← →) 사용 가능</p>
     <nav class="live-nav">
       <button class="lvb" id="lvPrev" type="button">◀ 이전</button>
       <span class="pos" id="lvPos"></span>
@@ -314,14 +384,27 @@ svg text{font-family:"JetBrains Mono",ui-monospace,monospace}
       </details>
     </div>
 
+    <details class="panel top12" id="top12box" open>
+      <summary style="cursor:pointer"><h2 style="display:inline">현장에서 진짜 자주 쓰는 12개</h2></summary>
+      <p class="muted" style="font-size:14px">48개를 다 외울 필요는 없습니다. 아래 12개만으로 한 곡의 처음부터 끝까지를 채울 수 있고, 모두 <b>어느 키로든</b> 옮겨집니다. 반주 모드도 처음에는 이 12개만 보여 줍니다. 쉬운 순서로 정렬했습니다.</p>
+      <ol id="top12"></ol>
+      <h3>한 곡 채우기 예시</h3>
+      <div class="songmap" id="songmap"></div>
+      <p class="muted" style="font-size:13px;margin-top:8px">각 구간에서 하나씩만 고르면 됩니다. 처음 몇 주는 <b>벌스는 비우고</b> 인트로·코러스·엔딩만 쳐도 충분합니다.</p>
+    </details>
+
     <div class="controls" id="controls">
-      <div class="crow"><span class="lab">키</span><span id="keyChips"></span></div>
+      <div class="crow"><span class="lab">곡의 키</span><span id="keyChips"></span></div>
+      <div class="crow"><span class="lab">모아보기</span><span id="pickChips"></span></div>
       <div class="crow"><span class="lab">난이도</span><span id="levelChips"></span></div>
-      <div class="crow"><span class="lab">소재</span><span id="familyChips"></span></div>
       <div class="crow"><span class="lab">자리</span><span id="slotChips"></span></div>
-      <div class="crow"><span class="lab">표시</span><span id="labelChips"></span><span id="viewChips"></span></div>
-      <div class="crow"><span class="lab">소리</span><span id="fxChips"></span></div>
       <div class="crow"><span class="lab">검색</span><input class="search" id="q" type="search" placeholder="이름·기술 (예: 스웰, 벤딩)"><span class="count" id="count"></span></div>
+      <details class="morefilters"><summary>보기 설정 · 소재 필터</summary>
+        <div class="crow"><span class="lab">소재</span><span id="familyChips"></span></div>
+        <div class="crow"><span class="lab">원 안 표시</span><span id="labelChips"></span></div>
+        <div class="crow"><span class="lab">설명</span><span id="viewChips"></span></div>
+        <div class="crow"><span class="lab">소리</span><span id="fxChips"></span></div>
+      </details>
     </div>
 
     <main id="list"></main>
@@ -421,7 +504,7 @@ svg text{font-family:"JetBrains Mono",ui-monospace,monospace}
     <p class="lead">Sonicake Matribox 기준 톤 레시피입니다. 모델(초기형 · II · II Pro)에 따라 메뉴 이름과 블록 수가 다르므로, 여기서는 <b>모든 모델에 공통인 블록 순서와 시작값</b>으로 정리했습니다. 숫자는 출발점일 뿐, 예배당과 PA에서 귀로 최종 조정하세요.</p>
     <div class="panel">
       <h2>기본 신호 순서</h2>
-      <p style="font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:2">기타 → 튜너 → <b>컴프</b> → <b>드라이브</b>(선택) → <b>앰프</b> → <b>캐비닛/IR</b> → <b>EQ</b> → 모듈레이션(선택) → <b>딜레이</b> → <b>리버브</b> → 볼륨 → 출력</p>
+      <p style="font-family:var(--f-body);font-size:13.5px;line-height:2">기타 → 튜너 → <b>컴프</b> → <b>드라이브</b>(선택) → <b>앰프</b> → <b>캐비닛/IR</b> → <b>EQ</b> → 모듈레이션(선택) → <b>딜레이</b> → <b>리버브</b> → 볼륨 → 출력</p>
       <ul>
         <li><b>딜레이는 리버브 앞</b>: 반복음에도 잔향이 붙어 자연스럽습니다.</li>
         <li><b>볼륨 스웰</b>: 익스프레션 페달이 있는 모델이면 볼륨에 할당하고 딜레이 <i>앞</i>에 두세요. 볼륨을 내려도 딜레이·리버브 꼬리가 남아야 스웰이 이어집니다. 페달이 없으면 기타 볼륨 노브로 같은 효과를 냅니다.</li>
@@ -537,17 +620,40 @@ svg text{font-family:"JetBrains Mono",ui-monospace,monospace}
 "use strict";
 const DATA = window.LICK_DATA;
 const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const NOTE_F = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const FLATKEYS = new Set(['F','Bb','Eb','Ab','Db']);
+const nm = (pc, flat) => (flat?NOTE_F:NOTE)[((pc%12)+12)%12];
+const NUM = ['1','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 const PC = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const OPEN = {1:64,2:59,3:55,4:50,5:45,6:40};
 const STRNAME = {1:'e',2:'B',3:'G',4:'D',5:'A',6:'E'};
 const DEG = ['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 const LVNAME = {1:'Lv1 공간 만들기',2:'Lv2 멜로디 채우기',3:'Lv3 필인 완성'};
 
-const state = { key:null, label:'deg', view:'full', level:'all', family:'all', slot:'all', fx:true, q:'' };
+const state = { key:null, pick:'all', label:'deg', view:'closed', level:'all', family:'all', slot:'all', fx:true, q:'' };
+const PSTORE='lickdict.practice.v1', FSTORE='lickdict.fav.v1';
+try{ const sv=JSON.parse(localStorage.getItem(PSTORE)||'{}'); ['key','pick','label','view','fx'].forEach(k=>{ if(k in sv) state[k]=sv[k]; }); }catch(e){}
+if(state.key && !DATA.keys.includes(state.key)) state.key=null;
+if(!['open','closed'].includes(state.view)) state.view='closed';
+function savePractice(){ try{ localStorage.setItem(PSTORE, JSON.stringify({key:state.key,pick:state.pick,label:state.label,view:state.view,fx:state.fx})); }catch(e){} }
+const ESS = new Map((DATA.essentials||[]).map((e,i)=>[e.id,{rank:i+1,line:e.line}]));
+let FAV = new Set();
+try{ FAV = new Set(JSON.parse(localStorage.getItem(FSTORE)||'[]')); }catch(e){}
+function saveFav(){ try{ localStorage.setItem(FSTORE, JSON.stringify([...FAV])); }catch(e){} }
+const inPick = (l,pick) => pick==='ess' ? ESS.has(l.id) : pick==='fav' ? FAV.has(l.id) : true;
+const favBtn = id => `<button class="fav" type="button" data-fav="${id}" aria-pressed="${FAV.has(id)}" aria-label="내 릭에 담기">${FAV.has(id)?'★':'☆'}</button>`;
 
 function pcOf(name){ const m=/^([A-G])([#b]?)/.exec(name); let p=PC[m[1]]; if(m[2]==='#')p++; if(m[2]==='b')p--; return (p+12)%12; }
 const isMinor = k => /m$/.test(k);
-function trChord(name, d){ return d ? name.replace(/[A-G][#b]?/g, x=>NOTE[(pcOf(x)+d)%12]) : name; }
+function trChord(name, d, flat){ return d ? name.replace(/[A-G][#b]?/g, x=>nm(pcOf(x)+d, flat)) : name; }
+// 넘버 시스템(1-4-5): 곡의 메이저 키 기준 도수 + 코드 성질
+function numOf(name, keyPc){
+  const [main,bass]=name.split('/');
+  const r=pcOf(main), q=main.replace(/^[A-G][#b]?/,'');
+  let out=NUM[(r-keyPc+12)%12]+q;
+  if(bass) out+='/'+NUM[(pcOf(bass)-keyPc+12)%12];
+  return out;
+}
 function chordPcs(name){
   const [main,bass] = name.split('/');
   const r = pcOf(main); const q = main.replace(/^[A-G][#b]?/,'');
@@ -571,30 +677,30 @@ function pickShift(notes, d){
   const slideFrets = notes.filter(n=>n.tech==='sl'||n.tech==='si').map(n=>n.f);
   notes.forEach(n=>{ if(n.tech==='sl'){ const p=prevSameString(notes,n); if(p) slideFrets.push(p.f); } });
   const mn=Math.min(...fr), mx=Math.max(...fr);
-  const ok = s => mn+s>=0 && mx+s<=20 && slideFrets.every(f=>f+s>=1);
+  const ok = s => mn+s>=0 && mx+s<=21 && slideFrets.every(f=>f+s>=1);
   const opts = [d, d-12].filter(ok);
   opts.sort((a,b)=>((mn+a>=1?0:1)-(mn+b>=1?0:1)) || Math.abs(a)-Math.abs(b));
   return opts.length ? opts[0] : null;
 }
 function transpose(lick, key){
   const root = pcOf(lick.homeKey), minor = isMinor(lick.homeKey);
-  const base = {key:lick.homeKey, shift:0, d:0, moved:false, rootPc:root, minor};
+  const base = {key:lick.homeKey, shift:0, d:0, moved:false, rootPc:root, minor, flat:/b/.test(lick.homeKey.slice(1)), majPc: minor?(root+3)%12:root};
   if(!key || !lick.movable) return base;
   const ref = minor ? (root+3)%12 : root;
   const d = (pcOf(key)-ref+12)%12;
   if(d===0) return base;
   const s = pickShift(lick.notes, d);
   if(s===null) return Object.assign(base,{failed:true});
-  const nr = (root+d)%12;
-  return {key: NOTE[nr]+(minor?'m':''), shift:s, d, moved:true, rootPc:nr, minor};
+  const nr = (root+d)%12, flat = FLATKEYS.has(key);
+  return {key: nm(nr,flat)+(minor?'m':''), shift:s, d, moved:true, rootPc:nr, minor, flat, majPc:(ref+d)%12};
 }
 function build(lick, key=state.key){
   const tr = transpose(lick, key);
   const notes = lick.notes.map(n=>{
     const f = n.f + tr.shift; const midi = OPEN[n.s]+f;
-    return Object.assign({}, n, {f, midi, pc:midi%12, deg:DEG[(midi-tr.rootPc+120)%12], name:NOTE[midi%12]});
+    return Object.assign({}, n, {f, midi, pc:midi%12, deg:DEG[(midi-tr.rootPc+120)%12], name:nm(midi,tr.flat)});
   });
-  const chords = lick.chords.map(c=>({t:c.t, n:trChord(c.n, tr.d)}));
+  const chords = lick.chords.map(c=>{ const n=trChord(c.n, tr.d, tr.flat); return {t:c.t, n, num:numOf(n, tr.majPc)}; });
   const times = [...new Set(notes.map(n=>n.t))].sort((a,b)=>a-b);
   const events = times.map((t,i)=>({t, idx:i, notes:notes.filter(n=>n.t===t)}));
   notes.forEach(n=>{ n.ev = times.indexOf(n.t); });
@@ -609,11 +715,11 @@ function role(deg){ return deg==='R'?'root':(deg==='3'||deg==='5'||deg==='♭3')
 /* ---- 설명 문장 토큰 ---- */
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fmt(str, B){
-  const {d, shift} = B.tr;
+  const {d, shift, flat} = B.tr;
   return esc(str).replace(/\{([nfc]):([^}]+)\}/g,(all,k,v)=>{
     let out;
-    if(k==='n') out = NOTE[(pcOf(v)+d)%12];
-    else if(k==='c') out = trChord(v,d);
+    if(k==='n') out = d ? nm(pcOf(v)+d, flat) : v;
+    else if(k==='c') out = trChord(v,d,flat);
     else { let f=+v+shift; if(f<0) f+=12; if(f>22) f-=12; out = f===0?'0(개방현)':String(f); }
     return B.tr.moved ? `<span class="tk">${out}</span>` : out;
   });
@@ -631,13 +737,15 @@ function fretboardSVG(B, opt={}){
   const first = hasOpen?1:Math.max(1,minF-1);
   const last = Math.max(first+4, maxF+1);
   const cells = last-first+1;
-  const fw=44, gap=20, padL=hasOpen?40:22, top=30, padR=10;
-  const W = padL+cells*fw+padR, H = top+5*gap+30;
+  const arcs = B.notes.some(n=>['h','p','b'].includes(n.tech) && n.s<=2);
+  const fw=opt.fit?38:44, gap=20, padL=hasOpen?40:22, top=arcs?30:18, padR=10;
+  const m = top-4, W = padL+cells*fw+padR, H = top+5*gap+m+26;
   const sy = s=>top+(s-1)*gap;
   const cx = f=> f===0 ? padL-19 : padL+(f-first+0.5)*fw;
-  let o = `<svg viewBox="0 0 ${W} ${H}" ${opt.fluid?'preserveAspectRatio="xMidYMid meet"':`width="${W}" height="${H}"`} role="img" aria-label="지판 다이어그램">`;
+  const size = opt.fluid ? 'preserveAspectRatio="xMidYMid meet"' : opt.fit ? `style="max-width:${W}px;min-width:${Math.round(W*opt.fit)}px"` : `width="${W}" height="${H}"`;
+  let o = `<svg viewBox="0 0 ${W} ${H}" ${size} role="img" aria-label="지판 다이어그램">`;
   o += `<defs><marker id="${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fb-arrow"/></marker></defs>`;
-  o += boardSVG(first,last,padL,top,fw,gap,H,!hasOpen);
+  o += boardSVG(first,last,padL,top,fw,gap,H,!hasOpen,m);
   B.notes.forEach(n=>{
     const y=sy(n.s);
     if(n.tech==='si'){ const x=cx(n.f); o+=`<path class="fb-conn" d="M${x-34},${y+7} L${x-13},${y+7}" marker-end="url(#${uid})"/>`; return; }
@@ -656,16 +764,17 @@ function fretboardSVG(B, opt={}){
   B.notes.forEach(n=>{ const k=n.s+'-'+n.f; if(!pos.has(k)) pos.set(k,{n,evs:[]}); const e=pos.get(k).evs; if(!e.includes(n.ev)) e.push(n.ev); });
   for(const {n,evs} of pos.values()){
     const x=cx(n.f), y=sy(n.s);
-    const lab = labelMode==='deg'?n.deg: labelMode==='note'?n.name: (evs.length>3?evs.slice(0,2).map(e=>e+1).join('·')+'…':evs.map(e=>e+1).join('·'));
+    const ev1 = evs.map(e=>e+1), run = ev1.length>2 && ev1.every((e,i)=>i===0||e===ev1[i-1]+1);
+    const lab = labelMode==='deg'?n.deg: labelMode==='note'?n.name: run?`${ev1[0]}-${ev1[ev1.length-1]}`: ev1.length>2?ev1[0]+'…': ev1.join('·');
     o+=`<g class="fb-note ${role(n.deg)}" data-evs="${evs.join(' ')}"><circle cx="${x}" cy="${y}" r="10.5"/><text class="${lab.length>2?'small':''}" x="${x}" y="${y+0.5}">${lab}</text></g>`;
     const bn = B.notes.find(m=>m.s===n.s&&m.f===n.f&&m.tech==='b');
     if(bn) o+=`<path class="fb-conn" d="M${x+13},${y-2} Q${x+20},${y-8} ${x+20},${y-20}" marker-end="url(#${uid})"/><text class="fb-conn-lab" x="${x+21}" y="${y-24}">${bn.bend===1?'½':'full'}</text>`;
   }
   return o+'</svg>';
 }
-function boardSVG(first,last,padL,top,fw,gap,H,names){
+function boardSVG(first,last,padL,top,fw,gap,H,names,m=8){
   const cells=last-first+1; let o='';
-  o += `<rect class="fb-board" x="${padL}" y="${top-6}" width="${cells*fw}" height="${5*gap+12}" rx="3"/>`;
+  o += `<rect class="fb-board" x="${padL}" y="${top-m}" width="${cells*fw}" height="${5*gap+2*m}" rx="4"/>`;
   for(let f=first;f<=last;f++){
     const x=padL+(f-first+0.5)*fw;
     if([3,5,7,9,15,17,19,21].includes(f)) o+=`<circle class="fb-inlay" cx="${x}" cy="${top+2.5*gap}" r="5"/>`;
@@ -674,7 +783,7 @@ function boardSVG(first,last,padL,top,fw,gap,H,names){
   }
   for(let k=0;k<=cells;k++){
     const x=padL+k*fw;
-    o += (k===0 && first===1) ? `<line class="fb-nut" x1="${x}" y1="${top-6}" x2="${x}" y2="${top+5*gap+6}"/>` : `<line class="fb-fret" x1="${x}" y1="${top-6}" x2="${x}" y2="${top+5*gap+6}"/>`;
+    o += (k===0 && first===1) ? `<line class="fb-nut" x1="${x}" y1="${top-m}" x2="${x}" y2="${top+5*gap+m}"/>` : `<line class="fb-fret" x1="${x}" y1="${top-m}" x2="${x}" y2="${top+5*gap+m}"/>`;
   }
   for(let s=1;s<=6;s++){
     const y=top+(s-1)*gap;
@@ -685,11 +794,11 @@ function boardSVG(first,last,padL,top,fw,gap,H,names){
 }
 
 /* ---------- TAB ---------- */
-function tabSVG(B){
+function tabSVG(B, fit){
   const colW=B.fine?44:30, padL=26, padR=14, chordY=16, countY=34, tabTop=62, g=15;
   const W = padL+B.total*colW+padR, sy=s=>tabTop+(s-1)*g, durY=sy(6)+20, H=durY+14;
   const X = t=>padL+t*colW+colW/2*(B.fine?0.5:1);
-  let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="TAB 악보">`;
+  let o=`<svg viewBox="0 0 ${W} ${H}" ${fit?`style="max-width:${W}px;min-width:${Math.round(W*fit)}px"`:`width="${W}" height="${H}"`} role="img" aria-label="TAB 악보">`;
   B.chords.forEach(c=>{ o+=`<text class="tab-chord" x="${padL+c.t*colW+4}" y="${chordY}">${c.n}</text>`; });
   const lab = B.lick.meter==='6/8'?['1','2','3','4','5','6']:['1','&','2','&','3','&','4','&'];
   for(let t=0;t<B.total;t++){
@@ -827,18 +936,20 @@ function chips(el, items, key, after){
   el.innerHTML = items.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${String(state[key]??'home')===String(v)}">${l}</button>`).join(' ');
   el.onclick = e=>{ const b=e.target.closest('.chip'); if(!b) return;
     let v=b.dataset.v; if(key==='key') v = v==='home'?null:v; if(key==='fx') v = v==='true';
-    state[key]=v; stopAll(); renderControls(); (after||renderList)(); };
+    state[key]=v; stopAll(); savePractice(); renderControls(); (after||renderList)(); };
 }
 function renderControls(){
-  chips(document.getElementById('keyChips'), [['home','원래 키'],...DATA.keys.map(k=>[k,k])], 'key');
+  chips(document.getElementById('keyChips'), [['home','원래 키'],...DATA.keys.map(k=>[k,k.replace('b','♭')])], 'key');
+  chips(document.getElementById('pickChips'), [['all','전체 48'],['ess','★ 필수 12'],['fav',`☆ 내 릭 ${FAV.size}`]], 'pick');
   chips(document.getElementById('levelChips'), [['all','전체'],['1','Lv1 공간 만들기'],['2','Lv2 멜로디 채우기'],['3','Lv3 필인 완성']], 'level');
   chips(document.getElementById('familyChips'), [['all','전체'],...Object.entries(DATA.families).map(([k,v])=>[k,v.name])], 'family');
   chips(document.getElementById('slotChips'), [['all','전체'],...DATA.slots.map(s=>[s,s])], 'slot');
-  chips(document.getElementById('labelChips'), [['deg','도수'],['note','음이름'],['order','순서']], 'label');
-  chips(document.getElementById('viewChips'), [['full','자세히'],['compact','간단히']], 'view');
+  chips(document.getElementById('labelChips'), [['deg','도수'],['note','음이름'],['order','연주 순서']], 'label');
+  chips(document.getElementById('viewChips'), [['closed','접어 두기'],['open','모두 펼치기']], 'view');
   chips(document.getElementById('fxChips'), [['true','딜레이+리버브'],['false','드라이']], 'fx');
 }
 function matches(l){
+  if(!inPick(l,state.pick)) return false;
   if(state.level!=='all' && String(l.level)!==state.level) return false;
   if(state.family!=='all' && l.family!==state.family) return false;
   if(state.slot!=='all' && !l.slots.includes(state.slot)) return false;
@@ -849,44 +960,46 @@ function cardHTML(l){
   const B=build(l);
   let keyTag;
   if(!l.movable) keyTag=`<span class="tag fixed">고정 키 · ${l.homeKey}</span>`;
-  else if(B.tr.minor){ const rel=NOTE[(B.tr.rootPc+3)%12]; keyTag=`<span class="tag key">${B.tr.key} (${rel} 키의 vi)</span>`; }
+  else if(B.tr.minor){ const rel=nm(B.tr.rootPc+3,B.tr.flat); keyTag=`<span class="tag key">${B.tr.key} (${rel} 키의 vi)</span>`; }
   else keyTag=`<span class="tag key">${B.tr.key} 키${B.tr.moved?'':' (원래 키)'}</span>`;
   let note='';
   if(!l.movable && state.key) note=`<div class="note-fixed">${esc(l.fixedReason)} 그래서 ${state.key} 키를 선택해도 ${l.homeKey} 키로 표시합니다.</div>`;
   else if(B.tr.failed) note=`<div class="note-fixed">이 릭은 ${state.key} 키로 옮기면 지판 범위를 벗어나 원래 키로 표시합니다.</div>`;
   else if(B.tr.moved && B.notes.some(n=>n.f===0)) note=`<div class="note-fixed">이 키에서는 일부 음이 개방현(0프렛)이 됩니다. 손 모양이 원래와 조금 다르니 그림을 확인하세요.</div>`;
-  const prog = B.chords.map(c=>c.n).join(' → ');
+  const prog = B.chords.map(c=>c.n).join(' → '), nums = B.chords.map(c=>c.num).join(' → ');
+  const ess = ESS.get(l.id);
   const meterNote = l.meter==='6/8'?' (점4분음표 기준)':'';
   return `<article class="card" id="lick-${l.id}" data-id="${l.id}">
-    <div class="card-head"><span class="no">${l.id}</span><h3>${esc(l.name)}</h3></div>
-    <div class="tags"><span class="tag lv${l.level}">${LVNAME[l.level]}</span><span class="tag">${DATA.families[l.family].name}</span>${l.slots.map(s=>`<span class="tag">${s}</span>`).join('')}${keyTag}</div>
-    <div class="meta"><b>코드</b> ${prog} · <b>박자</b> ${l.meter} · <b>기준 템포</b> ${l.bpm} BPM${meterNote} · <b>기술</b> ${l.techs.join(', ')}</div>
+    <div class="card-head"><span class="no">${l.id}</span><h3>${esc(l.name)}</h3>${favBtn(l.id)}</div>
+    <div class="tags">${ess?`<span class="tag ess">★ 필수 ${ess.rank}</span>`:''}<span class="tag lv${l.level}">${LVNAME[l.level]}</span><span class="tag">${DATA.families[l.family].name}</span>${l.slots.map(s=>`<span class="tag">${s}</span>`).join('')}${keyTag}</div>
+    <div class="meta"><b>코드</b> ${prog} <span class="nums">(${nums})</span> · <b>박자</b> ${l.meter} · <b>기준 템포</b> ${l.bpm} BPM${meterNote} · <b>기술</b> ${l.techs.join(', ')}</div>
+    ${ess?`<div class="ess-line"><b>자주 쓰는 이유</b> · ${esc(ess.line)}</div>`:''}
     ${note}
     <div class="viz">
       <div class="cap">지판 (위 = 1번줄)</div>
-      <div class="scroll">${fretboardSVG(B)}</div>
+      <div class="scroll fit">${fretboardSVG(B,{fit:0.85})}</div>
       <div class="cap">TAB · 박 · 음 길이</div>
-      <div class="scroll">${tabSVG(B)}</div>
+      <div class="scroll fit">${tabSVG(B,0.8)}</div>
     </div>
     <div class="player">
       <button class="btn play" type="button">▶ 재생</button>
       <label>템포 <input type="range" min="40" max="96" value="${l.bpm}"><span class="bpm">${l.bpm} BPM</span></label>
       <span style="font-size:12.5px;color:var(--muted)">1마디 카운트 후 시작</span>
     </div>
-    <div class="text">
+    <details class="more"${state.view==='open'?' open':''}><summary>왜 어울리나 · 연주법 · 자주 하는 실수 · 변형</summary><div class="text">
       <section class="why full"><h4>왜 어울리나</h4><p>${fmt(l.why,B)}</p></section>
       <section><h4>이렇게 연주</h4><ul>${l.how.map(x=>`<li>${fmt(x,B)}</li>`).join('')}</ul></section>
       <section><h4>자주 하는 실수</h4><ul>${l.mistakes.map(x=>`<li>${fmt(x,B)}</li>`).join('')}</ul></section>
       <section class="full"><h4>변형 아이디어</h4><ul>${l.vars.map(x=>`<li>${fmt(x,B)}</li>`).join('')}</ul></section>
-    </div>
+    </div></details>
   </article>`;
 }
 function renderList(){
   const list=document.getElementById('list');
-  list.classList.toggle('compact', state.view==='compact');
-  const ls = DATA.licks.filter(matches);
+  let ls = DATA.licks.filter(matches);
+  if(state.pick==='ess') ls = ls.sort((a,b)=>ESS.get(a.id).rank-ESS.get(b.id).rank);
   document.getElementById('count').textContent = `${ls.length}개 / 전체 ${DATA.licks.length}개`;
-  if(!ls.length){ list.innerHTML='<div class="empty">조건에 맞는 릭이 없습니다.</div>'; return; }
+  if(!ls.length){ list.innerHTML = state.pick==='fav' && !FAV.size ? '<div class="empty">아직 담은 릭이 없습니다.<br>카드 오른쪽 위 ☆을 누르면 \'내 릭\'에 담기고, 반주 모드에서도 따로 모아 볼 수 있습니다.</div>' : '<div class="empty">조건에 맞는 릭이 없습니다.</div>'; return; }
   list.innerHTML = ls.map(cardHTML).join('');
   list.querySelectorAll('.card').forEach(card=>{
     const l=DATA.licks.find(x=>x.id===card.dataset.id);
@@ -907,11 +1020,32 @@ document.getElementById('tabs').onclick = e=>{ const b=e.target.closest('button'
 document.addEventListener('click', e=>{
   const b=e.target.closest('.lick-link'); if(!b) return;
   const id=b.dataset.id;
-  state.level='all'; state.family='all'; state.slot='all'; state.q=''; document.getElementById('q').value='';
+  state.level='all'; state.family='all'; state.slot='all'; state.pick='all'; state.q=''; document.getElementById('q').value='';
   renderControls(); renderList(); showTab('licks');
   const el=document.getElementById('lick-'+id);
   if(el){ history.replaceState(null,'','#lick-'+id); el.scrollIntoView({behavior:'smooth',block:'start'}); el.style.outline='3px solid var(--hl)'; setTimeout(()=>{el.style.outline='';},1800); }
 });
+
+/* ---------- 내 릭(즐겨찾기) ---------- */
+document.addEventListener('click', e=>{
+  const b=e.target.closest('.fav'); if(!b) return;
+  const id=b.dataset.fav; if(FAV.has(id)) FAV.delete(id); else FAV.add(id); saveFav();
+  document.querySelectorAll(`.fav[data-fav="${id}"]`).forEach(x=>{ x.setAttribute('aria-pressed',String(FAV.has(id))); x.textContent=FAV.has(id)?'★':'☆'; });
+  renderControls();
+  if(LV.on) renderLive();
+  else if(state.pick==='fav'){ const y=window.scrollY; renderList(); window.scrollTo(0,y); }
+});
+
+/* ---------- 필수 12 ---------- */
+function renderTop12(){
+  const short = {'벌스 오블리가토':'벌스','코러스 필인':'코러스'};
+  document.getElementById('top12').innerHTML = (DATA.essentials||[]).map((e,i)=>{
+    const l=DATA.licks.find(x=>x.id===e.id);
+    return `<li><div class="t"><span class="rk">${i+1}</span><button class="lick-link" data-id="${l.id}">${l.id}</button><span class="nm">${esc(l.name)}</span><span class="tag lv${l.level}">Lv${l.level}</span></div><div class="sl">${l.slots.map(x=>short[x]||x).join(' · ')}</div><p class="ln">${esc(e.line)}</p></li>`;
+  }).join('');
+  const map=[['인트로',['L24','L31']],['벌스',['L05','L11']],['프리코러스',['L12']],['코러스',['L07','L22']],['턴어라운드',['L03','L34']],['엔딩',['L09','L01']]];
+  document.getElementById('songmap').innerHTML = map.map(([n,ids])=>`<span class="step"><b>${n}</b>${ids.map(id=>`<button class="lick-link" data-id="${id}">${id}</button>`).join('')}</span>`).join('<span class="ar">→</span>');
+}
 
 /* ---------- 스케일 지도 ---------- */
 const SM = { key:'G', scale:'mpent', box:'all' };
@@ -923,11 +1057,11 @@ const SCALES = {
 };
 function renderScaleMap(){
   const mk=(el,items,key)=>{ el.innerHTML=items.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${SM[key]===v}">${l}</button>`).join(' '); el.onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; SM[key]=b.dataset.v; renderScaleMap(); }; };
-  mk(document.getElementById('smKey'), DATA.keys.map(k=>[k,k]), 'key');
+  mk(document.getElementById('smKey'), DATA.keys.map(k=>[k,k.replace('b','♭')]), 'key');
   mk(document.getElementById('smScale'), Object.entries(SCALES).map(([k,v])=>[k,v.name]), 'scale');
   mk(document.getElementById('smBox'), [['all','지판 전체'],['1','박스 1'],['2','박스 2'],['3','박스 3'],['4','박스 4'],['5','박스 5']], 'box');
   const sc = SCALES[SM.scale];
-  const keyPc = pcOf(SM.key);
+  const keyPc = pcOf(SM.key), flat = FLATKEYS.has(SM.key);
   const rootPc = sc.minor ? (keyPc+9)%12 : keyPc;
   const set = new Set(sc.iv.map(i=>(rootPc+i)%12));
   // 박스 범위: 나란한조 단조 루트의 6번줄 위치 기준
@@ -935,9 +1069,9 @@ function renderScaleMap(){
   const ranges = [[m,m+3],[m+2,m+5],[m+4,m+8],[m+7,m+10],[m+9,m+12]];
   let win=null;
   if(SM.box!=='all'){ let [a,b]=ranges[+SM.box-1]; if(a>12){a-=12;b-=12;} win=[a,b]; }
-  const first=1,last=15, fw=44, gap=20, padL=40, top=16, padR=10, H=top+5*gap+30, W=padL+(last-first+1)*fw+padR;
+  const first=1,last=15, fw=44, gap=20, padL=40, top=18, padR=10, H=top+5*gap+40, W=padL+(last-first+1)*fw+padR;
   let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="스케일 지도">`;
-  o+=boardSVG(first,last,padL,top,fw,gap,H,false);
+  o+=boardSVG(first,last,padL,top,fw,gap,H,false,12);
   if(win){ const x1 = win[0]===0?padL-30:padL+(Math.max(win[0],1)-first)*fw; const x2=padL+(Math.min(win[1],last)-first+1)*fw; o+=`<rect class="fb-shade" x="${x1}" y="${top-10}" width="${x2-x1}" height="${5*gap+20}" rx="6"/>`; }
   for(let s=1;s<=6;s++){
     for(let f=0;f<=last;f++){
@@ -945,13 +1079,13 @@ function renderScaleMap(){
       const deg=DEG[(midi-rootPc+120)%12];
       const x= f===0?padL-19:padL+(f-first+0.5)*fw, y=top+(s-1)*gap;
       const dim = win && (f<win[0]||f>win[1]);
-      const lab = state.label==='note'?NOTE[midi%12]:deg;
+      const lab = state.label==='note'?nm(midi,flat):deg;
       o+=`<g class="fb-note ${role(deg)}${dim?' dim':''}"><circle cx="${x}" cy="${y}" r="10.5"/><text class="${lab.length>2?'small':''}" x="${x}" y="${y+0.5}">${lab}</text></g>`;
     }
   }
   o+='</svg>';
   document.getElementById('smNeck').innerHTML=o;
-  const rel = NOTE[(keyPc+9)%12]+'m';
+  const rel = nm(keyPc+9,flat)+'m';
   document.getElementById('smNote').innerHTML = sc.minor
     ? `${SM.key} 키의 나란한조 <b>${rel}</b> 마이너 펜타토닉입니다. 도수는 ${rel}의 루트 기준입니다. 음은 ${SM.key} 메이저 펜타와 같고 '집'만 다릅니다.`
     : `${SM.key} 키 ${sc.name}. 도수는 ${SM.key} 기준입니다. 박스를 고르면 그 자리만 밝게 표시됩니다(박스 번호는 ${rel} 마이너 펜타 관례를 따릅니다).`;
@@ -971,15 +1105,19 @@ document.getElementById('bpmIn').addEventListener('input', calc);
 const SECS = [['인트로','인트로'],['벌스','벌스 오블리가토'],['프리코러스','프리코러스'],['코러스','코러스 필인'],['턴어라운드','턴어라운드'],['엔딩','엔딩']];
 const LABELS = [['order','순서'],['deg','도수'],['note','음이름']];
 const THEMES = [['auto','자동'],['dark','어둡게'],['light','밝게']];
-const LV = { key:'G', sec:'인트로', idx:0, label:'order', theme:'auto', on:false };
+const SHORT = {'프리코러스':'프리','턴어라운드':'턴'};
+const PICKS = [['ess','★ 필수'],['fav','☆ 내 릭'],['all','전체']];
+const LV = { key:'G', sec:'인트로', idx:0, label:'order', theme:'dark', on:false, pick:'ess' };
 const STORE='lickdict.live.v1';
 try{ Object.assign(LV, JSON.parse(localStorage.getItem(STORE)||'{}')); }catch(e){}
+if(!DATA.keys.includes(LV.key)) LV.key='G';
+if(!PICKS.some(x=>x[0]===LV.pick)) LV.pick='ess';
 function saveLV(){ try{ localStorage.setItem(STORE, JSON.stringify(LV)); }catch(e){} }
 function applyTheme(){ if(LV.theme==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', LV.theme); }
-function liveList(){
-  const slot = (SECS.find(x=>x[0]===LV.sec)||SECS[0])[1];
-  return DATA.licks.filter(l=>l.slots.includes(slot) && (l.movable || l.homeKey===LV.key))
-    .sort((a,b)=>a.level-b.level || a.id.localeCompare(b.id));
+function liveList(sec=LV.sec, pick=LV.pick){
+  const slot = (SECS.find(x=>x[0]===sec)||SECS[0])[1];
+  return DATA.licks.filter(l=>l.slots.includes(slot) && (l.movable || l.homeKey===LV.key) && inPick(l,pick))
+    .sort((a,b)=> pick==='ess' ? ESS.get(a.id).rank-ESS.get(b.id).rank : (a.level-b.level || a.id.localeCompare(b.id)));
 }
 function rhythmSVG(B){
   const cw=24, H=58, bars=B.total/B.barLen, lab=B.lick.meter==='6/8'?['1','2','3','4','5','6']:['1','&','2','&','3','&','4','&'];
@@ -1006,27 +1144,35 @@ function rhythmSVG(B){
 }
 function renderLive(){
   const keyEl=document.getElementById('lvKeys');
-  keyEl.innerHTML = '<span class="lv-meta" style="margin-right:2px">키</span>'+DATA.keys.map(k=>`<button class="lvb key" type="button" data-k="${k}" aria-pressed="${LV.key===k}">${k}</button>`).join('');
+  document.getElementById('lvKeyNow').textContent = LV.key.replace('b','♭');
+  keyEl.innerHTML = DATA.keys.map(k=>`<button class="lvb key" type="button" data-k="${k}" aria-pressed="${LV.key===k}">${k.replace('b','♭')}</button>`).join('');
+  document.getElementById('lvPick').innerHTML = PICKS.map(([v,n])=>`<button class="lvb" type="button" data-pick="${v}" aria-pressed="${LV.pick===v}">${n}${v==='fav'?` ${FAV.size}`:''}</button>`).join('');
   const list = liveList();
-  document.getElementById('lvSecs').innerHTML = SECS.map(([name,slot])=>{
-    const n = DATA.licks.filter(l=>l.slots.includes(slot)&&(l.movable||l.homeKey===LV.key)).length;
-    return `<button class="lvb" type="button" data-sec="${name}" aria-pressed="${LV.sec===name}">${name}<span class="n">${n}개</span></button>`;
+  document.getElementById('lvSecs').innerHTML = SECS.map(([name])=>{
+    const n = liveList(name).length;
+    return `<button class="lvb" type="button" data-sec="${name}" aria-pressed="${LV.sec===name}"><span class="full">${name}</span><span class="short">${SHORT[name]||name}</span><span class="n">${n}개</span></button>`;
   }).join('');
-  document.getElementById('lvLabel').textContent = '원 안: '+LABELS.find(x=>x[0]===LV.label)[1];
+  document.getElementById('lvLabel').textContent = '표시: '+LABELS.find(x=>x[0]===LV.label)[1];
   document.getElementById('lvTheme').textContent = '화면: '+THEMES.find(x=>x[0]===LV.theme)[1];
   const card=document.getElementById('lvCard');
-  if(!list.length){ card.innerHTML='<div class="lv-card lv-empty">이 키에서 쓸 수 있는 릭이 없습니다.</div>'; document.getElementById('lvPos').textContent='0 / 0'; return; }
+  if(!list.length){
+    const msg = LV.pick==='fav' ? (FAV.size ? `내 릭 중에 '${LV.sec}'에 쓰는 릭이 없습니다.<br>위에서 <b>★ 필수</b>나 <b>전체</b>를 눌러 보세요.` : `아직 담은 릭이 없습니다.<br>릭 이름 옆 ☆을 누르면 여기에 모입니다.<br>위에서 <b>★ 필수</b>나 <b>전체</b>를 눌러 고르세요.`)
+      : LV.pick==='ess' ? `'${LV.sec}'에는 필수 릭이 없습니다. <b>전체</b>를 눌러 보세요.` : '이 키에서 쓸 수 있는 릭이 없습니다.';
+    card.innerHTML=`<div class="lv-card lv-empty">${msg}</div>`; document.getElementById('lvPos').textContent='0 / 0'; saveLV(); return;
+  }
   if(LV.idx>=list.length) LV.idx=0;
   if(LV.idx<0) LV.idx=list.length-1;
   const l=list[LV.idx], B=build(l, LV.key);
   const keyName = B.tr.minor ? `${B.tr.key} (${LV.key} 키의 vi)` : (l.movable? `${LV.key} 키` : `${l.homeKey} 키 · 개방현`);
+  const ess = ESS.get(l.id);
   card.innerHTML = `<div class="lv-card" id="lvInner">
-    <div class="lv-head"><span class="lv-no">${l.id}</span><h2>${esc(l.name)}</h2><span class="tag lv${l.level}">${LVNAME[l.level]}</span></div>
+    <div class="lv-head"><span class="lv-no">${l.id}</span><h2>${esc(l.name)}</h2>${ess?`<span class="tag ess">★ ${ess.rank}</span>`:''}<span class="tag lv${l.level}">Lv${l.level}</span>${favBtn(l.id)}</div>
     <div class="lv-chords">${B.chords.map(c=>c.n).join(' → ')}</div>
-    <div class="lv-meta">${keyName} · ${l.meter} · ${l.bpm} BPM · ${l.techs.join(', ')}</div>
+    <div class="lv-nums">${B.chords.map(c=>c.num).join(' → ')}</div>
+    <div class="lv-meta">${keyName} · ${l.meter} · ${l.techs.join(', ')}</div>
     <div class="lv-fb">${fretboardSVG(B,{fluid:true,label:LV.label})}</div>
     <div class="lv-rhythm">${rhythmSVG(B)}</div>
-    <p class="lv-tip">${fmt(l.how[0],B)}</p>
+    <p class="lv-tip">${ess?esc(ess.line):fmt(l.how[0],B)}</p>
   </div>`;
   document.getElementById('lvPos').textContent = `${LV.idx+1} / ${list.length}`;
   saveLV();
@@ -1035,11 +1181,11 @@ function liveStep(dir){ stopAll(); LV.idx+=dir; renderLive(); }
 let wakeLock=null;
 async function keepAwake(){
   const hint=document.getElementById('lvHint');
-  try{ if('wakeLock' in navigator){ wakeLock=await navigator.wakeLock.request('screen'); hint.textContent='화면 꺼짐 방지 켜짐 · 좌우로 밀어서 넘기기 · 페이지 페달(← →) 사용 가능'; return; } }catch(e){}
-  hint.textContent='이 기기에서는 화면 꺼짐 방지가 안 됩니다. 기기 설정에서 자동 잠금을 길게 해 주세요 · 좌우로 밀어서 넘기기';
+  try{ if('wakeLock' in navigator){ wakeLock=await navigator.wakeLock.request('screen'); hint.textContent='화면 꺼짐 방지 켜짐 · 좌우로 밀어 넘기기 · 페이지 페달(← →)'; return; } }catch(e){}
+  hint.textContent='화면 꺼짐 방지 미지원 → 기기 자동 잠금을 늘려 주세요 · 좌우로 밀어 넘기기';
 }
 function enterLive(){
-  stopAll(); LV.on=true; saveLV();
+  stopAll(); if(state.key) LV.key=state.key; LV.on=true; saveLV();
   document.body.classList.add('live'); document.getElementById('live').hidden=false;
   applyTheme(); renderLive(); keepAwake(); window.scrollTo(0,0);
   history.replaceState(null,'','#live');
@@ -1047,12 +1193,22 @@ function enterLive(){
 function exitLive(){
   stopAll(); LV.on=false; saveLV();
   document.body.classList.remove('live'); document.getElementById('live').hidden=true;
+  document.documentElement.removeAttribute('data-theme');
   try{ if(wakeLock) wakeLock.release(); }catch(e){} wakeLock=null;
+  if(state.key!==LV.key){ state.key=LV.key; savePractice(); renderControls(); renderList(); }
   history.replaceState(null,'','#');
 }
 document.getElementById('openLive').onclick=enterLive;
 document.getElementById('lvExit').onclick=exitLive;
-document.getElementById('lvKeys').onclick=e=>{ const b=e.target.closest('[data-k]'); if(!b) return; stopAll(); LV.key=b.dataset.k; LV.idx=0; renderLive(); };
+function toggleBox(btnId, boxId, force){
+  const box=document.getElementById(boxId), btn=document.getElementById(btnId);
+  const show = force===undefined ? !box.classList.contains('show') : force;
+  box.classList.toggle('show', show); btn.setAttribute('aria-expanded', String(show));
+}
+document.getElementById('lvKeyBtn').onclick=()=>toggleBox('lvKeyBtn','lvKeys');
+document.getElementById('lvMenuBtn').onclick=()=>toggleBox('lvMenuBtn','lvMenu');
+document.getElementById('lvKeys').onclick=e=>{ const b=e.target.closest('[data-k]'); if(!b) return; stopAll(); LV.key=b.dataset.k; LV.idx=0; toggleBox('lvKeyBtn','lvKeys',false); renderLive(); };
+document.getElementById('lvPick').onclick=e=>{ const b=e.target.closest('[data-pick]'); if(!b) return; stopAll(); LV.pick=b.dataset.pick; LV.idx=0; renderLive(); };
 document.getElementById('lvSecs').onclick=e=>{ const b=e.target.closest('[data-sec]'); if(!b) return; stopAll(); LV.sec=b.dataset.sec; LV.idx=0; renderLive(); };
 document.getElementById('lvLabel').onclick=()=>{ const i=LABELS.findIndex(x=>x[0]===LV.label); LV.label=LABELS[(i+1)%LABELS.length][0]; renderLive(); };
 document.getElementById('lvTheme').onclick=()=>{ const i=THEMES.findIndex(x=>x[0]===LV.theme); LV.theme=THEMES[(i+1)%THEMES.length][0]; applyTheme(); renderLive(); };
@@ -1069,12 +1225,12 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{ if(LV.on && document.visibilityState==='visible') keepAwake(); });
 
-renderControls(); renderList(); renderScaleMap(); calc();
+renderControls(); renderList(); renderTop12(); renderScaleMap(); calc();
 const h=location.hash.slice(1);
 if(h==='live' || (LV.on && !h)) enterLive();
 if(h.startsWith('lick-')){ const el=document.getElementById(h); if(el) setTimeout(()=>el.scrollIntoView({block:'start'}),50); }
 else if(['scales','tech','tone','road','gloss'].includes(h)) showTab(h);
-window.__LICKS__ = {DATA, build, transpose, chordPcs, fmt, LV, liveList};
+window.__LICKS__ = {DATA, build, transpose, chordPcs, fmt, LV, liveList, state, FAV, numOf};
 })();
 </script>
 </body>
