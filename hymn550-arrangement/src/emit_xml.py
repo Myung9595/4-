@@ -29,6 +29,10 @@ def make_note(ev):
             n.expressions.append(expressions.Fermata())
         elif mk == '->':
             n.articulations.append(articulations.Accent())
+        elif mk == '-.':
+            n.articulations.append(articulations.Staccato())
+        elif mk == '--':
+            n.articulations.append(articulations.Tenuto())
     return n
 
 

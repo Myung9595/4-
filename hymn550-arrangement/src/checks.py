@@ -200,16 +200,25 @@ def run(st, track, nmeas):
         tlv = [timeline(v) for v in st[k].voices]
         ts = sorted({s for tl in tlv for s, e, ev in tl})
         for t in ts:
-            ps = []
+            struck, held = [], []
             for tl in tlv:
                 ev, s = sounding(tl, t)
                 if ev:
-                    ps += [p.midi for p in ev.pitches]
-            if ps and max(ps) - min(ps) > 14:
-                issues.append(f'{NAMES[k]} {mpos(t)}: 손 뻗기 {max(ps) - min(ps)}반음 (>9도)')
-            if len(set(ps)) > 5:
-                issues.append(f'{NAMES[k]} {mpos(t)}: 동시 {len(ps)}음')
-    rep.append(('7. 피아노 연주 가능성', issues, '한 손 동시 음 ≤ 5, 손 뻗기 ≤ 9도(14반음)'))
+                    (struck if s == t else held).extend(p.midi for p in ev.pitches)
+            if struck and max(struck) - min(struck) > 16:
+                issues.append(f'{NAMES[k]} {mpos(t)}: 동시 타건 폭 {max(struck) - min(struck)}반음 (>10도)')
+            if len(set(struck + held)) > 5:
+                issues.append(f'{NAMES[k]} {mpos(t)}: 동시 {len(set(struck + held))}음')
+            # a held note in the other voice must be within an octave+ of the new note, unless it is the
+            # bass (lowest) note of the LH or the top of the RH — those are sustained by the pedal (con Ped.)
+            if struck and held:
+                for h in held:
+                    lo_ok = (k == 'pl' and h < min(struck)) or (k == 'pr' and h > max(struck))
+                    if not lo_ok and (max(struck + [h]) - min(struck + [h]) > 16):
+                        issues.append(f'{NAMES[k]} {mpos(t)}: 지속음+타건 폭 {max(struck + [h]) - min(struck + [h])}반음')
+    rep.append(('7. 피아노 연주 가능성', issues,
+                '한 손 동시 타건 폭 ≤ 10도(16반음, 대학원 수준 반주자 기준), 동시 울림 ≤ 5음, 손으로 잡는 지속음 포함 폭 검사 '
+                '(LH 최저 베이스·RH 최고음 지속은 페달 처리로 허용)'))
 
     # 8 ---------------------------------------------------------------- organ playability
     issues = []
@@ -258,6 +267,37 @@ def run(st, track, nmeas):
                     if m >= 62 and p.alter < 0:
                         issues.append(f'{NAMES[k]} m{m}: A조 구간에 내림표 {p.name()}')
     rep.append(('9. 마디 박 수·조성/전조', issues, f'전 성부 {nmeas}마디 × 3박, 마디선 걸침, 조표 구간별 임시표 철자'))
+
+    # 10 --------------------------------------------------------------- piano outer voices
+    issues = []
+    def outer(k, fn):
+        tlv = [timeline(v) for v in st[k].voices]
+        ts = sorted({s for tl in tlv for s, e, ev in tl})
+        res = {}
+        for t in ts:
+            ps = []
+            for tl in tlv:
+                ev, s = sounding(tl, t)
+                if ev:
+                    ps += [p.midi for p in ev.pitches]
+            if ps:
+                res[t] = fn(ps)
+        return res
+    top_r, bot_l = outer('pr', max), outer('pl', min)
+    def at(d, t):
+        ks = [x for x in d if x <= t]
+        return d[max(ks)] if ks else None
+    ts = sorted(set(top_r) | set(bot_l))
+    for i in range(len(ts) - 1):
+        t1, t2 = ts[i], ts[i + 1]
+        a1, b1, a2, b2 = at(top_r, t1), at(bot_l, t1), at(top_r, t2), at(bot_l, t2)
+        if None in (a1, b1, a2, b2) or a1 == a2 or b1 == b2 or (a2 - a1) * (b2 - b1) <= 0:
+            continue
+        i1, i2 = (a1 - b1) % 12, (a2 - b2) % 12
+        if i1 == i2 and i1 in (0, 7):
+            issues.append(f'피아노 외성 병행 {"8도" if i1 == 0 else "5도"} {mpos(t1)}→{mpos(t2)}: '
+                          f'{midi_name(a1)}/{midi_name(b1)} → {midi_name(a2)}/{midi_name(b2)}')
+    rep.append(('10. 피아노 외성(RH 최고음–LH 최저음) 병행', issues, '반주 자체의 성부 진행: 외성 병행 5도·8도'))
     return rep
 
 

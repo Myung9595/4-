@@ -25,7 +25,7 @@ def write_docs(st, track):
         '파트보 — Piano', staffsize=17, sysdist=14)
     docs['04_파트보_Organ'] = w.document(
         w.chordnames() + '\n  ' + w.cue() + '\n  ' + w.organ(),
-        '파트보 — Organ (전자오르간, 페달 포함)', staffsize=17, sysdist=14)
+        '파트보 — Organ (전자오르간, 페달 포함)', staffsize=17, sysdist=14, max_sys=4)
     names = {'sop': ('05', 'Soprano', '소프라노 (S I 데스캔트 포함)', ('desc', 'sop')),
              'alt': ('06', 'Alto', '알토', ('alt',)),
              'ten': ('07', 'Tenor', '테너', ('ten',)),
@@ -33,7 +33,7 @@ def write_docs(st, track):
     for sid, (num, en, ko, which) in names.items():
         body = w.chordnames() + '\n  ' + r'\new ChoirStaff <<' + '\n'.join(
             w.vocal_staff(s, r'\RemoveAllEmptyStaves' if s == 'desc' else '') for s in which) + '>>\n  ' + w.piano(small=True)
-        docs[f'{num}_파트보_{en}'] = w.document(body, f'파트보 — {ko} (피아노 큐 포함)', staffsize=16, sysdist=12)
+        docs[f'{num}_파트보_{en}'] = w.document(body, f'파트보 — {ko} (피아노 큐 포함)', staffsize=16, sysdist=12, max_sys=5)
     os.makedirs(LYDIR, exist_ok=True)
     for name, src in docs.items():
         with open(os.path.join(LYDIR, name + '.ly'), 'w') as f:

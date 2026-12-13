@@ -12,13 +12,13 @@ NMEAS = 90
 
 # ----------------------------------------------------------------- chord track
 TRACK_SPEC = {
-    # intro (Ab)
-    1: 'Ab 6', 2: 'Ab 6', 3: 'Db 6', 4: 'Db/Ab 2, Ab 4',
-    5: 'Ab 5, Eb7/Ab 1', 6: 'Ab 2, Eb 2, Fm 2', 7: 'Db 2, Ab/Eb 2, Eb7 2', 8: 'Ab 4, Eb7 2',
-    # verse 1
-    9: 'Ab 6', 10: 'Ab 6', 11: 'Db 6', 12: 'Db/Ab 2, Ab 4',
-    13: 'Ab 4, Eb/G 2', 14: 'Bb7/F 4, Eb 2', 15: 'Fm7/Ab 2, Eb/Bb 2, Bb7 2', 16: 'Eb 6',
-    17: 'Ab 6', 18: 'Ab 4, Ab/C 2', 19: 'Eb7/Bb 4, Ab 2', 20: 'Ab/Eb 2, Eb/G 4',
+    # intro (Ab) — piano solo m1-4 (descending lament bass Ab-G-F-Db-Eb), organ joins m5 (rising bass + hemiola)
+    1: 'Ab 4, Db/Ab 2', 2: 'Abmaj7/G 4, Eb/G 2', 3: 'Fm7 6', 4: 'Db 2, Eb7sus4 2, Eb7 2',
+    5: 'Ab 4, Bbm7 2', 6: 'Ab/C 4, Db/F 2', 7: 'Db/F 2, Ab/Eb 2, Eb7 2', 8: 'Ab 4, Eb7 2',
+    # verse 1 (m9-16 women unison: piano reharmonises lightly; m17-24 original harmony under the choir)
+    9: 'Ab 6', 10: 'Ab 4, Fm7 2', 11: 'Db 6', 12: 'Db/Ab 2, Ab 4',
+    13: 'Ab 4, Eb/G 2', 14: 'Bb7/F 4, Eb 2', 15: 'Fm7/Ab 2, Eb/Bb 2, Bb7 2', 16: 'Eb/G 4, Eb7/Db 2',
+    17: 'Ab/C 6', 18: 'Ab 4, Ab/C 2', 19: 'Eb7/Bb 4, Ab 2', 20: 'Ab/Eb 2, Eb/G 4',
     21: 'Ab 5, Eb7/Ab 1', 22: 'Ab 2, Eb 2, Fm 2', 23: 'Db 2, Ab/Eb 2, Eb7 2', 24: 'Ab 6',
     # verse 2 (original hymnal harmony)
     25: 'Ab 6', 26: 'Ab 6', 27: 'Db 6', 28: 'Db/Ab 2, Ab 4',
@@ -181,15 +181,50 @@ DESC = '''R2.*64 |
 ORDER = ['intro', 'v1', 'v2', 'inter', 'v3', 'mod', 'v4', 'coda', 'amen']
 
 # ----------------------------------------------------------------- hand-written accompaniment
-PIANO_INTRO_R = '''<c'' af''>2\\p^"con Ped." <c'' g''>8 <df'' f''> | <c'' ef''>4 q q | <df'' f''>4 <df'' af''> <df'' f''> |
-    <df'' f''>4 <c'' ef''>2 | <af' c'' ef''>2\\mf <af' c''>8 <g' bf' df''> | <af' c'' ef''>4 <bf ef' g'> <c' f' af'> |
-    <f' af' df''>4 <ef' af' c''> <df' g' bf'> | <c' ef' af'>2 <bf df' g'>4 |'''
-PIANO_INTRO_L = '''af,8 ef af c' ef' f' | af, ef af c' ef' af' | df af df' f' af' f' | af, f af c' ef' af' |
-    <af,, af,>2. | <af,, af,>4 <ef, ef> <f, f> | <df, df>4 <ef, ef> q | <af,, af,>2 <ef, ef>4 |'''
-ORGAN_INTRO_R = '''<ef' af'>2.\\p^"Flute 8'"~ | <ef' af'>2. | <f' af'>2. | <f' af'>4 <ef' af'>2 |
-    <ef' af'>2. | <ef' af'>4 <ef' g'> <f' af'> | <f' af'>4 <ef' af'> <df' g'> | <ef' af'>2 <df' g'>4 |'''
-ORGAN_INTRO_L = '''c'2.~ | c'2. | df'2. | df'4 c'2 | c'2. | c'4 bf c' | df'4 c' bf | c'2 bf4 |'''
-PED_INTRO = '''af,2.~ | af,2. | df,2. | af,2. | af,2. | af,4 ef, f, | df,4 ef, ef, | af,2 ef,4 |'''
+# ---- piano, intro + verse 1 (hand-written, 4 layers: RH v1/v2, LH v1/v2; 's' = invisible spacer)
+# intro m1-4  : piano solo. RH melody 8va with an inner voice in 6ths/3rds (4-3 suspension in m4),
+#               LH tenor 8ths over a held, descending bass (Ab-G-F-Db-Eb); tenor fill in m4.
+# intro m5-8  : organ joins. Rising bass Ab-Bb-C-Db-Eb + hemiola (m6-7), RH hands the pitch (G->Ab) to the choir.
+# v1 m9-16    : women unison. RH = high countermelody (contrary motion, fills where the melody holds),
+#               LH = walking bass in dotted rhythm + tenor dyads.  Nothing doubles the melody.
+# v1 m17-24   : tutti. RH = countermelody above + moving inner voice, LH = tenor 8ths over a linear bass,
+#               contrary-motion fills at m20 / m24.
+PR1_A = """
+    af''2(\\p^"dolce, con Ped." g''8 f'' | ef''4 ef'' ef'' | f'' af'' f'' | f'' ef''2) |
+    ef''2\\mp\\<( c''8 df'' | ef''4 g' af' | df''\\mf c'' bf' | af'4.)\\> c''8( bf' g')\\! |
+    r4 ef''4(\\mp af''~ | af''4 g''8 f'' ef'' c'' | df''4 f'' af'' | f''4) ef''8( df'' c'' bf' |
+    ef''2 ef''4 | d''2 ef''4 | ef''4 bf' af' | bf'4) bf'8(\\< c'' df'' bf') |
+    c''4(\\mf ef'' af''~ | af''4 g''8 f'' ef''4) | bf''4( g'' af'') | af''4 g''8( f'' ef'' df'') |
+    af''2( g''4) | c'''4(\\< bf'' af'') | df'''4(\\f c''' bf'') | c'''4( af''8\\> ef'' c'' af')\\! |
+"""
+PR2_A = '''
+    c''2 df''4 | c''2 bf'4 | af'4 c'' af' | af'4 af' g' |
+    c''4 af' f' | af'4 ef' f' | af'4 af' g' | ef'2 df'4 |
+    s2. | s2. | s2. | s2. |
+    s2. | s2. | s2. | s2. |
+    s4 c''2 | c''2. | ef''2. | c''4 bf'2 |
+    c''2. | ef''4 ef'' f'' | f''4 ef'' df'' | <ef'' af''>4 s2 |
+'''
+PL1_A = '''
+    r8 ef( af c' df' af) | r8 ef( af c' bf g) | r8 c( f af c' af) | r8 af( ef bf df'16 c' bf8) |
+    r8 ef( af c' df' f) | <c, c>2 <f, f>4~ | q4 <ef, ef>2 | af,8( ef c' af ef4) |
+    af,4. c8 <ef af>4 | <af, ef>4. g,8 <f, c>4 | df,4. af,8 <df f>4 | <af, f>4 af,8( ef af c') |
+    <af, ef>4. c8 <g, ef>4 | <f, d>4. af,8 <ef, bf,>4 | <af, f>4 <bf, ef> <bf, d>8 af, | <g, ef>4. bf,8 <df g>4 |
+    r8 ef( af c' ef' c') | r8 ef( af c' ef c') | r8 ef( g df' c' af) | r8 af( g bf ef' bf) |
+    r8 ef( af c' ef' df') | r8 c'( g bf af c') | r8 af( ef c' bf g) | r8 ef( af c' af ef) |
+'''
+PL2_A = '''
+    af,2. | g,2. | f,2. | df,4 ef,2 |
+    af,2 bf,4 | s2. | s2. | s2. |
+    s2. | s2. | s2. | s2. |
+    s2. | s2. | s2. | s2. |
+    c2. | af,2 c4 | bf,2 af,4 | ef4 g,2 |
+    af,2. | af,4 ef, f, | df,4 ef,2 | af,2. |
+'''
+ORGAN_INTRO_R = '''R2.*4 | <ef' af'>2\\p^"Flute 8'" <df' f'>4 | <ef' af'>2 <f' af'>4 | <f' af'>4 <ef' af'> <df' g'> |
+    <ef' af'>2 <df' g'>4 |'''
+ORGAN_INTRO_L = '''R2.*4 | c'2 bf4 | c'2 df'4 | df'4 c' bf | c'2 bf4 |'''
+PED_INTRO = '''R2.*4 | af,2 bf,4 | c2 f4~ | f4 ef2 | af,2 ef4 |'''
 
 PIANO_INTER_R = '''<ef' c''>4.\\mf <df' bf'>8 <c' af'>4 | <df' f'>4 <df' af'> <f' df''> |
     <ef' c''>4\\> <df' bf'> <c' af'> | <df' af'>2^"rit." <df' g'>4\\p |'''
@@ -251,11 +286,7 @@ def build():
 
     # ---- piano
     pr, pl = st['pr'], st['pl']
-    pr.add(0, music(PIANO_INTRO_R)); pl.add(0, music(PIANO_INTRO_L))
-    r, l = g.light3(rng(9, 16), 'p1', 60, 75, 41, 51, marks_r=['\\mp', '^leggiero'])
-    pr.add(0, r); pl.add(0, l)
-    pr.add(0, g.hold(rng(17, 24), 'pR', 3, 60, 77, marks=['\\mf']))
-    pl.add(0, g.flow(rng(17, 24), 'pL', 40, 51))
+    pr.add(0, music(PR1_A, 'pr1:A')); pl.add(0, music(PL1_A, 'pl1:A'))
     # verse 2: hymn-style doubling of SATB
     pr.add(0, _mk(sl(S, 25, 40), ['\\mf', '^"찬송가 화성"'])); pl.add(0, sl(T, 25, 40))
     pr.add(0, music(PIANO_INTER_R)); pl.add(0, music(PIANO_INTER_L))
@@ -270,8 +301,8 @@ def build():
     pl.add(0, g.lh_beats(rng(73, 84), 'p4B', 33, 44))
     pr.add(0, music(PIANO_AMEN_R)); pl.add(0, music(PIANO_AMEN_L))
     # second voices of the piano (only verse 2 uses them)
-    pr.add(1, spacer(24) + sl(A, 25, 40) + spacer(50))
-    pl.add(1, spacer(24) + sl(B, 25, 40) + spacer(50))
+    pr.add(1, music(PR2_A, 'pr2:A') + sl(A, 25, 40) + spacer(50))
+    pl.add(1, music(PL2_A, 'pl2:A') + sl(B, 25, 40) + spacer(50))
 
     # ---- organ
     o_r, o_l, ped = st['or'], st['ol'], st['ped']

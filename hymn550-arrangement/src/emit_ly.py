@@ -203,11 +203,12 @@ class LyWriter:
     def cue(self):
         return rf'''\new Staff = "cue" \with {{ instrumentName = "Melody" shortInstrumentName = "Mel." \magnifyStaff #2/3 }} << \global \new Voice {{ \{self.vname('cue', 0)} }} >>'''
 
-    def document(self, body, sub, staffsize=15, sysdist=12, midi=False, extra_layout=''):
+    def document(self, body, sub, staffsize=15, sysdist=12, midi=False, extra_layout='', max_sys=None):
         mid = "\\midi { \\context { \\Score midiChannelMapping = #'instrument } }" if midi else ''
         return (self.defs() + '\n\n'
                 + f'#(set-global-staff-size {staffsize})\n'
                 + PAPER % {'sysdist': sysdist}
+                + (f'\\paper {{ max-systems-per-page = {max_sys} }}\n' if max_sys else '')
                 + HEADER % {'sub': sub}
                 + r'''
 \score {

@@ -78,6 +78,8 @@ class Ev:
         e.tie, e.slur_start, e.slur_end = self.tie, self.slur_start, self.slur_end
         e.marks, e.texts = list(self.marks), list(self.texts)
         e.full_rest = self.full_rest
+        if getattr(self, 'spacer', False):
+            e.spacer = True
         return e
 
 
@@ -122,11 +124,11 @@ def parse_music(src, where=''):
             inner, rest = tok[1:tok.index('>')], tok[tok.index('>') + 1:]
             pitches = [parse_pitch(t) for t in inner.split()]
         else:
-            m = re.match(r"(R|r|q|[a-g](?:ss|ff|s|f)?[',]*@?)(.*)$", tok)
+            m = re.match(r"(R|r|s(?=\d|$)|q|[a-g](?:ss|ff|s|f)?[',]*@?)(.*)$", tok)
             if not m:
                 raise ValueError(f'bad token {tok!r} {where}')
             head, rest = m.group(1), m.group(2)
-            if head in ('r', 'R'):
+            if head in ('r', 'R', 's'):
                 pitches = []
             elif head == 'q':
                 pitches = [p.copy() for p in last_pitches]
@@ -146,6 +148,8 @@ def parse_music(src, where=''):
             e = Ev([p.copy() for p in pitches], d)
             if not pitches and tok.startswith('R'):
                 e.full_rest = True
+            if not pitches and tok.startswith('s'):
+                e.spacer = True
             evs.append(e)
             cur += d
         e = evs[-1]
@@ -280,8 +284,16 @@ QUAL = {
     'maj7': [(0, 0), (2, 4), (4, 7), (6, 11)],
     'sus4': [(0, 0), (3, 5), (4, 7)],
     '7sus4': [(0, 0), (3, 5), (4, 7), (6, 10)],
+    'sus2': [(0, 0), (1, 2), (4, 7)],
+    'add9': [(0, 0), (2, 4), (4, 7), (1, 2)],
+    '9': [(0, 0), (2, 4), (4, 7), (6, 10), (1, 2)],
+    'maj9': [(0, 0), (2, 4), (4, 7), (6, 11), (1, 2)],
+    'm9': [(0, 0), (2, 3), (4, 7), (6, 10), (1, 2)],
+    'dim7': [(0, 0), (2, 3), (4, 6), (6, 9)],
+    'm7b5': [(0, 0), (2, 3), (4, 6), (6, 10)],
+    '6': [(0, 0), (2, 4), (4, 7), (5, 9)],
 }
-SYM_RE = re.compile(r'([A-G])([b#]?)(maj7|7sus4|sus4|m7|m|7|)(?:/([A-G])([b#]?))?$')
+SYM_RE = re.compile(r'([A-G])([b#]?)(maj9|maj7|7sus4|sus4|sus2|add9|m7b5|m9|m7|dim7|m|9|7|6|)(?:/([A-G])([b#]?))?$')
 
 
 def spell(step, alter, steps, semis):
@@ -311,7 +323,9 @@ class Chord:
     def ly(self, dur):
         def nm(sa):
             return 'cdefgab'[sa[0]] + ACC_LY[sa[1]]
-        q = {'': '', 'm': ':m', '7': ':7', 'm7': ':m7', 'maj7': ':maj7', 'sus4': ':sus4', '7sus4': ':sus4.7'}[self.qual]
+        q = {'': '', 'm': ':m', '7': ':7', 'm7': ':m7', 'maj7': ':maj7', 'sus4': ':sus4', '7sus4': ':sus4.7',
+             'sus2': ':sus2', 'add9': ':5.9', '9': ':9', 'maj9': ':maj9', 'm9': ':m9', 'dim7': ':dim7',
+             'm7b5': ':m7.5-', '6': ':6'}[self.qual]
         s = nm(self.root) + dur + q
         if self.bass != self.root:
             s += '/' + nm(self.bass)
@@ -320,7 +334,7 @@ class Chord:
     def m21(self):
         def nm(sa):
             return LETTERS[sa[0]] + {0: '', 1: '#', -1: '-'}[sa[1]]
-        s = nm(self.root) + self.qual
+        s = nm(self.root) + {'m7b5': 'm7b5', 'dim7': 'o7', 'maj9': 'M9', 'sus2': 'sus2'}.get(self.qual, self.qual)
         if self.bass != self.root:
             s += '/' + nm(self.bass)
         return s

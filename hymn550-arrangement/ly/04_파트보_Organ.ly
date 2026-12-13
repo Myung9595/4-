@@ -97,23 +97,23 @@ global = {
 }
 
 chordTrack = \chordmode {
-  af2. |
-  af2. |
-  df2. |
-  df4/af af2 |
-  af2 af8 ef8:7/af |
-  af4 ef4 f4:m |
-  df4 af4/ef ef4:7 |
+  af2 df4/af |
+  af2:maj7/g ef4/g |
+  f2.:m7 |
+  df4 ef4:sus4.7 ef4:7 |
+  af2 bf4:m7 |
+  af2/c df4/f |
+  df4/f af4/ef ef4:7 |
   af2 ef4:7 |
   af2. |
-  af2. |
+  af2 f4:m7 |
   df2. |
   df4/af af2 |
   af2 ef4/g |
   bf2:7/f ef4 |
   f4:m7/af ef4/bf bf4:7 |
-  ef2. |
-  af2. |
+  ef2/g ef4:7/df |
+  af2./c |
   af2 af4/c |
   ef2:7/bf af4 |
   af4/ef ef2/g |
@@ -675,31 +675,31 @@ musBasALyr = \lyricmode {
 }
 
 musPrA = {
-  \oneVoice <c'' af''>2\p^\markup \italic "con Ped." <c'' g''>8 <df'' f''>8 | % 1
-  <c'' ef''>4 <c'' ef''>4 <c'' ef''>4 | % 2
-  <df'' f''>4 <df'' af''>4 <df'' f''>4 | % 3
-  <df'' f''>4 <c'' ef''>2 | % 4
-  <af' c'' ef''>2\mf <af' c''>8 <g' bf' df''>8 | % 5
-  <af' c'' ef''>4 <bf ef' g'>4 <c' f' af'>4 | % 6
-  <f' af' df''>4 <ef' af' c''>4 <df' g' bf'>4 | % 7
-  <c' ef' af'>2 <bf df' g'>4 | % 8
-  r4\mp^\markup \italic "leggiero" <ef' af' c''>4 <ef' af' c''>4 | % 9
-  r4 <ef' af' c''>4 <ef' af' c''>4 | % 10
-  r4 <f' af' df''>4 <f' af' df''>4 | % 11
-  r4 <ef' af' c''>4 <ef' af' c''>4 | % 12
-  r4 <ef' af' c''>4 <ef' g' bf'>4 | % 13
-  r4 <d' af' bf'>4 <ef' g' bf'>4 | % 14
-  r4 <ef' g' bf'>4 <d' af' bf'>4 | % 15
-  r4 <ef' g' bf'>4 <ef' g' bf'>4 | % 16
-  <ef' af' c''>2.~\mf | % 17
-  <ef' af' c''>2~ <ef' af' c''>4 | % 18
-  <ef' g' df''>2 <ef' af' c''>4~ | % 19
-  <ef' af' c''>4 <ef' g' bf'>2 | % 20
-  <ef' af' c''>2~ <ef' af' c''>8 <ef' g' df''>8 | % 21
-  <ef' af' c''>4 <ef' g' bf'>4 <f' af' c''>4 | % 22
-  <f' af' df''>4 <ef' af' c''>4 <ef' g' df''>4 | % 23
-  <ef' af' c''>2. | % 24
-  \voiceOne af'2\mf^\markup \italic "찬송가 화성" g'8 f'8 | % 25
+  \voiceOne af''2(\p^\markup \italic "dolce, con Ped." g''8 f''8 | % 1
+  ef''4 ef''4 ef''4 | % 2
+  f''4 af''4 f''4 | % 3
+  f''4 ef''2) | % 4
+  ef''2(\mp\< c''8 df''8 | % 5
+  ef''4 g'4 af'4 | % 6
+  df''4\mf c''4 bf'4 | % 7
+  af'4.)\> c''8( bf'8 g'8)\! | % 8
+  \oneVoice r4 ef''4(\mp af''4~ | % 9
+  af''4 g''8 f''8 ef''8 c''8 | % 10
+  df''4 f''4 af''4 | % 11
+  f''4) ef''8( df''8 c''8 bf'8 | % 12
+  ef''2 ef''4 | % 13
+  d''2 ef''4 | % 14
+  ef''4 bf'4 af'4 | % 15
+  bf'4) bf'8(\< c''8 df''8 bf'8) | % 16
+  \voiceOne c''4(\mf ef''4 af''4~ | % 17
+  af''4 g''8 f''8 ef''4) | % 18
+  bf''4( g''4 af''4) | % 19
+  af''4 g''8( f''8 ef''8 df''8) | % 20
+  af''2( g''4) | % 21
+  c'''4(\< bf''4 af''4) | % 22
+  df'''4(\f c'''4 bf''4) | % 23
+  c'''4( af''8\> ef''8 c''8 af'8)\! | % 24
+  af'2\mf^\markup \italic "찬송가 화성" g'8 f'8 | % 25
   ef'4 ef'4 ef'4 | % 26
   f'4 af'4 f'4 | % 27
   f'4 ef'2 | % 28
@@ -768,15 +768,15 @@ musPrA = {
 }
 
 musPrB = {
-  \oneVoice s2. | % 1
-  s2. | % 2
-  s2. | % 3
-  s2. | % 4
-  s2. | % 5
-  s2. | % 6
-  s2. | % 7
-  s2. | % 8
-  s2. | % 9
+  \voiceTwo c''2 df''4 | % 1
+  c''2 bf'4 | % 2
+  af'4 c''4 af'4 | % 3
+  af'4 af'4 g'4 | % 4
+  c''4 af'4 f'4 | % 5
+  af'4 ef'4 f'4 | % 6
+  af'4 af'4 g'4 | % 7
+  ef'2 df'4 | % 8
+  \oneVoice s2. | % 9
   s2. | % 10
   s2. | % 11
   s2. | % 12
@@ -784,15 +784,15 @@ musPrB = {
   s2. | % 14
   s2. | % 15
   s2. | % 16
-  s2. | % 17
-  s2. | % 18
-  s2. | % 19
-  s2. | % 20
-  s2. | % 21
-  s2. | % 22
-  s2. | % 23
-  s2. | % 24
-  \voiceTwo c'2 c'8 df'8 | % 25
+  \voiceTwo s4 c''2 | % 17
+  c''2. | % 18
+  ef''2. | % 19
+  c''4 bf'2 | % 20
+  c''2. | % 21
+  ef''4 ef''4 f''4 | % 22
+  f''4 ef''4 df''4 | % 23
+  <ef'' af''>4 s2 | % 24
+  c'2 c'8 df'8 | % 25
   c'4 c'4 c'4 | % 26
   df'4 df'4 df'4 | % 27
   df'4 c'2 | % 28
@@ -861,31 +861,31 @@ musPrB = {
 }
 
 musPlA = {
-  \oneVoice af,8 ef8 af8 c'8 ef'8 f'8 | % 1
-  af,8 ef8 af8 c'8 ef'8 af'8 | % 2
-  df8 af8 df'8 f'8 af'8 f'8 | % 3
-  af,8 f8 af8 c'8 ef'8 af'8 | % 4
-  <af,, af,>2. | % 5
-  <af,, af,>4 <ef, ef>4 <f, f>4 | % 6
-  <df, df>4 <ef, ef>4 <ef, ef>4 | % 7
-  <af,, af,>2 <ef, ef>4 | % 8
-  af,2. | % 9
-  af,2. | % 10
-  df2. | % 11
-  af,4 af,2 | % 12
-  af,2 g,4 | % 13
-  f,2 ef4 | % 14
-  af,4 bf,4 bf,4 | % 15
-  ef2. | % 16
-  af,8 ef8 af8 c'8 af8 ef8 | % 17
-  af,8 ef8 af8 c'8 c8 af8 | % 18
-  bf,8 g8 bf8 ef'8 af,8 ef8 | % 19
-  ef8 c'8 g,8 ef8 g8 bf8 | % 20
-  af,8 ef8 af8 c'8 af8 af,8 | % 21
-  af,8 ef8 ef8 bf8 f,8 c8 | % 22
-  df8 af8 ef8 c'8 ef8 bf8 | % 23
-  af,8 ef8 af8 c'8 af8 ef8 | % 24
-  \voiceOne ef2 ef8 af8 | % 25
+  \voiceOne r8 ef8( af8 c'8 df'8 af8) | % 1
+  r8 ef8( af8 c'8 bf8 g8) | % 2
+  r8 c8( f8 af8 c'8 af8) | % 3
+  r8 af8( ef8 bf8 df'16 c'16 bf8) | % 4
+  r8 ef8( af8 c'8 df'8 f8) | % 5
+  \oneVoice <c, c>2 <f, f>4~ | % 6
+  <f, f>4 <ef, ef>2 | % 7
+  af,8( ef8 c'8 af8 ef4) | % 8
+  af,4. c8 <ef af>4 | % 9
+  <af, ef>4. g,8 <f, c>4 | % 10
+  df,4. af,8 <df f>4 | % 11
+  <af, f>4 af,8( ef8 af8 c'8) | % 12
+  <af, ef>4. c8 <g, ef>4 | % 13
+  <f, d>4. af,8 <ef, bf,>4 | % 14
+  <af, f>4 <bf, ef>4 <bf, d>8 af,8 | % 15
+  <g, ef>4. bf,8 <df g>4 | % 16
+  \voiceOne r8 ef8( af8 c'8 ef'8 c'8) | % 17
+  r8 ef8( af8 c'8 ef8 c'8) | % 18
+  r8 ef8( g8 df'8 c'8 af8) | % 19
+  r8 af8( g8 bf8 ef'8 bf8) | % 20
+  r8 ef8( af8 c'8 ef'8 df'8) | % 21
+  r8 c'8( g8 bf8 af8 c'8) | % 22
+  r8 af8( ef8 c'8 bf8 g8) | % 23
+  r8 ef8( af8 c'8 af8 ef8) | % 24
+  ef2 ef8 af8 | % 25
   af4 af4 af4 | % 26
   af4 f4 af4 | % 27
   af4 af2 | % 28
@@ -954,12 +954,12 @@ musPlA = {
 }
 
 musPlB = {
-  \oneVoice s2. | % 1
-  s2. | % 2
-  s2. | % 3
-  s2. | % 4
-  s2. | % 5
-  s2. | % 6
+  \voiceTwo af,2. | % 1
+  g,2. | % 2
+  f,2. | % 3
+  df,4 ef,2 | % 4
+  af,2 bf,4 | % 5
+  \oneVoice s2. | % 6
   s2. | % 7
   s2. | % 8
   s2. | % 9
@@ -970,15 +970,15 @@ musPlB = {
   s2. | % 14
   s2. | % 15
   s2. | % 16
-  s2. | % 17
-  s2. | % 18
-  s2. | % 19
-  s2. | % 20
-  s2. | % 21
-  s2. | % 22
-  s2. | % 23
-  s2. | % 24
-  \voiceTwo af,2 af,8 af,8 | % 25
+  \voiceTwo c2. | % 17
+  af,2 c4 | % 18
+  bf,2 af,4 | % 19
+  ef4 g,2 | % 20
+  af,2. | % 21
+  af,4 ef,4 f,4 | % 22
+  df,4 ef,2 | % 23
+  af,2. | % 24
+  af,2 af,8 af,8 | % 25
   af,4 af,4 af,4 | % 26
   df4 df4 df4 | % 27
   af,4 af,2 | % 28
@@ -1047,12 +1047,12 @@ musPlB = {
 }
 
 musOrA = {
-  \oneVoice <ef' af'>2.~\p^\markup \italic "Flute 8'" | % 1
-  <ef' af'>2. | % 2
-  <f' af'>2. | % 3
-  <f' af'>4 <ef' af'>2 | % 4
-  <ef' af'>2. | % 5
-  <ef' af'>4 <ef' g'>4 <f' af'>4 | % 6
+  \oneVoice R2. | % 1
+  R2. | % 2
+  R2. | % 3
+  R2. | % 4
+  <ef' af'>2\p^\markup \italic "Flute 8'" <df' f'>4 | % 5
+  <ef' af'>2 <f' af'>4 | % 6
   <f' af'>4 <ef' af'>4 <df' g'>4 | % 7
   <ef' af'>2 <df' g'>4 | % 8
   R2. | % 9
@@ -1233,12 +1233,12 @@ musOrB = {
 }
 
 musOlA = {
-  c'2.~ | % 1
-  c'2. | % 2
-  df'2. | % 3
-  df'4 c'2 | % 4
-  c'2. | % 5
-  c'4 bf4 c'4 | % 6
+  R2. | % 1
+  R2. | % 2
+  R2. | % 3
+  R2. | % 4
+  c'2 bf4 | % 5
+  c'2 df'4 | % 6
   df'4 c'4 bf4 | % 7
   c'2 bf4 | % 8
   R2. | % 9
@@ -1326,14 +1326,14 @@ musOlA = {
 }
 
 musPedA = {
-  af,2.~ | % 1
-  af,2. | % 2
-  df,2. | % 3
-  af,2. | % 4
-  af,2. | % 5
-  af,4 ef,4 f,4 | % 6
-  df,4 ef,4 ef,4 | % 7
-  af,2 ef,4 | % 8
+  R2. | % 1
+  R2. | % 2
+  R2. | % 3
+  R2. | % 4
+  af,2 bf,4 | % 5
+  c2 f4~ | % 6
+  f4 ef2 | % 7
+  af,2 ef4 | % 8
   R2. | % 9
   R2. | % 10
   R2. | % 11
@@ -1525,6 +1525,7 @@ musCueA = {
   system-system-spacing.basic-distance = #14
   print-page-number = ##t
 }
+\paper { max-systems-per-page = 4 }
 
 \header {
   title = "시온의 영광이 빛나는 아침"
